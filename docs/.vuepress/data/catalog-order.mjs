@@ -21,7 +21,8 @@ const coreProjects = [
   'https://github.com/marmot-protocol/marmot',
   'https://github.com/marmot-protocol/transponder',
 ]
-const categories = ['SDKs and libraries', 'Tools and services', 'Agents and automation']
+export const developerCategories = ['SDKs and libraries', 'Tools and services', 'Agents and automation']
+const categories = ['Apps', ...developerCategories, 'Other projects']
 
 function coreRank(project) {
   const priorities = project.category === 'Apps' ? primaryApps : coreProjects

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import SelectField from './SelectField.vue'
-import { compareProjects, isTeamProject } from '../data/catalog-order.mjs'
+import { compareProjects, developerCategories, isTeamProject } from '../data/catalog-order.mjs'
 import content from '../data/catalog.json'
 
 const props = defineProps<{ audience: 'apps' | 'developers' | 'all' }>()
@@ -22,7 +22,7 @@ const filtersOpen = ref(false)
 const filtersId = useId()
 const activeFilters = computed(() => [maintainer.value, activity.value, generation.value, category.value].filter(value => value !== 'All').length)
 const entries = computed(() => props.audience === 'all' ? content.catalog
-  : content.catalog.filter(item => (item.category === 'Apps') === (props.audience === 'apps')))
+  : content.catalog.filter(item => props.audience === 'apps' ? item.category === 'Apps' : developerCategories.includes(item.category)))
 const categories = computed(() => [...new Set(entries.value.map(item => item.category))])
 const filtered = computed(() => entries.value.filter(item =>
   (maintainer.value === 'All' || isTeamProject(item.href) === (maintainer.value === 'IPF')) &&

@@ -10,8 +10,8 @@ export const documentationSources = [
   { id: 'typescript-storage', title: 'TypeScript storage', group: 'Integration guides', repo: 'marmot-ts', path: 'docs/client/storage.md' },
   { id: 'typescript-network', title: 'TypeScript networking', group: 'Integration guides', repo: 'marmot-ts', path: 'docs/client/network.md' },
   { id: 'distribution', title: 'MarmotKit distribution', group: 'Reference', repo: 'mdk', path: 'crates/marmot-uniffi/DISTRIBUTION.md' },
-  { id: 'native-api', title: 'MarmotKit API', group: 'Reference', repo: 'mdk', path: 'crates/marmot-uniffi/API-REFERENCE.md' },
-  { id: 'c-api', title: 'C API', group: 'Reference', repo: 'mdk', path: 'crates/marmot-c/API-REFERENCE.md' },
+  { id: 'native-api', title: 'MarmotKit API', group: 'Reference', repo: 'mdk', path: 'crates/marmot-uniffi/API-GUIDE.md' },
+  { id: 'c-api', title: 'C API', group: 'Reference', repo: 'mdk', path: 'crates/marmot-c/API-GUIDE.md' },
   { id: 'architecture', title: 'Architecture', group: 'Reference', repo: 'mdk', path: 'docs/marmot-architecture/index.md' },
   { id: 'upgrading', title: 'Upgrade guide', group: 'Reference', repo: 'mdk', path: 'docs/integration/{version}.md' },
 ].map(source => ({ ...source, route: source.route || `/docs/${source.id}.html` }))

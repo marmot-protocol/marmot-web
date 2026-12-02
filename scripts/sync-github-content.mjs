@@ -42,7 +42,16 @@ export async function syncGithubContent({ output = fileURLToPath(new URL('../doc
     raw('awesome-marmot', catalogSource.sha, 'README.md'),
     raw('marmot-ts', tsSource.sha, 'CHANGELOG.md'), releases('mdk'), releases('marmot-ts'),
   ])
-  const catalog = parseCatalog(catalogText, blob(catalogSource, 'README.md'))
+  let previous
+  try { previous = JSON.parse(await readFile(output, 'utf8')) } catch (error) { if (error.code !== 'ENOENT') throw error }
+  const catalog = parseCatalog(catalogText, blob(catalogSource, 'README.md'), previous?.catalog)
+  for (const project of catalog) {
+    if (project.category === 'Other projects') {
+      const message = `Listed under Other projects: ${project.name} (${project.href})`
+      if (process.env.GITHUB_ACTIONS) console.warn(`::warning::${message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`)
+      else console.warn(message)
+    }
+  }
   const mdkReleases = selectReleases(mdkAll, 'MDK')
   const tsReleases = selectReleases(tsAll, 'Marmot TypeScript')
   if (!mdkReleases.length || !tsReleases.length) throw new Error('No published releases found')
@@ -90,8 +99,6 @@ export async function syncGithubContent({ output = fileURLToPath(new URL('../doc
     stable = stable.replaceAll(`https://github.com/marmot-protocol/${source.repo}/blob/${source.sha}/`, `https://github.com/marmot-protocol/${source.repo}/blob/REVISION/`)
   }
   const fingerprint = createHash('sha256').update(stable).digest('hex')
-  let previous
-  try { previous = JSON.parse(await readFile(output, 'utf8')) } catch (error) { if (error.code !== 'ENOENT') throw error }
   const contentChanged = previous?.fingerprint !== fingerprint || documentationMissing
   const next = contentChanged
     ? { schemaVersion: 1, syncedAt: new Date().toISOString(), fingerprint, sources, ...payload }

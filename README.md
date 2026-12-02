@@ -57,9 +57,11 @@ GitHub App installation token or repository token. No such credential or upstrea
 hook is configured by this checkout. The scheduled sync works without that setup.
 
 `GITHUB_TOKEN` is optional locally and used for API rate limits in CI. It is never
-written to the snapshot or exposed to browsers. Changes to an upstream catalog
-format or an unclassified project in a mixed category stop the sync with a specific
-error; update the mapping in `scripts/github-content.mjs` and its focused tests.
+written to the snapshot or exposed to browsers. For entries without a clear upstream
+category, the importer uses a reviewed category or the last synced category for
+the same project URL.
+Remaining entries appear under **Other projects** in the full Awesome Marmot
+directory, and the sync logs a warning with each project's name and link.
 
 Documentation at `/docs/` mirrors the integration guides and selected API references
 listed in `docs/.vuepress/data/documentation-sources.mjs`. MDK and Marmot TypeScript

@@ -2,7 +2,6 @@ import MarkdownIt from 'markdown-it'
 import { responsiveTables } from './table-layout.mjs'
 
 // Only reviewed exceptions for upstream sections that mix apps and developer tools.
-// New entries in those sections fail closed rather than silently going to the wrong page.
 const mixedCategories = new Map([
   ...['ZapBook', 'Sovran', 'Pacto', 'Acceso Nostr', 'Paytaca', 'Nurunuru Android', 'Grocery', 'Mantra', 'Sonar', 'Moranduba', 'wn-tui', 'Flutter White Noise'].map(name => [name, 'Apps']),
   ...['CodeDeck Next', 'Pacto Bot API'].map(name => [name, 'Agents and automation']),
@@ -46,7 +45,8 @@ export function plainText(markdown) {
     .map(token => token.type.includes('break') ? ' ' : token.content).join('')
 }
 
-export function parseCatalog(text, sourceUrl) {
+export function parseCatalog(text, sourceUrl, previousCatalog = []) {
+  const previousCategories = new Map(previousCatalog.map(item => [item.href.replace(/\/$/, ''), item.category]))
   let section = '', subsection = ''
   const entries = [], seen = new Set()
   for (const line of text.split(/\r?\n/)) {
@@ -59,15 +59,16 @@ export function parseCatalog(text, sourceUrl) {
     const name = plainText(rawName), labels = labelText.split(',').map(value => value.trim())
     if (!['v1', 'v2', 'unknown', 'adjacent'].includes(labels[0]) || !['active', 'inactive', 'archived', 'unverified'].includes(labels[1])) throw new Error(`Invalid catalog labels: ${name}`)
     let category
-    if (section === 'Marmot v2 · recently updated' || section === 'No recent public commits') category = categories[subsection]
-    else if (section === 'Closed-source apps') category = 'Apps'
+    if (section === 'Marmot v2 · recently updated' || section === 'No recent public commits') {
+      if (Object.hasOwn(categories, subsection)) category = categories[subsection]
+    } else if (section === 'Closed-source apps') category = 'Apps'
     else if (section === 'Supporting tools · recently updated') category = 'Tools and services'
-    else if (['Marmot v1 · recently updated', 'Archived and superseded', 'Source unavailable at the last check'].includes(section)) category = mixedCategories.get(name)
-    if (!category) throw new Error(`Classify new catalog entry "${name}" (${section} / ${subsection}) in scripts/github-content.mjs`)
+    const destination = safeUrl(href, sourceUrl)
+    category ??= mixedCategories.get(name) ?? previousCategories.get(destination.replace(/\/$/, '')) ?? 'Other projects'
     const key = href.toLowerCase().replace(/\/$/, '')
     if (seen.has(key)) throw new Error(`Duplicate catalog destination: ${href}`)
     seen.add(key)
-    entries.push({ name, href: safeUrl(href, sourceUrl), category, labels, description: plainText(description), descriptionHtml: renderNotes(description, sourceUrl, true) })
+    entries.push({ name, href: destination, category, labels, description: plainText(description), descriptionHtml: renderNotes(description, sourceUrl, true) })
   }
   if (!entries.some(item => item.category === 'Apps') || !entries.some(item => item.category === 'SDKs and libraries')) throw new Error('Catalog is empty or missing required categories')
   return entries

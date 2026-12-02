@@ -20,8 +20,28 @@ test('catalog keeps separate components from one repository, descriptions and so
   assert.equal(rows[2].category, 'Agents and automation')
 })
 
-test('upstream format or category changes fail instead of silently dropping projects', () => {
-  assert.throws(() => parseCatalog('## Unexpected\n- [New](https://example.com) · **v2, active** · A project.', source), /Classify/)
+test('projects under activity headings keep their category by URL or appear in Other projects', () => {
+  const text = `## Marmot v2 · recently updated
+### Apps
+- [App](https://example.com/app) · **v2, active** · An app.
+### SDKs and libraries
+- [SDK](https://example.com/sdk) · **v2, active** · A library.
+## No recent public commits
+- [Renamed agent](https://example.com/repo/agent) · **adjacent, inactive** · An agent.
+## Archive
+### Marmot v1 · recently updated
+- [New project](https://example.com/repo/new) · **v1, active** · A new project.`
+  const previous = [
+    { href: 'https://example.com/repo/agent/', category: 'Agents and automation' },
+    { href: 'https://example.com/app', category: 'Other projects' },
+  ]
+  const rows = parseCatalog(text, source, previous)
+  assert.deepEqual(rows.map(row => row.category), ['Apps', 'SDKs and libraries', 'Agents and automation', 'Other projects'])
+  assert.equal(rows[2].labels[1], 'inactive')
+})
+
+test('empty and malformed catalogs still fail validation', () => {
+  assert.throws(() => parseCatalog('', source), /empty/)
   assert.throws(() => parseCatalog('- [New](https://example.com) missing labels', source), /Unrecognised/)
 })
 
@@ -70,7 +90,7 @@ test('sync follows release pagination, preserves snapshots on failure and detect
     if (url.includes('/awesome-marmot/') && url.endsWith('README.md')) return new Response('## Marmot v2 · recently updated\n### Apps\n- [App](https://example.com/app) · **v2, active** · An app.\n### SDKs and libraries\n- [SDK](https://example.com/sdk) · **v2, active** · A library.')
     if (url.endsWith('CHANGELOG.md')) return new Response('## Unreleased\n\n- Coming soon.\n\n## 1.0.0\n\nReleased changes.\n\n## 0.9.0\n\nChangelog only.')
     if (url.endsWith('1.0.0.md')) return fail ? new Response('rate limited',{status:403}) : new Response(`# MDK 1.0.0\n\n${note}`)
-    if (failGuide && url.endsWith('API-REFERENCE.md')) return new Response('unavailable', {status:503})
+    if (failGuide && url.endsWith('/crates/marmot-uniffi/API-GUIDE.md')) return new Response('unavailable', {status:503})
     if (url.startsWith('https://raw.githubusercontent.com/')) return new Response('# Guide\n\n## Setup\n\nUse matching releases.')
     throw new Error(`Unexpected fetch: ${url}`)
   }
