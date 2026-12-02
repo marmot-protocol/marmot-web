@@ -1,0 +1,1 @@
+import a from"./CopyValue-CrGAMiIU.js";import{f as l,g as o,o as m}from"./app-CS41ESqh.js";const c=l({__name:"EmailLink",props:{email:{}},setup(e){return(r,t)=>(m(),o(a,{value:e.email,label:"Email",href:`mailto:${e.email}`},null,8,["value","href"]))}});export{c as default};

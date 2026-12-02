@@ -1,12 +1,14 @@
 # MarmotKit distribution
 
-> MDK 0.19.0 · [Read on Marmot](https://marmot.build/docs/distribution.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-uniffi/DISTRIBUTION.md)
+> MDK 0.20.0 · [Read on Marmot](https://marmot.build/docs/distribution.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/DISTRIBUTION.md)
 
 ## MarmotKit Binary Distribution
 
 MarmotKit releases publish generated Swift/Kotlin APIs with matching native libraries as immutable GitHub Release assets. Apple consumers use a binary-target XCFramework ZIP, generated Swift, and a separate SDK privacy manifest. Android consumers unpack the Kotlin and JNI bundle into their app build.
 
-The shared Apple Swift asset includes MDK's [`nextCancellable()` subscription adapters](https://marmot.build/docs/native-api.html#swift-cancellation-adapters). Remove any host-owned copy of `CancellablePresentedChatList.swift` when adopting this asset, or Swift will reject the duplicate methods. The existing Swift asset hash covers the generated bindings and adapters together; there is no extra support-file download.
+For signatures and usage guidance, download `API-REFERENCE.md` from the same release or snapshot as the bindings. Its source links point to the commit used to build those bindings.
+
+The shared Apple Swift asset forwards Swift task cancellation from throwing async calls to their native futures, except calls whose work must finish, such as `shutdownAndClose()`, which still run to completion ([threading model](https://marmot.build/docs/native-apps.html#threading-model)). It includes MDK's [`nextCancellable()` subscription adapters](https://marmot.build/docs/native-api.html#swift-cancellation-adapters). Remove any host-owned copy of `CancellablePresentedChatList.swift` when adopting this asset, or Swift will reject the duplicate methods. The existing Swift asset hash covers the generated bindings and adapters together; there is no extra support-file download.
 
 From 0.18.0, published release and snapshot assets include [device groups](https://marmot.build/docs/native-apps.html#device-groups), and every constructor turns them on; earlier artifacts keep them off unless opened with the experimental constructor. There is no separate device-group artifact. Never add policy-test timing overrides to a host artifact.
 
@@ -40,7 +42,7 @@ Platform manifests identify this layout with `distribution: static-library-and-p
 
 Release CI builds a simulator consumer and archives iOS app/notification-extension and macOS consumers from the released ZIP, matching Swift and privacy assets. It checks resource content in each consumer, unchanged static linkage, real Rust references, executable/dSYM UUIDs, and absence of the empty framework stub. The fixture uses a local binary target after checking the downloaded ZIP's hash; existing remote SwiftPM link checks still exercise the URL and checksum path. Signed export, Organizer privacy report and App Store Connect upload remain separate host checks. Rust source-level debug information is unchanged and belongs in the crash-symbol PR.
 
-[Consumer migration tracking](https://github.com/marmot-protocol/mdk/issues/1874) records downstream adoption and host release evidence. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-uniffi/apple-privacy/README.md) for outstanding privacy questions.
+[Consumer migration tracking](https://github.com/marmot-protocol/mdk/issues/1874) records downstream adoption and host release evidence. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/apple-privacy/README.md) for outstanding privacy questions.
 
 ## iOS
 
@@ -66,7 +68,7 @@ https://github.com/marmot-protocol/mdk/releases/download/marmotkit-snapshot-<sha
 https://github.com/marmot-protocol/mdk/releases/download/marmotkit-snapshot-<sha>/PrivacyInfo-ios-snapshot-<sha>.xcprivacy.sha256
 ```
 
-A nightly `<X.Y.Z>-nightly.<YYYYMMDD>` uses the same names under the `marmotkit-v<X.Y.Z>-nightly.<YYYYMMDD>` tag; see [Nightlies](https://marmot.build/docs/distribution.html#nightlies).
+A nightly `<X.Y.Z>-nightly.<YYYYMMDD>` uses the same names under the `marmotkit-v<X.Y.Z>-nightly.<YYYYMMDD>` tag; see [Nightlies](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/DISTRIBUTION.md#nightlies).
 
 These URLs always contain an exact tag or snapshot identifier. Do not use a `latest` URL for SwiftPM artifacts.
 
@@ -169,23 +171,24 @@ The archive has a `marmotkit-android-<identifier>` root containing:
 
 Verify the archive against its sibling `.sha256` before extracting it. Update the generated Kotlin helpers and all JNI ABI libraries together; mixing identifiers can cross an incompatible UniFFI ABI. The manifest records both the exact packaged source SHA and the workflow builder SHA. Its ordered `contents` contract lists the generated UniFFI Kotlin source and JNI libraries; the two required hand-written initialization helpers remain validated archive payloads but do not change that existing consumer-facing API contract. `elf_validation` names `android-elf.json` without adding that report to `contents`. Exact-head candidate packages from the release-profile workflow include the same report beside `manifest.txt` and the build provenance. Publishing a new formal or snapshot artifact, and adopting it in an Android app, remains a separate release step.
 
-## Nightlies
+## Daily release candidates (RCs)
 
-Each day's nightly publishes the iOS, macOS and Android assets above under a dated pre-release, for example `marmotkit-v0.14.0-nightly.20261020` with `MarmotKitFFI-0.14.0-nightly.20261020.xcframework.zip` and `marmotkit-android-0.14.0-nightly.20261020.zip`. The identifier works exactly like a formal version: keep the binary, Swift, privacy and Android inputs on one identifier and verify the same checksums. The manifests record the nightly as `release_identifier`, master's `X.Y.Z-dev` as the workspace version, and the exact source SHA.
+Each day's release candidate builds the iOS, macOS, and Android assets above strictly from the verified `origin/canary` tip after Canary, `simulator-nightly`, and `convergence-hardening` pass. Assets publish under a SemVer pre-release tag, for example `marmotkit-v0.20.0-rc.1` with `MarmotKitFFI-0.20.0-rc.1.xcframework.zip` and `marmotkit-android-0.20.0-rc.1.zip`. The identifier works like a formal version: keep the binary, Swift, privacy, and Android inputs on one identifier and verify the same checksums. The manifests record the RC as `release_identifier`, master's `X.Y.0-dev` as the workspace version, and the exact verified `origin/canary` source SHA.
 
-Use nightlies only for testing. Pin a formal `marmotkit-v<version>` release for anything you ship. Nightlies are deleted after 30 days, so a nightly pin stops resolving, and going back to an older nightly is not supported. To find the newest nightly, read `latest.json` on the `nightly-meta` branch:
+Use RCs for staging and client integration testing. Pin a formal `marmotkit-v<version>` release for anything you ship. RCs are deleted after 30 days, so an expired RC pin stops resolving and going back to an older RC is not supported. To find the newest RC and its machine-readable API diff, read `rc/latest.json` (schema 2) and `rc/signature_delta.json` on the `rc-meta` branch (replacing the retired `nightly-meta/latest.json` channel):
 
 ```text
-https://raw.githubusercontent.com/marmot-protocol/mdk/nightly-meta/latest.json
+https://raw.githubusercontent.com/marmot-protocol/mdk/rc-meta/rc/latest.json
+https://raw.githubusercontent.com/marmot-protocol/mdk/rc-meta/rc/signature_delta.json
 ```
 
-It lists every asset's URL and SHA-256 for MarmotKit, Marmot C and WN Agent. See [nightly builds](https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/release.md#nightly-builds) for naming, publication and retention.
+`rc/latest.json` lists every asset's URL and SHA-256 for MarmotKit, Marmot C, and WN Agent along with the classified Patch/Minor SemVer impact. See [daily release candidates](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/release.md#daily-release-candidates) for naming, classification, publication, promotion, and retention.
 
 ## Publishing
 
 Pushing a formal `marmotkit-v*` tag publishes iOS, macOS, and Android bindings. To publish an untagged snapshot, run the `MarmotKit Bindings` workflow with a full SHA on `master`. Its immutable release tag is derived from that SHA. Snapshots publish the iOS, macOS, and Android bindings from the same source SHA.
 
-Set the dispatch input `build_only=true` to build and validate workflow artifacts without publishing. This also permits testing the workflow on a development branch. Publishing retains the `master` workflow/source-ancestry restrictions. See [parallel builds and rehearsals](https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/release.md#parallel-builds-and-build-only-rehearsals) for phase boundaries, concurrency limits and evidence scope.
+Set the dispatch input `build_only=true` to build and validate workflow artifacts without publishing. This also permits testing the workflow on a development branch. Publishing retains the `master` workflow/source-ancestry restrictions. See [parallel builds and rehearsals](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/release.md#parallel-builds-and-build-only-rehearsals) for phase boundaries, concurrency limits and evidence scope.
 
 Publishing first uploads and verifies every asset on a draft, then publishes it under repository-enforced immutable releases. A retry discards only an incomplete draft. Publishing fails if a public release already exists, and snapshot publishing also fails if its derived tag already exists. Assets and snapshot tags are never replaced or moved; a changed build requires a new formal version or a new source SHA.
 
@@ -193,4 +196,4 @@ Each platform manifest records both the packaged source SHA and the workflow bui
 
 ## Apple privacy resources
 
-Apple exporters publish raw static libraries and the reviewed SDK manifest as separate matching release inputs. The consuming Swift wrapper owns the privacy resource. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-uniffi/apple-privacy/README.md) for declarations, archive validation and unresolved release questions.
+Apple exporters publish raw static libraries and the reviewed SDK manifest as separate matching release inputs. The consuming Swift wrapper owns the privacy resource. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/apple-privacy/README.md) for declarations, archive validation and unresolved release questions.

@@ -1,8 +1,12 @@
-import{c as i,b as t,d as n,u as e,r,o as s}from"./app-VMG2iPpl.js";const c="mdk",d="0.19.0",l="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-uniffi/DISTRIBUTION.md",m=`<div id="marmotkit-binary-distribution" class="mm-source-title">MarmotKit Binary Distribution</div>
+import{c as i,b as t,d as n,u as e,r,o as s}from"./app-CS41ESqh.js";const c="mdk",d="0.20.0",l="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/DISTRIBUTION.md",m=`<div id="marmotkit-binary-distribution" class="mm-source-title">MarmotKit Binary Distribution</div>
 <p>MarmotKit releases publish generated Swift/Kotlin APIs with matching native libraries as immutable GitHub Release
 assets. Apple consumers use a binary-target XCFramework ZIP, generated Swift, and a separate SDK privacy manifest.
 Android consumers unpack the Kotlin and JNI bundle into their app build.</p>
-<p>The shared Apple Swift asset includes MDK's
+<p>For signatures and usage guidance, download <code>API-REFERENCE.md</code> from the same release or snapshot as the
+bindings. Its source links point to the commit used to build those bindings.</p>
+<p>The shared Apple Swift asset forwards Swift task cancellation from throwing async calls to their native futures,
+except calls whose work must finish, such as <code>shutdownAndClose()</code>, which still run to completion
+(<a href="__MARMOT_BASE__docs/native-apps.html#threading-model">threading model</a>). It includes MDK's
 <a href="__MARMOT_BASE__docs/native-api.html#swift-cancellation-adapters"><code>nextCancellable()</code> subscription adapters</a>.
 Remove any host-owned copy of <code>CancellablePresentedChatList.swift</code> when adopting this asset, or Swift
 will reject the duplicate methods. The existing Swift asset hash covers the generated bindings and adapters together;
@@ -50,7 +54,7 @@ binary target after checking the downloaded ZIP's hash; existing remote SwiftPM 
 checksum path. Signed export, Organizer privacy report and App Store Connect upload remain separate host checks.
 Rust source-level debug information is unchanged and belongs in the crash-symbol PR.</p>
 <p><a href="https://github.com/marmot-protocol/mdk/issues/1874">Consumer migration tracking</a> records downstream adoption and host
-release evidence. See the <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-uniffi/apple-privacy/README.md">privacy audit and adoption guide</a> for outstanding privacy questions.</p>
+release evidence. See the <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/apple-privacy/README.md">privacy audit and adoption guide</a> for outstanding privacy questions.</p>
 <h2 id="ios">iOS</h2>
 <p>The iOS binary asset carries no platform token in its name, for backward compatibility with URLs consumers already
 pin. macOS assets are explicitly prefixed <code>-macos-</code>; an unprefixed <code>MarmotKitFFI-&lt;identifier&gt;</code> asset is always iOS.</p>
@@ -68,7 +72,7 @@ https://github.com/marmot-protocol/mdk/releases/download/marmotkit-snapshot-&lt;
 https://github.com/marmot-protocol/mdk/releases/download/marmotkit-snapshot-&lt;sha&gt;/PrivacyInfo-ios-snapshot-&lt;sha&gt;.xcprivacy.sha256
 </code></pre>
 <p>A nightly <code>&lt;X.Y.Z&gt;-nightly.&lt;YYYYMMDD&gt;</code> uses the same names under the <code>marmotkit-v&lt;X.Y.Z&gt;-nightly.&lt;YYYYMMDD&gt;</code> tag; see
-<a href="#nightlies">Nightlies</a>.</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/DISTRIBUTION.md#nightlies">Nightlies</a>.</p>
 <p>These URLs always contain an exact tag or snapshot identifier. Do not use a <code>latest</code> URL for SwiftPM artifacts.</p>
 <h3 id="swiftpm">SwiftPM</h3>
 <p>Follow the <a href="#apple-privacy-migration">privacy migration</a> as well as this binary declaration; the binary alone does not
@@ -176,19 +180,23 @@ payloads but do not change that existing consumer-facing API contract. <code>elf
 without adding that report to <code>contents</code>. Exact-head candidate packages from the release-profile workflow include
 the same report beside <code>manifest.txt</code> and the build provenance. Publishing a new formal or snapshot artifact, and
 adopting it in an Android app, remains a separate release step.</p>
-<h2 id="nightlies">Nightlies</h2>
-<p>Each day's nightly publishes the iOS, macOS and Android assets above under a dated pre-release, for example
-<code>marmotkit-v0.14.0-nightly.20261020</code> with <code>MarmotKitFFI-0.14.0-nightly.20261020.xcframework.zip</code> and
-<code>marmotkit-android-0.14.0-nightly.20261020.zip</code>. The identifier works exactly like a formal version: keep the binary,
-Swift, privacy and Android inputs on one identifier and verify the same checksums. The manifests record the nightly as
-<code>release_identifier</code>, master's <code>X.Y.Z-dev</code> as the workspace version, and the exact source SHA.</p>
-<p>Use nightlies only for testing. Pin a formal <code>marmotkit-v&lt;version&gt;</code> release for anything you ship. Nightlies are deleted
-after 30 days, so a nightly pin stops resolving, and going back to an older nightly is not supported. To find the newest
-nightly, read <code>latest.json</code> on the <code>nightly-meta</code> branch:</p>
-<pre><code class="language-text">https://raw.githubusercontent.com/marmot-protocol/mdk/nightly-meta/latest.json
+<h2 id="daily-release-candidates-rcs">Daily release candidates (RCs)</h2>
+<p>Each day's release candidate builds the iOS, macOS, and Android assets above strictly from the verified <code>origin/canary</code>
+tip after Canary, <code>simulator-nightly</code>, and <code>convergence-hardening</code> pass. Assets publish under a SemVer pre-release tag,
+for example <code>marmotkit-v0.20.0-rc.1</code> with <code>MarmotKitFFI-0.20.0-rc.1.xcframework.zip</code> and
+<code>marmotkit-android-0.20.0-rc.1.zip</code>. The identifier works like a formal version: keep the binary, Swift, privacy, and
+Android inputs on one identifier and verify the same checksums. The manifests record the RC as <code>release_identifier</code>,
+master's <code>X.Y.0-dev</code> as the workspace version, and the exact verified <code>origin/canary</code> source SHA.</p>
+<p>Use RCs for staging and client integration testing. Pin a formal <code>marmotkit-v&lt;version&gt;</code> release for anything you ship.
+RCs are deleted after 30 days, so an expired RC pin stops resolving and going back to an older RC is not supported. To
+find the newest RC and its machine-readable API diff, read <code>rc/latest.json</code> (schema 2) and <code>rc/signature_delta.json</code> on
+the <code>rc-meta</code> branch (replacing the retired <code>nightly-meta/latest.json</code> channel):</p>
+<pre><code class="language-text">https://raw.githubusercontent.com/marmot-protocol/mdk/rc-meta/rc/latest.json
+https://raw.githubusercontent.com/marmot-protocol/mdk/rc-meta/rc/signature_delta.json
 </code></pre>
-<p>It lists every asset's URL and SHA-256 for MarmotKit, Marmot C and WN Agent. See
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/release.md#nightly-builds">nightly builds</a> for naming, publication and retention.</p>
+<p><code>rc/latest.json</code> lists every asset's URL and SHA-256 for MarmotKit, Marmot C, and WN Agent along with the classified
+Patch/Minor SemVer impact. See <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/release.md#daily-release-candidates">daily release candidates</a> for naming,
+classification, publication, promotion, and retention.</p>
 <h2 id="publishing">Publishing</h2>
 <p>Pushing a formal <code>marmotkit-v*</code> tag publishes iOS, macOS, and Android bindings. To publish an untagged snapshot, run
 the <code>MarmotKit Bindings</code> workflow with a full SHA on <code>master</code>. Its immutable release tag is derived from that SHA.
@@ -196,7 +204,7 @@ Snapshots publish the iOS, macOS, and Android bindings from the same source SHA.
 <p>Set the dispatch input <code>build_only=true</code> to build and validate workflow artifacts
 without publishing. This also permits testing the workflow on a development
 branch. Publishing retains the <code>master</code> workflow/source-ancestry restrictions.
-See <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/release.md#parallel-builds-and-build-only-rehearsals">parallel builds and rehearsals</a>
+See <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/release.md#parallel-builds-and-build-only-rehearsals">parallel builds and rehearsals</a>
 for phase boundaries, concurrency limits and evidence scope.</p>
 <p>Publishing first uploads and verifies every asset on a draft, then publishes it under repository-enforced immutable
 releases. A retry discards only an incomplete draft. Publishing fails if a public release already exists, and snapshot
@@ -209,6 +217,6 @@ inputs—including the Cargo workspace, UniFFI configuration, and Kotlin support
 SHA so the generated API and JNI libraries remain a matched set.</p>
 <h2 id="apple-privacy-resources">Apple privacy resources</h2>
 <p>Apple exporters publish raw static libraries and the reviewed SDK manifest as separate matching release inputs.
-The consuming Swift wrapper owns the privacy resource. See the <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-uniffi/apple-privacy/README.md">privacy audit and adoption guide</a>
+The consuming Swift wrapper owns the privacy resource. See the <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-uniffi/apple-privacy/README.md">privacy audit and adoption guide</a>
 for declarations, archive validation and unresolved release questions.</p>
-`,g={__name:"distribution.html",setup(h){return(p,a)=>{const o=r("DocumentationPage");return s(),i("div",null,[a[0]||(a[0]=t("h1",{id:"marmotkit-distribution",tabindex:"-1"},[t("a",{class:"header-anchor",href:"#marmotkit-distribution"},[t("span",null,"MarmotKit distribution")])],-1)),n(o,{document:{repo:e(c),version:e(d),sourceUrl:e(l),html:e(m)}},null,8,["document"])])}}},f=JSON.parse('{"path":"/docs/distribution.html","title":"MarmotKit distribution","lang":"en-US","frontmatter":{"title":"MarmotKit distribution","description":"Choose and install the published MarmotKit packages for Apple and Android platforms, or build the native bindings from source.","pageClass":"mm-docs","editLink":false,"sidebarDepth":0,"head":[["link",{"rel":"canonical","href":"https://marmot.build/docs/distribution.html"}],["link",{"rel":"describedby","href":"https://marmot.build/llms.txt"}],["meta",{"property":"og:type","content":"website"}],["meta",{"property":"og:site_name","content":"Marmot"}],["meta",{"property":"og:title","content":"MarmotKit distribution | Marmot"}],["meta",{"property":"og:description","content":"Choose and install the published MarmotKit packages for Apple and Android platforms, or build the native bindings from source."}],["meta",{"property":"og:url","content":"https://marmot.build/docs/distribution.html"}],["meta",{"property":"og:image","content":"https://marmot.build/images/share.png"}],["meta",{"property":"og:image:width","content":"1200"}],["meta",{"property":"og:image:height","content":"630"}],["meta",{"property":"og:image:alt","content":"Marmot wordmark and illustration"}],["meta",{"name":"twitter:card","content":"summary_large_image"}],["link",{"rel":"alternate","type":"text/markdown","href":"https://marmot.build/docs/distribution.md"}]]},"git":{"contributors":[{"name":"Vladimir Krstic","username":"","email":"hello@vladimir.design","commits":1},{"name":"erskingardner","username":"erskingardner","email":"202880+erskingardner@users.noreply.github.com","commits":1,"url":"https://github.com/erskingardner"}],"changelog":[{"hash":"0330b27fbdf24e99917ca75283be54594a9152e3","time":1794986838000,"email":"202880+erskingardner@users.noreply.github.com","author":"Jeff Gardner","message":"Add Marmot analytics and search discovery metadata"},{"hash":"c888f0667b4e8801123658fa88f21a9a1ee5c7b5","time":1794346037000,"email":"hello@vladimir.design","author":"Vladimir Krstic","message":"Refresh Marmot website and sync ecosystem content"}]},"filePathRelative":"docs/distribution.md"}');export{g as comp,f as data};
+`,f={__name:"distribution.html",setup(h){return(p,a)=>{const o=r("DocumentationPage");return s(),i("div",null,[a[0]||(a[0]=t("h1",{id:"marmotkit-distribution",tabindex:"-1"},[t("a",{class:"header-anchor",href:"#marmotkit-distribution"},[t("span",null,"MarmotKit distribution")])],-1)),n(o,{document:{repo:e(c),version:e(d),sourceUrl:e(l),html:e(m)}},null,8,["document"])])}}},g=JSON.parse('{"path":"/docs/distribution.html","title":"MarmotKit distribution","lang":"en-US","frontmatter":{"title":"MarmotKit distribution","description":"Choose and install the published MarmotKit packages for Apple and Android platforms, or build the native bindings from source.","pageClass":"mm-docs","editLink":false,"sidebarDepth":0,"head":[["link",{"rel":"canonical","href":"https://marmot.build/docs/distribution.html"}],["link",{"rel":"describedby","href":"https://marmot.build/llms.txt"}],["meta",{"property":"og:type","content":"website"}],["meta",{"property":"og:site_name","content":"Marmot"}],["meta",{"property":"og:title","content":"MarmotKit distribution | Marmot"}],["meta",{"property":"og:description","content":"Choose and install the published MarmotKit packages for Apple and Android platforms, or build the native bindings from source."}],["meta",{"property":"og:url","content":"https://marmot.build/docs/distribution.html"}],["meta",{"property":"og:image","content":"https://marmot.build/images/share.png"}],["meta",{"property":"og:image:width","content":"1200"}],["meta",{"property":"og:image:height","content":"630"}],["meta",{"property":"og:image:alt","content":"Marmot wordmark and illustration"}],["meta",{"name":"twitter:card","content":"summary_large_image"}],["link",{"rel":"alternate","type":"text/markdown","href":"https://marmot.build/docs/distribution.md"}]]},"git":{"contributors":[{"name":"Vladimir Krstic","username":"","email":"hello@vladimir.design","commits":1},{"name":"erskingardner","username":"erskingardner","email":"202880+erskingardner@users.noreply.github.com","commits":1,"url":"https://github.com/erskingardner"}],"changelog":[{"hash":"0330b27fbdf24e99917ca75283be54594a9152e3","time":1794986838000,"email":"202880+erskingardner@users.noreply.github.com","author":"Jeff Gardner","message":"Add Marmot analytics and search discovery metadata"},{"hash":"c888f0667b4e8801123658fa88f21a9a1ee5c7b5","time":1794346037000,"email":"hello@vladimir.design","author":"Vladimir Krstic","message":"Refresh Marmot website and sync ecosystem content"}]},"filePathRelative":"docs/distribution.md"}');export{f as comp,g as data};

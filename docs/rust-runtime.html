@@ -96,11 +96,11 @@
 }
 </style><title>Rust application runtime | Marmot</title><meta name="description" content="Use the Rust application runtime to manage Marmot accounts, messaging, storage, and networking in a Rust application.">
     <link rel="preload" href="/assets/style-CxR0i9Dw.css" as="style"><link rel="stylesheet" href="/assets/style-CxR0i9Dw.css">
-    <link rel="modulepreload" href="/assets/app-VMG2iPpl.js"><link rel="modulepreload" href="/assets/rust-runtime.html-B3P0VVD2.js">
+    <link rel="modulepreload" href="/assets/app-CS41ESqh.js"><link rel="modulepreload" href="/assets/rust-runtime.html-Xsw-q2wc.js">
     
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container external-link-icon mm-docs" vp-container><!--[--><header class="vp-navbar" vp-navbar><div class="mm-container"><div class="vp-toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0" aria-controls="mm-site-menu"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></span><div class="vp-navbar-items-wrapper" style=""><!--[--><!--]--><nav class="vp-navbar-items vp-hide-mobile" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><!----><!----></div></div></header><!--]--><div id="mm-page-wrap"><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar id="mm-site-menu"><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="vp-sidebar-items"><!--[--><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Start here <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link route-link-active auto-link vp-sidebar-item" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading active">Integration guides <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-apps.html" aria-label="Native apps · MarmotKit"><!--[--><!--[--><!--]--><!--]-->Native apps · MarmotKit<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link route-link-active auto-link vp-sidebar-item active" href="/docs/rust-runtime.html" aria-label="Rust application runtime"><!--[--><!--[--><!--]--><!--]-->Rust application runtime<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-interface.html" aria-label="C and native hosts"><!--[--><!--[--><!--]--><!--]-->C and native hosts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/agents.html" aria-label="Bots and agents"><!--[--><!--[--><!--]--><!--]-->Bots and agents<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/cli.html" aria-label="Terminal and scripts"><!--[--><!--[--><!--]--><!--]-->Terminal and scripts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript.html" aria-label="TypeScript quickstart"><!--[--><!--[--><!--]--><!--]-->TypeScript quickstart<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-storage.html" aria-label="TypeScript storage"><!--[--><!--[--><!--]--><!--]-->TypeScript storage<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-network.html" aria-label="TypeScript networking"><!--[--><!--[--><!--]--><!--]-->TypeScript networking<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Reference <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/distribution.html" aria-label="MarmotKit distribution"><!--[--><!--[--><!--]--><!--]-->MarmotKit distribution<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-api.html" aria-label="MarmotKit API"><!--[--><!--[--><!--]--><!--]-->MarmotKit API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-api.html" aria-label="C API"><!--[--><!--[--><!--]--><!--]-->C API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/architecture.html" aria-label="Architecture"><!--[--><!--[--><!--]--><!--]-->Architecture<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/upgrading.html" aria-label="Upgrade guide"><!--[--><!--[--><!--]--><!--]-->Upgrade guide<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-page"><!--[--><!--]--><div vp-content><!--[--><!--]--><div id="content"><h1 id="rust-application-runtime" tabindex="-1"><a class="header-anchor" href="#rust-application-runtime"><span>Rust application runtime</span></a></h1><div class="mm-documentation"><div class="mm-doc-source"><span>MDK 0.19.0</span><a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-app/README.md">View source on GitHub</a></div><p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p><div class="mm-doc-body"><div id="marmot-app" class="mm-source-title">marmot-app</div>
+    <div id="app"><!--[--><div class="vp-theme-container external-link-icon mm-docs" vp-container><!--[--><header class="vp-navbar" vp-navbar><div class="mm-container"><div class="vp-toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0" aria-controls="mm-site-menu"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></span><div class="vp-navbar-items-wrapper" style=""><!--[--><!--]--><nav class="vp-navbar-items vp-hide-mobile" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><!----><!----></div></div></header><!--]--><div id="mm-page-wrap"><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar id="mm-site-menu"><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="vp-sidebar-items"><!--[--><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Start here <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link route-link-active auto-link vp-sidebar-item" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading active">Integration guides <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-apps.html" aria-label="Native apps · MarmotKit"><!--[--><!--[--><!--]--><!--]-->Native apps · MarmotKit<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link route-link-active auto-link vp-sidebar-item active" href="/docs/rust-runtime.html" aria-label="Rust application runtime"><!--[--><!--[--><!--]--><!--]-->Rust application runtime<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-interface.html" aria-label="C and native hosts"><!--[--><!--[--><!--]--><!--]-->C and native hosts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/agents.html" aria-label="Bots and agents"><!--[--><!--[--><!--]--><!--]-->Bots and agents<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/cli.html" aria-label="Terminal and scripts"><!--[--><!--[--><!--]--><!--]-->Terminal and scripts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript.html" aria-label="TypeScript quickstart"><!--[--><!--[--><!--]--><!--]-->TypeScript quickstart<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-storage.html" aria-label="TypeScript storage"><!--[--><!--[--><!--]--><!--]-->TypeScript storage<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-network.html" aria-label="TypeScript networking"><!--[--><!--[--><!--]--><!--]-->TypeScript networking<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Reference <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/distribution.html" aria-label="MarmotKit distribution"><!--[--><!--[--><!--]--><!--]-->MarmotKit distribution<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-api.html" aria-label="MarmotKit API"><!--[--><!--[--><!--]--><!--]-->MarmotKit API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-api.html" aria-label="C API"><!--[--><!--[--><!--]--><!--]-->C API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/architecture.html" aria-label="Architecture"><!--[--><!--[--><!--]--><!--]-->Architecture<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/upgrading.html" aria-label="Upgrade guide"><!--[--><!--[--><!--]--><!--]-->Upgrade guide<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-page"><!--[--><!--]--><div vp-content><!--[--><!--]--><div id="content"><h1 id="rust-application-runtime" tabindex="-1"><a class="header-anchor" href="#rust-application-runtime"><span>Rust application runtime</span></a></h1><div class="mm-documentation"><div class="mm-doc-source"><span>MDK 0.20.0</span><a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-app/README.md">View source on GitHub</a></div><p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p><div class="mm-doc-body"><div id="marmot-app" class="mm-source-title">marmot-app</div>
 <p><code>marmot-app</code> is the multi-account app runtime for Marmot clients. It wires the app-owned <code>AccountHome</code> to encrypted
 session storage, the Nostr MLS peeler, the Nostr transport adapter, and relay-backed transport state, and exposes the
 result as <code>MarmotApp</code> / <code>MarmotAppRuntime</code>. It sits below presentation layers (<code>wn</code>, the UniFFI and C bindings) and above
@@ -118,6 +118,7 @@ See <a href="/docs/cli.html#device-linking">device linking</a>.</p>
 <li><a href="#user-directory-and-search">User directory and search</a></li>
 <li><a href="#groups-and-invitations">Groups and invitations</a></li>
 <li><a href="#conversations">Conversations</a></li>
+<li><a href="#agent-events">Agent events</a></li>
 <li><a href="#encrypted-media-endpoints">Encrypted media endpoints</a></li>
 <li><a href="#custom-emoji-sets">Custom emoji sets</a></li>
 <li><a href="#application-owned-group-state">Application-owned group state</a></li>
@@ -138,10 +139,10 @@ runtime-owned subscriptions plus typed events; explicit catch-up remains availab
 <p>Account workers start authenticated rejoin for durably and natively <code>Unrecoverable</code> copies without
 restarting healthy peers or requiring a host Repair command. The existing Repair action can rearm an eligible
 parked episode; restarting alone does not reset its budget. Usable forks retain explicit replacement consent.
-See the <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/invitation-recovery.md#automatic-rejoin-of-an-unrecoverable-copy">automatic rejoin contract</a>
+See the <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/invitation-recovery.md#automatic-rejoin-of-an-unrecoverable-copy">automatic rejoin contract</a>
 for device authorization, durable retries and the limits of history recovery.</p>
 <p>The runtime exposes account status, group listing/showing, message listing, and snapshot-plus-live subscription APIs,
-so CLI, TUI, and native surfaces never open the databases directly.</p>
+so CLI and native surfaces never open the databases directly.</p>
 <p><strong>Startup.</strong> <code>MarmotAppRuntime::start()</code> returns at local readiness: persisted account sessions are hydrated and
 worker-routed local reads are available. Relay activation, group-subscription registration, shared-directory
 synchronization, and initial catch-up continue asynchronously. Hosts should render local chat projections at that
@@ -200,12 +201,12 @@ These session-local rows do not establish message delivery.
 See the <a href="/docs/native-apps.html#relay-liveness">binding contract</a> for state and privacy semantics.</p>
 <p><strong>Shutdown.</strong> Hosts whose process can be suspended must call <code>MarmotAppRuntime::shutdown_and_close</code>, which closes every
 database and releases file locks; <code>shutdown</code> alone does not. See
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/overview/local-artifact-safety.md">local artifact safety</a>. A projection update
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/overview/local-artifact-safety.md">local artifact safety</a>. A projection update
 reaches live subscriptions only after the write behind it has committed, so an update a host received that way is
 still stored after <code>shutdown_and_close</code>.</p>
-<p>For where the code lives (<code>src/runtime/</code>, <code>src/client/</code>, <code>src/media/</code>, and so on; the user directory is the <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/nostr-directory"><code>nostr-directory</code></a> crate
-and the diagnostics exporters are the <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-observability"><code>marmot-observability</code></a> crate) see
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a>.</p>
+<p>For where the code lives (<code>src/runtime/</code>, <code>src/client/</code>, <code>src/media/</code>, and so on; the user directory is the <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/nostr-directory"><code>nostr-directory</code></a> crate
+and the diagnostics exporters are the <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-observability"><code>marmot-observability</code></a> crate) see
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a>.</p>
 <h2 id="remote-signer-accounts">Remote signer accounts</h2>
 <p>The runtime owns NIP-46 sessions for <code>bunker://</code> and client-initiated
 <code>nostrconnect://</code> pairing. Each account has an independent transport and
@@ -224,7 +225,7 @@ Explicit session cancellation, disconnect, or logout interrupts adoption; shutdo
 interrupts and settles owned adoption before returning. Failed completed-account
 rebind restores prior local signer state and activation, but does not retract
 already-published KeyPackages. Host callback/NIP-55 login behavior is unchanged.
-See <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/external-signer-accounts.md#nip-46-sessions">external signer accounts</a>
+See <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/external-signer-accounts.md#nip-46-sessions">external signer accounts</a>
 for pairing, permission versions, recovery, cancellation, and credential storage.</p>
 <h2 id="socks5-routing">SOCKS5 routing</h2>
 <p>Set the process environment before the first network-policy use (including runtime or NIP-46 client construction):</p>
@@ -292,7 +293,12 @@ requires acknowledgements from its operational relays.</p>
 <p>Interactive sign-in keeps a notice before initial KeyPackage publication: signing
 in alone does not restore existing chats or messages. The historical <code>SingleDevice</code>
 step and acknowledgment APIs retain their names and consent rules, but current
-findings no longer declare all multi-device use unsupported. See the shared
+findings no longer declare all multi-device use unsupported. Hosts may opt in via
+<code>OnboardingOptions::pass_device_notice_when_none_found</code> to pass <code>SingleDevice</code>
+automatically after complete empty discovery (while keeping <code>single_device_notice</code>
+populated) and <code>OnboardingOptions::create_missing_inbox_list</code> to publish the
+recommended kind <code>10050</code> inbox list automatically after complete discovery confirms
+none exists (reported in <code>OnboardingSnapshot::created_inbox_list</code>). See the shared
 <a href="/docs/native-apps.html#single-device-notice">notice copy and advisory discovery limits</a>.
 Hosts adopt that presentation through localization; MDK owns the pause, discovery
 and publication gate.</p>
@@ -305,7 +311,7 @@ copies are best-effort per endpoint, start after operational bootstrap confirmat
 publication, never delay account readiness, and are cancelled on runtime shutdown or account removal.</li>
 <li>Import flows can check whether those lists already exist before writing local account state. The same status API can
 fetch relay-list events from supplied bootstrap relays and store discovered user relay/KeyPackage data for
-deterministic CLI/TUI development.</li>
+deterministic CLI development.</li>
 <li>A KeyPackage publish or rotation never replaces lists the identity already published. When the cached lists are
 incomplete (an identity imported offline, or a kind <code>10002</code> with read relays only), it first reads the published
 lists from the app's relays and the outboxes they advertise, and adopts what it finds. It publishes the app's relays
@@ -317,7 +323,7 @@ setup still owns its lists.</li>
 KeyPackage ref separately. Normal publish reuses only a cached current-profile last-resort package; explicit rotate, a
 legacy cache entry, or a lifetime-policy rejection creates a new current-profile package under the same slot. The
 session runtime refreshes the slot at least weekly, after a consumed Welcome and when supported capabilities change;
-see <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-session/README.md#this-devices-keypackage-slot">marmot-session</a>.</p>
+see <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-session/README.md#this-devices-keypackage-slot">marmot-session</a>.</p>
 <p><strong>Inventory.</strong> <code>account_key_package_records</code> / <code>account_key_packages</code> expose one current relay event per addressable
 slot in the validated fetch window. <code>account_key_package_relay_events</code> returns that window's current and superseded
 public events, so a client can delete a superseded event id without targeting the current winner or inventing a second
@@ -427,7 +433,28 @@ with both accounts as founding admins.</p>
 <code>AppCreateGroupOptions</code> does for generic creation, so the recipient joins with that duration and no retention commit
 follows. Options apply only when the call creates the group: reuse, retry, and same-account concurrent starts return the
 existing group with its founding duration and roles, whatever duration they propose. A nonzero duration requires the
-peer's KeyPackages to support message retention; without it the start fails and nothing is created.
+peer's KeyPackages to support message retention. When a lookup finds only KeyPackages incompatible with the chat's
+founding requirements, the start returns <code>AppError::IncompatibleKeyPackage</code> if relay-list discovery, the KeyPackage
+reads and one more read all completed. KeyPackage reads return only the deletion requests tagged with the KeyPackage
+kind, so on every relay they covered the lookup also asks for a deletion request naming the newest refused KeyPackage or
+its <code>d</code> slot. If it finds one, that KeyPackage is dropped and the peer's remaining KeyPackages decide the result. If any
+of the three did not complete, the start returns <code>AppError::DirectoryLookupIncomplete</code>. Either refusal creates no chat.
+The lookup is bounded: complete discovery requires reading relay lists on the configured directory relays and on every
+eligible outbox the newest list names. KeyPackage reads cover those outboxes, a tied list's outboxes when one read admits
+them, and at most eight more configured directory relays. A relay that a list names twice, or with and without a
+trailing root slash, is one relay: it is read once and counts once toward a read's limit. A compatible KeyPackage
+published only elsewhere is not seen.</p>
+<p>If the newest list names an eligible outbox not queried for relay lists, finding no usable KeyPackage returns
+<code>AppError::DirectoryLookupIncomplete</code>, even after a deletion removes the last known slot. Finding no usable KeyPackage
+also returns this error while the journal keeps a publication of the peer in a <code>d</code> slot that the lookup did not account
+for: the reads returned neither that publication nor a newer one in the same slot (not counting one dated past the
+clock-skew allowance), the journal knows no newer one there either, and no deletion request covers it. The journal keeps
+a publication for 30 days and five minutes from its creation and holds a bounded number of publications and deletion
+requests. A publication it has dropped no longer blocks a verdict, and a deletion request it has dropped no longer
+accounts for one. A relay list published in the same second as the peer's and naming other relays never supports an
+incompatibility. If a tied list names an eligible outbox that no KeyPackage read covered, the start reports an
+incomplete lookup rather than a missing KeyPackage. This can happen when the two lists together name more outboxes
+than one read admits.
 <code>start_direct_conversation</code> is the same call with default options, which leave disappearing messages disabled.</p>
 <p>There is no immutable cross-client DM provenance, so MDK cannot prove legacy groups eligible for automatic admin repair.
 Legacy and generic groups retain their authoritative roles, including unnamed two-member groups. Clients using generic
@@ -478,7 +505,8 @@ This also applies to another account on the same installation: its local package
 shortcut, and its published package must be reachable on relays. Relay freshness is not proof that the recipient still
 owns private material; it avoids authorizing from a stale local copy.</li>
 <li>Hosts may prewarm the same bounded composition lookup without reserving packages or durably admitting strangers; the
-final action reuses discovery routes but fetches packages again before the mutation validates them. Each prewarm call
+final action still discovers routes, reads unexpired prewarmed outboxes only as hints, and fetches packages again
+before the mutation validates them; only a later prewarm skips discovery. Each prewarm call
 requests a fresh readiness signal, so debounce roster changes. The process-local prewarm cache keeps only bounded
 relay metadata; only completed discovery and advertised-outbox metadata hops renew its freshness deadline, and a
 usable package returned after an incomplete metadata hop does not make previously cached routes fresh.</li>
@@ -489,7 +517,7 @@ result is advisory and does not guarantee a fresh relay lookup or acceptance by 
 safe configured discovery endpoints that were not already searched. Explicit bootstrap endpoints supply this set for
 direct directory lookups. Successful advertised lookups skip the supplementary pass. Recovery keeps observed
 replacement barriers and requires complete package coverage and completed deletion queries for each usable candidate
-across the searched routes. Separate exact-event and timestamp-scoped coordinate filters ask for one signed deletion;
+across the searched routes, and for the newest refused candidate before it reports an incompatibility. Separate exact-event and timestamp-scoped coordinate filters ask for one signed deletion;
 unrelated deleted posts cannot fill their limits. Any verified matching deletion rejects the candidate, even when
 another route is incomplete. Accepting a candidate requires complete empty queries on every required route; unknown
 coverage and the twelve-candidate budget remain retryable. Signed deletions cannot revive an older slot version.
@@ -536,6 +564,20 @@ notifications and invitation recovery. Quiet observations return repaired deltas
 MLS commit. Cancellation preserves the owning client's pending work; these queues are session-local, not a crash-durable
 event journal.</p>
 <h2 id="conversations">Conversations</h2>
+<p><strong>Consuming received messages in local insertion order.</strong> Rust consumers can subscribe to runtime events before
+their initial read, then call <code>messages_after_insert_order(account, query, after)</code> with a group, a positive page
+limit and a saved <code>AppMessageRecord::insert_order</code> (zero for a first read). The query returns matching source rows in
+ascending local insertion order, including late arrivals with older sender timestamps. Process each page in order and
+save the position of the last successfully handled row, including rows deliberately skipped (for example, sent or
+invalidated rows). Repeat until empty. Keep the mark with the account-device database, group and kind filter that
+produced it. Coordinate checkpointing with consumer side effects if processing must survive a crash without duplicates.</p>
+<p>Use <code>MessageReceived</code> to wake the reader for that group. After receiver lag or restart, drain every tracked group.
+Ordinary inbound projection commits a retained source before broadcasting. Recovery can announce an existing row
+again. Imported history can add rows without a <code>MessageReceived</code>, and an edit targeting erased content can have no
+stored row. Reconcile periodically if silent inserts matter.
+Each page excludes blocked authors, blocked pending invites, retired stream starts and rows past their stored expiry.
+Unblocking, updates and invalidations can change earlier results without moving their positions. Reread earlier rows
+when reconciling those changes. The existing <code>messages_with_query</code> limit selects the newest window by sender timestamp.</p>
 <ul>
 <li><strong>Timeline search.</strong> <code>timeline_messages_with_query</code> and <code>subscribe_timeline_messages</code> accept <code>TimelineMessageQuery</code>.
 The query combines literal Unicode-lowercased substring search, sender, inclusive <code>since</code>, exclusive <code>until</code>, and
@@ -550,17 +592,17 @@ wall-clock windows refresh from storage instead of applying unfiltered projectio
 <li><strong>Drafts.</strong> Rust app/runtime draft commands expose selected metadata, conditional save/clear, keyed attachment bytes,
 and revision-bound sends. Post-commit invalidations let conversation owners reload the selected composer; durable
 outbox acceptance clears only the submitted revision. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/further-context/conversation-drafts.md">draft lifecycle contract</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/further-context/conversation-drafts.md">draft lifecycle contract</a>.</li>
 <li><strong>Presentation.</strong> The shared conversation presentation builds a compact header, shared capability hints, and a
 complete dictionary for its bounded visible identity references from local caches. Native management policy delegates
 to the same Rust selector. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/further-context/conversation-presentation.md">conversation presentation contract</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/further-context/conversation-presentation.md">conversation presentation contract</a>.</li>
 <li><strong>Live window.</strong> <code>MarmotAppRuntime::open_conversation_window</code> combines that presentation with bounded history,
 retained read state, and the selected draft in one initial/live handle. It opens at first unread or latest, follows
 new arrivals in latest mode, preserves explicit/history anchors, and serializes paging with refreshes. Capture
 failures keep timed retries; account teardown and subscription drop close the handle. It never marks read or loads
 attachment bytes. UniFFI and C expose the same handle. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/further-context/conversation-live-window-plan.md">live conversation contract</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/further-context/conversation-live-window-plan.md">live conversation contract</a>.</li>
 </ul>
 <p><code>MarmotAppRuntime::submit_media_attachments</code> admits previously uploaded references
 with an optional <code>reply_to_message_id</code> before its client-token argument. A target
@@ -576,6 +618,52 @@ Reply references with missing, malformed, or conflicting targets fail before
 any PUT. Both wrappers retain the lowercase target through upload and durable
 admission without consulting the composer. With <code>send</code> false, their existing
 upload-only behavior is unchanged.</p>
+<h2 id="agent-events">Agent events</h2>
+<p>Agent programs (marmot-agents) send agent items as kind 1201 and people's answers and controls as kind 1202, in the
+shape of marmot-agents <code>docs/design/agent-kinds.md</code> (D-076). The content is a plain rendering; everything else is in
+tags. MDK renames one tag of that design: a turn names the chat message that started it with
+<code>[&quot;started_by&quot;, &lt;event id&gt;]</code>, not <code>e</code>, so an edit of the item still has exactly one <code>e</code> tag.</p>
+<ul>
+<li><strong>Sending.</strong> <code>submit_custom_event</code> (crash-safe, by client token) and <code>send_custom_event</code> take kinds 1201 and 1202.
+An item must carry <code>v</code>, <code>state</code>, <code>title</code>, <code>harness</code>, <code>item_id</code>, <code>seq</code> and <code>fields</code> (JSON with a <code>type</code>), and an <code>e</code>
+only as the parent of an item in a thread (below); a request must carry one <code>p</code> and <code>details</code> (JSON with an
+<code>action</code>). Every other tag passes through unchanged. Each
+encoded event, an item's edits included, is at most <code>AGENT_EVENT_MAX_BYTES</code> (64 KiB); a larger one is refused.</li>
+<li><strong>Later versions.</strong> <code>submit_tagged_edit_for_local_send(original_token, content, tags, token)</code> with the original
+item's token sends a kind-1009 edit naming the item's first event and carrying the whole item again with a higher
+<code>v</code>. Resubmitting a token after a restart returns the same event and sends nothing new.</li>
+<li><strong>Only to the members it was for.</strong> <code>submit_custom_event_to_members</code> and
+<code>submit_tagged_edit_for_local_send_to_members</code> take the member accounts (hex pubkeys, the sender's included) the
+event may reach. The engine checks the group's member accounts when it encrypts the event, so an event still queued
+when another account joins is not sent: <code>local_send_status</code> reports <code>RefusedNewMembers</code> and its row is retracted.
+A listed account's devices, including ones it links later, receive it.</li>
+<li><strong>Projection.</strong> One row per item at its first event, holding the version with the highest <code>v</code>: its content and
+tags replace the row's, an older version that arrives late changes nothing, and an edit that arrives before its
+item is applied when the item arrives. The row is not marked edited. Within one second a turn's rows are
+ordered by the first event's <code>seq</code>. <code>TimelineMessageRecord::agent_item</code> is the parsed latest version, with its
+<code>settles</code>; it is <code>None</code> for an item MDK cannot read, such as the old shape. A kind 1202 has no row.</li>
+<li><strong>Late joiners.</strong> A member added after an item began never gets its first event, only its later edits, and each
+edit carries the whole item. Until the first event arrives (it may come in a sibling's history), the first edit
+this device received stands in for it (not the one with the earliest <code>created_at</code>, which its sender chooses): the row has the first event's id, sits at that edit's place, shows the highest version, and has
+<code>agent_item_first_event_missing</code> set, so the app can say the item started earlier. An item in a thread stays in
+it when its edits repeat <code>E</code>/<code>K</code>/<code>P</code>; without them it shows in the main timeline. Only the sender of that
+edit can change or delete the row, and its retention and import source are that edit's. Once retention removes
+an item, an edit of it that arrives later does not show it again.</li>
+<li><strong>Subagent threads.</strong> A subagent is a thread hanging from its <code>task</code> item (marmot-agents D-121). Every item in it
+carries NIP-22's tags: <code>E</code>/<code>K</code>/<code>P</code> name the top-level subagent's <code>task</code> item and <code>e</code>/<code>k</code>/<code>p</code> the immediate parent,
+and the subagent's words are kind 1111 comments with the same tags. MDK places such an item in its thread
+(<code>TimelineMessageRecord::thread</code>) and quotes its parent in <code>reply_to_message_id_hex</code> unless it names <code>started_by</code>.
+An edit names its target with <code>e</code>, so it carries no parent <code>e</code>; it may repeat <code>E</code>/<code>K</code>/<code>P</code>, and the item stays
+where its first event placed it. A person answers in the thread with <code>send_thread_message</code>, which names the item's
+root and the item as its parent. The rules are in
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/overview/thread-messages.md#agent-items-in-threads">Replies and Thread Messages</a>.</li>
+<li><strong>Alerts.</strong> An item notifies only while its latest version is an approval or a question that is <code>waiting</code>, or a
+turn that ended <code>failed</code>; its notification is keyed by the item's first event. Kind 1202 never notifies, and nor
+does a chat message tagged <code>[&quot;phase&quot;, &quot;commentary&quot;]</code> or the agent's own words in a thread under one of its items;
+those words never count as unread either.</li>
+<li><strong>Receiving requests.</strong> A kind 1202 arrives as <code>MessageReceived</code> like any other message and is read with
+<code>message_by_id</code> or <code>messages_after_insert_order</code>; <code>AgentRequest::from_tags</code> reads its agent, item and action.</li>
+</ul>
 <h2 id="encrypted-media-endpoints">Encrypted media endpoints</h2>
 <p>Encrypted media and encrypted group images are uploaded as opaque <code>application/octet-stream</code> blobs. A compatible Blossom
 server must accept arbitrary binary data rather than only recognizable image, audio, or video payloads. New groups sign
@@ -848,6 +936,20 @@ windows. Live rows have no provenance. The legacy <code>imported_from</code> fie
 not distinguish live history from a backup. A backup is &quot;restored from backup&quot;, never an unnamed device; its public
 archive identity proves neither its writer nor historical authorship. The UniFFI and C timeline/conversation DTOs
 carry the same typed provenance; their legacy sibling field stays unchanged.</p>
+<p>Imported history carries the chat's app events (messages, reactions, edits, polls, attachment keys and the like)
+but deliberately leaves out two kinds of timeline rows, so a chat's imported stretch shows neither:</p>
+<ul>
+<li><strong>Group system rows</strong> (kind 1210: renames, photo changes, admin changes, members added, removed or leaving,
+disappearing-timer changes). Each device derives these from the commits its own MLS state processed, and the
+timeline marks them as authenticated group state. A new device never processed the commits before it joined, so
+it cannot vouch for them, and MDK does not present a sibling's account of them as authenticated.</li>
+<li><strong>Deleted and admin-removed messages.</strong> The deletion erased the message's content, so no placeholder can be
+checked against the message's id. An author's kind 5 or an admin's kind 4891 is imported with the history, so it
+still hides the message if the original arrives later. A legacy kind 5 that removed another author's message is not
+honored on the new device.</li>
+</ul>
+<p>A backup leaves out the same two kinds of rows. Changes made after the device joined show as usual. To explain the
+gap, a host can say that group changes and deleted messages from before this device was linked are not shown.</p>
 <p><code>MarmotAppRuntime::chat_history_imports(account_ref)</code> lists each held chat whose history is <code>Receiving</code> (a delivery
 waits to be imported; <code>retrying</code> once an attempt to get its bundle failed) or <code>Imported</code> (the latest import's source and time).
 It shows facts only: a chat with nothing to bring sends nothing, so no chat waits for one, and a delivery that expired
@@ -968,6 +1070,8 @@ groups on.</p>
 <code>slot_id_hex</code>. On the approver, <code>remaining</code> counts eligible chats that still need an Add. On the new device,
 <code>on_new_device</code> is true and <code>remaining</code> counts expected chats that have yet to join locally. Show the joining banner while
 that count is positive. Zero means complete for the reported <code>total</code>. The total can change as the approver's chats change.
+<code>closed</code> counts the approver's chats that take no device of this account, which <code>total</code> leaves out, so the new device can
+say how many stayed behind; the approver lists them, each with its reason, through <code>chats_closed_to_linked_devices</code>.
 An absent entry means progress is unavailable, including before a complete report arrives, with older peers, after opt-out,
 or when the direct-add window expires. History import and chats known only to other siblings have their own lifecycles.</p>
 <p>Device linking (mdk#2628) runs through the account runtime. It requires the per-client <code>device_groups</code> switch
@@ -1076,15 +1180,16 @@ through relay synchronization.</p>
 <p><code>report_message</code> sends a kind-1984 NIP-56 report with a category and optional explanation. It references a message event
 directly, without a revision tag or per-reporter deduplication. Admins use <code>dismiss_reports</code> to label specific report
 events with kind 1985 and an optional explanation. Each label is independent.</p>
-<p>The existing <code>delete_message</code> API sends kind 4891 for admin deletion of a whole chat, including an unreported message or
-the admin's own message. Kind 5 remains author-only retraction. Admin authorization comes from authenticated source
+<p>The existing <code>delete_message</code> API sends kind 4891 for admin deletion of another account's whole chat, reported or not.
+An admin deleting their own message sends kind 5 like any author, so it shows as deleted by its author. Kind 5 remains
+author-only retraction. Admin authorization comes from authenticated source
 state; later demotion does not revoke an established verdict. Group size and name do not affect authorization.</p>
 <p><code>content_reports</code> lists individual reports, optionally filtered to a message. <code>report_dismissals</code> lists admin labels.
 <code>reported_message</code> returns a reported target's current deletion-masked projection, bypassing personal blocking. Timeline
 records expose <code>has_reports</code> through existing subscriptions. There is no shared queue, counter, or aggregate review
 status. Hosts choose review UI and notifications. Report explanations follow their own retention and survive target
 deletion while retained.</p>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/overview/content-moderation.md">the implementation contract</a> for source-state
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/overview/content-moderation.md">the implementation contract</a> for source-state
 authorization, durable recovery, retention, and client compatibility.</p>
 <h2 id="moderation-reports-to-the-operator">Moderation reports to the operator</h2>
 <p><code>MarmotAppRuntime::submit_moderation_report</code> privately reports an account to the deployment's moderation team. It
@@ -1098,12 +1203,12 @@ never authenticates as the account. The signed wrap is staged in the account dat
 <code>CompletionUnknown</code> outcomes are retried in the background after <code>catch_up_accounts</code>, or on demand with
 <code>retry_pending_moderation_reports</code>. Repeats within 10 minutes return the existing outcome. Each account may send 20
 reports per hour. Sign-out and wipe delete the account's queued reports.</p>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/docs/marmot-architecture/moderation-reports.md">moderation reports</a> for the wire format and reader steps.</p>
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/moderation-reports.md">moderation reports</a> for the wire format and reader steps.</p>
 <h2 id="audit-v5-welcome-evidence">Audit v5 Welcome evidence</h2>
-<p>Opt-in audit recording writes v5 files (see <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-forensics/README.md"><code>marmot-forensics</code></a>); historical v4 files
+<p>Opt-in audit recording writes v5 files (see <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-forensics/README.md"><code>marmot-forensics</code></a>); historical v4 files
 stay local until retention expires them. With audit logging enabled, the app records v5 Welcome evidence from
 real founding, publication, receipt, peel, join and checkpoint boundaries. The
-<a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-app/tests/audit-v5-welcome-probe.md">Welcome probe notes</a> describe those boundaries and the unit tests that exercise them:</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-app/tests/audit-v5-welcome-probe.md">Welcome probe notes</a> describe those boundaries and the unit tests that exercise them:</p>
 <pre><code class="language-sh">cargo test -p marmot-app --lib audit_v5_probe -- --nocapture --test-threads=1
 </code></pre>
 <p>Local forensic files expire automatically 30 days after their last write, including files that have not been
@@ -1117,8 +1222,8 @@ cargo test -p marmot-app --features test-policy-overrides
 # Opt-in OTLP exporter wire encoding and push:
 cargo test -p marmot-app --features otlp-export
 </code></pre>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/3fce95465cdea1edc8456dbd1c6691d1c8dc1f2e/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a> for the module map, invariants, and privacy-safe telemetry rules.</p>
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a> for the module map, invariants, and privacy-safe telemetry rules.</p>
 </div></div></div><!--[--><!--]--></div><footer class="vp-page-meta"><!----><div class="vp-meta-item git-info"><!----><!----></div></footer><nav class="vp-page-nav" aria-label="page navigation"><a class="route-link auto-link prev" href="/docs/native-apps.html" aria-label><!--[--><div class="hint"><span class="arrow left"></span> Prev</div><div class="link"><span class="external-link">Native apps · MarmotKit</span></div><!--]--></a><a class="route-link auto-link next" href="/docs/c-interface.html" aria-label><!--[--><div class="hint">Next <span class="arrow right"></span></div><div class="link"><span class="external-link">C and native hosts</span></div><!--]--></a></nav><!--[--><!--]--></main><!--]--></div><div id="mm-footer-wrap"><div class="mm-container"><nav class="navfoot-items" style="--mm-footer-link-rows:5;"><!--[--><div class="navfoot-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><div class="bottom"><div class="copyright"><span>©2025–2026 <a href="https://ipf.dev/">Internet Privacy Foundation</a>. </span><span>All rights reserved.</span></div><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></div></div></div></div><!--[--><!--]--><!--]--></div>
-    <script type="module" src="/assets/app-VMG2iPpl.js" defer></script>
+    <script type="module" src="/assets/app-CS41ESqh.js" defer></script>
   </body>
 </html>
