@@ -1,6 +1,6 @@
 # Terminal and scripts
 
-> MDK 0.20.0 · [Read on Marmot](https://marmot.build/docs/cli.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/cli/README.md)
+> MDK 0.21.0 · [Read on Marmot](https://marmot.build/docs/cli.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/cli/README.md)
 
 ## wn
 
@@ -416,7 +416,7 @@ wn usage-diagnostics disable
 *   `users search` searches your follow graph; `--radius START..END` defaults to `0..1` (0 is you, 1 who you follow, 2 follows-of-follows).
 *   `notifications subscribe` (deprecated) streams daemon-backed local notification updates as JSON lines.
 *   `relay-stats` prints device-local relay telemetry: aggregate lifecycle counters, cross-relay arrival spread, per-relay first-deliverer and first-event/EOSE timing, and redacted relay health. It reads the live `wnd` runtime when a daemon socket exists. Per-relay rows use opaque device-local indices, never relay URLs.
-*   `usage-diagnostics show|enable|disable` manages the local combined "Share usage and diagnostics" permission. An active `wnd` owns the update. Audit consent is separate. See the [host and operator contract](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/marmot-architecture/usage-diagnostics.md) for disclosure, endpoint/key configuration, and reporting limitations.
+*   `usage-diagnostics show|enable|disable` manages the local combined "Share usage and diagnostics" permission. An active `wnd` owns the update. Audit consent is separate. See the [host and operator contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/usage-diagnostics.md) for disclosure, endpoint/key configuration, and reporting limitations.
 
 ### Sync
 
@@ -582,8 +582,8 @@ The intended first-class public installer is the namespaced Homebrew tap, whose 
 brew install marmot-protocol/tap/wn
 ```
 
-The formula lives in `github.com/marmot-protocol/homebrew-tap`; the project-side checklist is [`docs/release/wn-homebrew.md`](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/docs/release/wn-homebrew.md). `cargo install wn-cli` from crates.io is not available: the workspace has `publish = false` and the CLI depends on local workspace crates.
+The formula lives in `github.com/marmot-protocol/homebrew-tap`; the project-side checklist is [`docs/release/wn-homebrew.md`](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/release/wn-homebrew.md). `cargo install wn-cli` from crates.io is not available: the workspace has `publish = false` and the CLI depends on local workspace crates.
 
 ## Changelog
 
-Release notes for the CLI crate live in [`CHANGELOG.md`](https://github.com/marmot-protocol/mdk/blob/7b5f842689ba62a9554a6bde7652249f94a94666/crates/cli/CHANGELOG.md).
+Release notes for the CLI crate live in [`CHANGELOG.md`](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/cli/CHANGELOG.md).
