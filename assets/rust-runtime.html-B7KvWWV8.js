@@ -1,4 +1,4 @@
-import{c as a,b as t,d as i,u as e,r,o as s}from"./app-DitmOoX1.js";const c="mdk",d="0.21.0",l="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-app/README.md",h=`<div id="marmot-app" class="mm-source-title">marmot-app</div>
+import{c as a,b as t,d as i,u as e,r,o as s}from"./app-D6j3ZgBB.js";const c="mdk",d="0.22.0",l="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-app/README.md",h=`<div id="marmot-app" class="mm-source-title">marmot-app</div>
 <p><code>marmot-app</code> is the multi-account app runtime for Marmot clients. It wires the app-owned <code>AccountHome</code> to encrypted
 session storage, the Nostr MLS peeler, the Nostr transport adapter, and relay-backed transport state, and exposes the
 result as <code>MarmotApp</code> / <code>MarmotAppRuntime</code>. It sits below presentation layers (<code>wn</code>, the UniFFI and C bindings) and above
@@ -37,7 +37,7 @@ runtime-owned subscriptions plus typed events; explicit catch-up remains availab
 <p>Account workers start authenticated rejoin for durably and natively <code>Unrecoverable</code> copies without
 restarting healthy peers or requiring a host Repair command. The existing Repair action can rearm an eligible
 parked episode; restarting alone does not reset its budget. Usable forks retain explicit replacement consent.
-See the <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/invitation-recovery.md#automatic-rejoin-of-an-unrecoverable-copy">automatic rejoin contract</a>
+See the <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/invitation-recovery.md#automatic-rejoin-of-an-unrecoverable-copy">automatic rejoin contract</a>
 for device authorization, durable retries and the limits of history recovery.</p>
 <p>The runtime exposes account status, group listing/showing, message listing, and snapshot-plus-live subscription APIs,
 so CLI and native surfaces never open the databases directly.</p>
@@ -99,12 +99,12 @@ These session-local rows do not establish message delivery.
 See the <a href="__MARMOT_BASE__docs/native-apps.html#relay-liveness">binding contract</a> for state and privacy semantics.</p>
 <p><strong>Shutdown.</strong> Hosts whose process can be suspended must call <code>MarmotAppRuntime::shutdown_and_close</code>, which closes every
 database and releases file locks; <code>shutdown</code> alone does not. See
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/overview/local-artifact-safety.md">local artifact safety</a>. A projection update
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/overview/local-artifact-safety.md">local artifact safety</a>. A projection update
 reaches live subscriptions only after the write behind it has committed, so an update a host received that way is
 still stored after <code>shutdown_and_close</code>.</p>
-<p>For where the code lives (<code>src/runtime/</code>, <code>src/client/</code>, <code>src/media/</code>, and so on; the user directory is the <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/nostr-directory"><code>nostr-directory</code></a> crate
-and the diagnostics exporters are the <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-observability"><code>marmot-observability</code></a> crate) see
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a>.</p>
+<p>For where the code lives (<code>src/runtime/</code>, <code>src/client/</code>, <code>src/media/</code>, and so on; the user directory is the <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/nostr-directory"><code>nostr-directory</code></a> crate
+and the diagnostics exporters are the <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-observability"><code>marmot-observability</code></a> crate) see
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a>.</p>
 <h2 id="remote-signer-accounts">Remote signer accounts</h2>
 <p>The runtime owns NIP-46 sessions for <code>bunker://</code> and client-initiated
 <code>nostrconnect://</code> pairing. Each account has an independent transport and
@@ -123,7 +123,7 @@ Explicit session cancellation, disconnect, or logout interrupts adoption; shutdo
 interrupts and settles owned adoption before returning. Failed completed-account
 rebind restores prior local signer state and activation, but does not retract
 already-published KeyPackages. Host callback/NIP-55 login behavior is unchanged.
-See <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/external-signer-accounts.md#nip-46-sessions">external signer accounts</a>
+See <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/external-signer-accounts.md#nip-46-sessions">external signer accounts</a>
 for pairing, permission versions, recovery, cancellation, and credential storage.</p>
 <h2 id="socks5-routing">SOCKS5 routing</h2>
 <p>Set the process environment before the first network-policy use (including runtime or NIP-46 client construction):</p>
@@ -221,7 +221,7 @@ setup still owns its lists.</li>
 KeyPackage ref separately. Normal publish reuses only a cached current-profile last-resort package; explicit rotate, a
 legacy cache entry, or a lifetime-policy rejection creates a new current-profile package under the same slot. The
 session runtime refreshes the slot at least weekly, after a consumed Welcome and when supported capabilities change;
-see <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-session/README.md#this-devices-keypackage-slot">marmot-session</a>.</p>
+see <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-session/README.md#this-devices-keypackage-slot">marmot-session</a>.</p>
 <p><strong>Inventory.</strong> <code>account_key_package_records</code> / <code>account_key_packages</code> expose one current relay event per addressable
 slot in the validated fetch window. <code>account_key_package_relay_events</code> returns that window's current and superseded
 public events, so a client can delete a superseded event id without targeting the current winner or inventing a second
@@ -490,17 +490,17 @@ wall-clock windows refresh from storage instead of applying unfiltered projectio
 <li><strong>Drafts.</strong> Rust app/runtime draft commands expose selected metadata, conditional save/clear, keyed attachment bytes,
 and revision-bound sends. Post-commit invalidations let conversation owners reload the selected composer; durable
 outbox acceptance clears only the submitted revision. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/further-context/conversation-drafts.md">draft lifecycle contract</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/further-context/conversation-drafts.md">draft lifecycle contract</a>.</li>
 <li><strong>Presentation.</strong> The shared conversation presentation builds a compact header, shared capability hints, and a
 complete dictionary for its bounded visible identity references from local caches. Native management policy delegates
 to the same Rust selector. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/further-context/conversation-presentation.md">conversation presentation contract</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/further-context/conversation-presentation.md">conversation presentation contract</a>.</li>
 <li><strong>Live window.</strong> <code>MarmotAppRuntime::open_conversation_window</code> combines that presentation with bounded history,
 retained read state, and the selected draft in one initial/live handle. It opens at first unread or latest, follows
 new arrivals in latest mode, preserves explicit/history anchors, and serializes paging with refreshes. Capture
 failures keep timed retries; account teardown and subscription drop close the handle. It never marks read or loads
 attachment bytes. UniFFI and C expose the same handle. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/further-context/conversation-live-window-plan.md">live conversation contract</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/further-context/conversation-live-window-plan.md">live conversation contract</a>.</li>
 </ul>
 <p><code>MarmotAppRuntime::submit_media_attachments</code> admits previously uploaded references
 with an optional <code>reply_to_message_id</code> before its client-token argument. A target
@@ -554,7 +554,7 @@ and the subagent's words are kind 1111 comments with the same tags. MDK places s
 An edit names its target with <code>e</code>, so it carries no parent <code>e</code>; it may repeat <code>E</code>/<code>K</code>/<code>P</code>, and the item stays
 where its first event placed it. A person answers in the thread with <code>send_thread_message</code>, which names the item's
 root and the item as its parent. The rules are in
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/overview/thread-messages.md#agent-items-in-threads">Replies and Thread Messages</a>.</li>
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/overview/thread-messages.md#agent-items-in-threads">Replies and Thread Messages</a>.</li>
 <li><strong>Alerts.</strong> An item notifies only while its latest version is an approval or a question that is <code>waiting</code>, or a
 turn that ended <code>failed</code>; its notification is keyed by the item's first event. Kind 1202 never notifies, and nor
 does a chat message tagged <code>[&quot;phase&quot;, &quot;commentary&quot;]</code> or the agent's own words in a thread under one of its items;
@@ -1087,7 +1087,7 @@ state; later demotion does not revoke an established verdict. Group size and nam
 records expose <code>has_reports</code> through existing subscriptions. There is no shared queue, counter, or aggregate review
 status. Hosts choose review UI and notifications. Report explanations follow their own retention and survive target
 deletion while retained.</p>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/overview/content-moderation.md">the implementation contract</a> for source-state
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/overview/content-moderation.md">the implementation contract</a> for source-state
 authorization, durable recovery, retention, and client compatibility.</p>
 <h2 id="moderation-reports-to-the-operator">Moderation reports to the operator</h2>
 <p><code>MarmotAppRuntime::submit_moderation_report</code> privately reports an account to the deployment's moderation team. It
@@ -1101,12 +1101,12 @@ never authenticates as the account. The signed wrap is staged in the account dat
 <code>CompletionUnknown</code> outcomes are retried in the background after <code>catch_up_accounts</code>, or on demand with
 <code>retry_pending_moderation_reports</code>. Repeats within 10 minutes return the existing outcome. Each account may send 20
 reports per hour. Sign-out and wipe delete the account's queued reports.</p>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/moderation-reports.md">moderation reports</a> for the wire format and reader steps.</p>
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/moderation-reports.md">moderation reports</a> for the wire format and reader steps.</p>
 <h2 id="audit-v5-welcome-evidence">Audit v5 Welcome evidence</h2>
-<p>Opt-in audit recording writes v5 files (see <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-forensics/README.md"><code>marmot-forensics</code></a>); historical v4 files
+<p>Opt-in audit recording writes v5 files (see <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-forensics/README.md"><code>marmot-forensics</code></a>); historical v4 files
 stay local until retention expires them. With audit logging enabled, the app records v5 Welcome evidence from
 real founding, publication, receipt, peel, join and checkpoint boundaries. The
-<a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-app/tests/audit-v5-welcome-probe.md">Welcome probe notes</a> describe those boundaries and the unit tests that exercise them:</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-app/tests/audit-v5-welcome-probe.md">Welcome probe notes</a> describe those boundaries and the unit tests that exercise them:</p>
 <pre><code class="language-sh">cargo test -p marmot-app --lib audit_v5_probe -- --nocapture --test-threads=1
 </code></pre>
 <p>Local forensic files expire automatically 30 days after their last write, including files that have not been
@@ -1114,11 +1114,12 @@ uploaded. Daily rotation keeps roughly 30 days of history with up to one extra d
 open and hourly across every account and failed-wipe remnant, even with recording or uploads disabled. Legacy files
 age out without rewriting their contents. The separate key-reveal security log is excluded.</p>
 <h2 id="run-the-tests">Run the tests</h2>
-<pre><code class="language-sh">cargo test -p marmot-app
+<p>Unit tests run with <code>-p marmot-app</code>; the integration tests in <code>tests/</code> are the separate <code>marmot-app-tests</code> package.</p>
+<pre><code class="language-sh">cargo test -p marmot-app -p marmot-app-tests
 # Accelerated recovery/retry scenarios (also enabled by workspace CI):
-cargo test -p marmot-app --features test-policy-overrides
+cargo test -p marmot-app -p marmot-app-tests --features test-policy-overrides
 # Opt-in OTLP exporter wire encoding and push:
-cargo test -p marmot-app --features otlp-export
+cargo test -p marmot-app -p marmot-app-tests --features otlp-export
 </code></pre>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a> for the module map, invariants, and privacy-safe telemetry rules.</p>
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-app/AGENTS.md"><code>AGENTS.md</code></a> for the module map, invariants, and privacy-safe telemetry rules.</p>
 `,g={__name:"rust-runtime.html",setup(p){return(u,n)=>{const o=r("DocumentationPage");return s(),a("div",null,[n[0]||(n[0]=t("h1",{id:"rust-application-runtime",tabindex:"-1"},[t("a",{class:"header-anchor",href:"#rust-application-runtime"},[t("span",null,"Rust application runtime")])],-1)),i(o,{document:{repo:e(c),version:e(d),sourceUrl:e(l),html:e(h)}},null,8,["document"])])}}},v=JSON.parse('{"path":"/docs/rust-runtime.html","title":"Rust application runtime","lang":"en-US","frontmatter":{"title":"Rust application runtime","description":"Use the Rust application runtime to manage Marmot accounts, messaging, storage, and networking in a Rust application.","pageClass":"mm-docs","editLink":false,"sidebarDepth":0,"head":[["link",{"rel":"canonical","href":"https://marmot.build/docs/rust-runtime.html"}],["link",{"rel":"describedby","href":"https://marmot.build/llms.txt"}],["meta",{"property":"og:type","content":"website"}],["meta",{"property":"og:site_name","content":"Marmot"}],["meta",{"property":"og:title","content":"Rust application runtime | Marmot"}],["meta",{"property":"og:description","content":"Use the Rust application runtime to manage Marmot accounts, messaging, storage, and networking in a Rust application."}],["meta",{"property":"og:url","content":"https://marmot.build/docs/rust-runtime.html"}],["meta",{"property":"og:image","content":"https://marmot.build/images/share.png"}],["meta",{"property":"og:image:width","content":"1200"}],["meta",{"property":"og:image:height","content":"630"}],["meta",{"property":"og:image:alt","content":"Marmot wordmark and illustration"}],["meta",{"name":"twitter:card","content":"summary_large_image"}],["link",{"rel":"alternate","type":"text/markdown","href":"https://marmot.build/docs/rust-runtime.md"}]]},"git":{"contributors":[{"name":"Vladimir Krstic","username":"","email":"hello@vladimir.design","commits":1},{"name":"erskingardner","username":"erskingardner","email":"202880+erskingardner@users.noreply.github.com","commits":1,"url":"https://github.com/erskingardner"}],"changelog":[{"hash":"0330b27fbdf24e99917ca75283be54594a9152e3","time":1794986838000,"email":"202880+erskingardner@users.noreply.github.com","author":"Jeff Gardner","message":"Add Marmot analytics and search discovery metadata"},{"hash":"c888f0667b4e8801123658fa88f21a9a1ee5c7b5","time":1794346037000,"email":"hello@vladimir.design","author":"Vladimir Krstic","message":"Refresh Marmot website and sync ecosystem content"}]},"filePathRelative":"docs/rust-runtime.md"}');export{g as comp,v as data};

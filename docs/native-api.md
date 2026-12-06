@@ -1,12 +1,12 @@
 # MarmotKit API
 
-> MDK 0.21.0 · [Read on Marmot](https://marmot.build/docs/native-api.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/API-GUIDE.md)
+> MDK 0.22.0 · [Read on Marmot](https://marmot.build/docs/native-api.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/API-GUIDE.md)
 
 ## Complete MarmotKit method reference
 
-This reference inventories the UniFFI exports and is maintained alongside source changes. Start with the [integration guide](https://marmot.build/docs/native-apps.html#integration-guide-and-api-reference) for API selection, lifecycle, localization and ownership. For the 0.14.0 changes, read [0.13.0 → 0.14.0](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/integration/0.14.0.md).
+This reference inventories the UniFFI exports and is maintained alongside source changes. Start with the [integration guide](https://marmot.build/docs/native-apps.html#integration-guide-and-api-reference) for API selection, lifecycle, localization and ownership. For the 0.14.0 changes, read [0.13.0 → 0.14.0](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/integration/0.14.0.md).
 
-The [native-host test recipe](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/NATIVE-HOST-TESTS.md) exercises generated Swift against a local MockRelay with an injected thread-safe `SecretStore`, bounded delivery assertions, and same-root reopening. It also gives the corresponding Android configuration and callback signatures.
+The [native-host test recipe](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/NATIVE-HOST-TESTS.md) exercises generated Swift against a local MockRelay with an injected thread-safe `SecretStore`, bounded delivery assertions, and same-root reopening. It also gives the corresponding Android configuration and callback signatures.
 
 This inventories runtime/object methods, free functions and host callback methods. `AttachmentHistoryCursor`, `AccountAttachmentCursor`, `ChatStorageCursor`, `RetainedAttachmentsCursor` and `ChatListDraftVersionFfi` are opaque objects with no exported methods. Generated disposal/concurrency helpers are platform scaffolding, not additional MDK commands. C has a separate [complete symbol index](https://marmot.build/docs/c-api.html), including its lifetime helpers and compatibility-only entry points.
 
@@ -15,7 +15,7 @@ This inventories runtime/object methods, free functions and host callback method
 *   The generated reference uses Rust export spelling and types. Swift and Kotlin normally expose lowerCamelCase names (`attachment_local_assets` → `attachmentLocalAssets`). Constructors and native integer/optional/list/error syntax follow generated code from your cohort.
 *   `async fn` becomes Swift async / Kotlin suspend. A synchronous `fn` can perform storage I/O; run blocking operations off the UI thread. `Result` becomes the generated error path; `Option` is successful absence/stream closure as specified by the individual contract.
 *   **Current** means supported for its stated purpose, not that every app needs it. **Lower-level** means an intentional custom-client/primitive surface. **Compatibility** means a newer path is recommended for that listed use case; it is not a formal deprecation annotation, removal promise or requirement to rewrite custom clients. **Host callback** means implement it in the host, not call it as a runtime command.
-*   In the generated reference, source links lead to the Rust definitions. DTO field and variant definitions live in [conversions](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/src/conversions/), [errors](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/src/errors.rs), [Markdown types](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/src/markdown.rs) and the generated binding from the same release. Per-feature contracts in the README override no source behavior; report discrepancies.
+*   In the generated reference, source links lead to the Rust definitions. DTO field and variant definitions live in [conversions](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/src/conversions/), [errors](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/src/errors.rs), [Markdown types](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/src/markdown.rs) and the generated binding from the same release. Per-feature contracts in the README override no source behavior; report discrepancies.
 *   Object methods use their owning type explicitly. Distinguish each `next`/`snapshot` contract: a transfer subscription delivers its initial value from `next`, while a screen window has a separate initial snapshot. Do not infer cancellation support from another handle.
 
 ## Maintaining the reference
@@ -24,7 +24,7 @@ Add guidance here for each new export and remove entries for deleted exports. `j
 
 ## Swift cancellation adapters
 
-The published `MarmotKit.swift` includes these Swift-only methods from [`CancellableSubscriptions.swift`](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/swift-support/CancellableSubscriptions.swift). Each has the same result as the generated receive it names, but forwards Swift task cancellation to the native future and throws `CancellationError`; those receives are generated without `throws`, so they cannot. The last four generated `next()` methods throw and already forward cancellation; their adapters are the same call, kept for existing hosts. Cancellation does not close the subscription. These are not new Rust exports or Kotlin methods. See [subscription ownership](https://marmot.build/docs/native-apps.html#screen-snapshots-paging-and-ownership) for concurrent receive and cancellation races.
+The published `MarmotKit.swift` includes these Swift-only methods from [`CancellableSubscriptions.swift`](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/swift-support/CancellableSubscriptions.swift). Each has the same result as the generated receive it names, but forwards Swift task cancellation to the native future and throws `CancellationError`; those receives are generated without `throws`, so they cannot. The last four generated `next()` methods throw and already forward cancellation; their adapters are the same call, kept for existing hosts. Cancellation does not close the subscription. These are not new Rust exports or Kotlin methods. See [subscription ownership](https://marmot.build/docs/native-apps.html#screen-snapshots-paging-and-ownership) for concurrent receive and cancellation races.
 
 | Subscription | Swift signature |
 | --- | --- |
@@ -302,7 +302,7 @@ Read 1..=1048576 bytes at an offset from an opaque local asset reference. Unavai
 
 **Current.**
 
-Write a plaintext copy of one retained attachment for an OS surface that needs a real file (the Android package installer, the share sheet, "open with", Quick Look) and lend it under a lease. Use it only for those surfaces; in-app display and playback keep using `read_attachment_asset`. `None` means the attachment is not held locally, exactly as `attachment_local_assets` reports it; no download is started. The copy is `<account>/handoff/<lease>/<file_name>`, created owner-only, where `file_name` is the attachment's own name made safe (basename only, no separators, control characters or edge dots, at most 128 bytes) with an extension from the media type when it had none. It stays until `release_attachment_handoff`, account removal, or the account worker's next start in a new process; `shutdown_and_close` refuses new handoffs but keeps existing copies, and removing the attachment does not revoke a lease. Each call makes a separate copy. `control` reports copied bytes and cancels the copy, which then leaves nothing. Cancel only through `control`, never by cancelling the awaiting coroutine or task: a call cancelled just as it completes can drop the lease before the host sees it, leaving the copy until the account worker's next start in a new process deletes it. A copy the disk cannot hold beyond the attachment policy's `disk_reserve` fails with `StorageFull`. Works for bodies in the media store and in the legacy database layout. See [the handoff contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#handoff-leases).
+Write a plaintext copy of one retained attachment for an OS surface that needs a real file (the Android package installer, the share sheet, "open with", Quick Look) and lend it under a lease. Use it only for those surfaces; in-app display and playback keep using `read_attachment_asset`. `None` means the attachment is not held locally, exactly as `attachment_local_assets` reports it; no download is started. The copy is `<account>/handoff/<lease>/<file_name>`, created owner-only, where `file_name` is the attachment's own name made safe (basename only, no separators, control characters or edge dots, at most 128 bytes) with an extension from the media type when it had none. It stays until `release_attachment_handoff`, account removal, or the account worker's next start in a new process; `shutdown_and_close` refuses new handoffs but keeps existing copies, and removing the attachment does not revoke a lease. Each call makes a separate copy. `control` reports copied bytes and cancels the copy, which then leaves nothing. Cancel only through `control`, never by cancelling the awaiting coroutine or task: a call cancelled just as it completes can drop the lease before the host sees it, leaving the copy until the account worker's next start in a new process deletes it. A copy the disk cannot hold beyond the attachment policy's `disk_reserve` fails with `StorageFull`. Works for bodies in the media store and in the legacy database layout. See [the handoff contract](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#handoff-leases).
 
 ### `Marmot::release_attachment_handoff`
 
@@ -374,7 +374,7 @@ Observe initial transfer state and complete replacements for bounded source slot
 
 **Current.**
 
-Bounded local lookup for one active custom-emoji reaction, keyed by its `reactionMessageIdHex` within the account and chat. Returns the validated image attachment matching that reaction's shortcode, with its original message/source IDs and attachment index, or `None` when unavailable or unmatched. Starts no download. Use the target with ordinary automatic or explicit attachment acquisition and opaque local reads; re-resolve when the earliest active reaction ID changes. Never fetch an emoji tag URL directly. See [reaction artwork](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-HISTORY.md#reaction-artwork).
+Bounded local lookup for one active custom-emoji reaction, keyed by its `reactionMessageIdHex` within the account and chat. Returns the validated image attachment matching that reaction's shortcode, with its original message/source IDs and attachment index, or `None` when unavailable or unmatched. Starts no download. Use the target with ordinary automatic or explicit attachment acquisition and opaque local reads; re-resolve when the earliest active reaction ID changes. Never fetch an emoji tag URL directly. See [reaction artwork](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-HISTORY.md#reaction-artwork).
 
 The reaction ID must contain exactly 64 hexadecimal characters; malformed IDs return `InvalidMediaReference`. The lookup considers original `imeta` indices 0–99 only, source tag JSON and each candidate slot up to 16 KiB, and reaction content up to 64 UTF-8 bytes including colons. Oversized metadata, artwork outside those indices, or no eligible match returns `None`. The first well-formed definition of the exact content shortcode wins; later duplicates cannot replace an unmatched first definition.
 
@@ -400,13 +400,13 @@ Cheap local refresh signal, including for a fully loaded or empty library. Compa
 
 Read up to 1..=256 durable account-scoped attachment-body removal identities for host-owned derivative eviction. The page contains `removals`, `next_cursor`, `reset_required`, and `has_more`. Each removal carries the original `group_id_hex`, `message_id_hex`, `source_message_id_hex`, `attachment_index`, and historical `state` (`CleanedBySetting`, `Removed`, `CompletedUnretained`, or `Unavailable`), not current byte-read authorization.
 
-A missing cursor captures the current high water with no records and `reset_required=true`. Reconcile the entire derivative cache before persisting that captured cursor. Trimmed or unrecognized cursors, including another store/incarnation's cursor, require the same reset; malformed cursors can fail. Otherwise evict returned identities idempotently before persisting `next_cursor` and continue while `has_more`. Cursors are durable strings and must not be logged. The journal retains at most 4,096 records. This local query neither downloads nor reads bodies. See the [reconciliation contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#derivative-cache-removal-journal).
+A missing cursor captures the current high water with no records and `reset_required=true`. Reconcile the entire derivative cache before persisting that captured cursor. Trimmed or unrecognized cursors, including another store/incarnation's cursor, require the same reset; malformed cursors can fail. Otherwise evict returned identities idempotently before persisting `next_cursor` and continue while `has_more`. Cursors are durable strings and must not be logged. The journal retains at most 4,096 records. This local query neither downloads nor reads bodies. See the [reconciliation contract](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#derivative-cache-removal-journal).
 
 ### `Marmot::attachment_storage_usage`
 
 **Current.**
 
-Account-wide attachment storage for a Manage storage screen: `media_bytes` (media-store files, a file shared by several attachments counted once), `legacy_bytes` (bodies still in the account database; they move to the media store in the background), `attachment_count`, the database's `database_bytes` and `database_free_bytes`, and `migration` with `migration_bytes`: where moving legacy bodies into the media store stands (`Running` with the bytes left, `Paused` with the free space it still needs, `NotNeeded`, `Complete`, or `Compacting` while the database returns its free pages to the filesystem, with the other figures from just before), and `cache_bytes`: the avatar and group-image cache, which `clear_avatar_cache` empties and which is fetched again on demand. Reads no bodies and starts no worker. See [Manage storage](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#manage-storage).
+Account-wide attachment storage for a Manage storage screen: `media_bytes` (media-store files, a file shared by several attachments counted once), `legacy_bytes` (bodies still in the account database; they move to the media store in the background), `attachment_count`, the database's `database_bytes` and `database_free_bytes`, and `migration` with `migration_bytes`: where moving legacy bodies into the media store stands (`Running` with the bytes left, `Paused` with the free space it still needs, `NotNeeded`, `Complete`, or `Compacting` while the database returns its free pages to the filesystem, with the other figures from just before), and `cache_bytes`: the avatar and group-image cache, which `clear_avatar_cache` empties and which is fetched again on demand. Reads no bodies and starts no worker. See [Manage storage](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#manage-storage).
 
 ### `Marmot::attachment_storage_by_chat`
 
@@ -1088,13 +1088,31 @@ Acknowledge the recorded group-disband failure.
 
 **Current.**
 
-Invite the available accounts in `member_refs` into one Commit, returning ordered per-account outcomes. `summary` is absent for nonempty all-unavailable input; no Commit is created. Selection is not Welcome delivery. Empty input, native membership-edit refusals, authorization, and global runtime failures remain errors.
+Invite the available accounts in `member_refs` atomically into one Commit, returning ordered per-account outcomes. `summary` is absent for nonempty all-unavailable input; no Commit is created. Selection is not Welcome delivery. Empty input, oversized or mixed-limit invites, active durable invite plans on the group (`GroupCommitPending`), native membership-edit refusals, authorization, and global runtime failures remain errors; use `invite_members_with_plan` for durable size-driven multi-batch execution and typed per-invitee execution failures.
 
 ### `Marmot::invite_members_with_initial_admins`
 
 **Current.**
 
-Invite available accounts in `member_refs` and grant admin to selected accounts named in `initial_admin_refs` in the same Commit. Every initial admin must be a requested invitee; unavailable invitees receive no role. Returns the same optional summary and ordered member outcomes as `invite_members`.
+Invite available accounts in `member_refs` and grant admin to selected accounts named in `initial_admin_refs` atomically in the same Commit. Every initial admin must be a requested invitee; unavailable invitees receive no role. Returns the same optional summary and ordered member outcomes as `invite_members`; use `invite_members_with_plan` for durable multi-batch invites.
+
+### `Marmot::invite_members_with_plan`
+
+**Current.**
+
+Invite available accounts in `member_refs` (and promote `initial_admin_refs` in the same batch that adds them), returning `InviteMembersWithPlanResultFfi` (`invite` + optional `plan: Option<AppInvitePlanFfi>`). When all selected invitees fit within relay event limits and no durable invite plan is active on the group, executes on the single-Commit fast path with `plan = None`. Otherwise persists a SQLite-backed durable invite plan before staging batch 1, splits across sequential inline `Add` Commits when needed, keeps `initial_admins` aligned with the batch that adds them, surfaces `held_reason: Option<AppInvitePlanHoldReasonFfi>` (`GroupCommitUndelivered` / `GroupCatchingUp`) when waiting on delivery or catch-up, records typed per-invitee refusals (`EventTooLarge`, `MissingKeyPackage`, `StageFailed`, etc.) without blocking valid invitees, and resumes queued batches across worker maintenance and restarts.
+
+### `Marmot::invite_plans`
+
+**Current.**
+
+List durable batched invite plans (`Vec<AppInvitePlanFfi>`) for `group_id_hex`, or all active durable invite plans across the account when `group_id_hex` is `None`. Local SQLite read; sends nothing. Inspect `status`, `held_reason`, `pending_batches`, `in_flight`, and `members` to track background progress or typed per-invitee failures.
+
+### `Marmot::invite_plan`
+
+**Current.**
+
+Read one durable batched invite plan (`Option<AppInvitePlanFfi>`) by `plan_id`. Local SQLite read; returns `None` when absent.
 
 ### `Marmot::remove_members`
 
@@ -1590,7 +1608,7 @@ Send `text` as a reply that quotes `target_message_id`.
 
 **Current.**
 
-Send a NIP-22 thread message (kind 1111) that answers `parent_message_id`: text, already-uploaded attachments (keep each upload's `source_epoch_identity`), or both, plus application tags such as NIP-30 `emoji`. MDK finds the parent's thread in this device's timeline and builds the `E`/`K`/`P` root and `e`/`k` parent tags; `tags` must not carry those, or `imeta`. The parent must be stored and not deleted. Use it only from a thread view. A client without one answers any message, a thread message included, with `reply_to_message` (kind 9). Rows expose the result as `thread` and `reply_to_message_id_hex`; see [the thread-message contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/overview/thread-messages.md).
+Send a NIP-22 thread message (kind 1111) that answers `parent_message_id`: text, already-uploaded attachments (keep each upload's `source_epoch_identity`), or both, plus application tags such as NIP-30 `emoji`. MDK finds the parent's thread in this device's timeline and builds the `E`/`K`/`P` root and `e`/`k` parent tags; `tags` must not carry those, or `imeta`. The parent must be stored and not deleted. Use it only from a thread view. A client without one answers any message, a thread message included, with `reply_to_message` (kind 9). Rows expose the result as `thread` and `reply_to_message_id_hex`; see [the thread-message contract](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/overview/thread-messages.md).
 
 ### `Marmot::delete_message`
 
@@ -1632,33 +1650,33 @@ Send an app-defined event with an arbitrary non-reserved kind. `tags` and `conte
 
 **Current.**
 
-Create the same encrypted NIP-88 poll as `create_poll`, adding reply `e`, NIP-22 `E`/`K`/`P`, or effect context on the same event. Rejects `imeta`, `option`, `polltype`, `endsAt`, and `response` context rows. Generated poll tags plus context must total at most 32; context also follows the tagged-text bounds of 64 tags and 16 KiB of values. Poll replies project the same reply target and preview as chat messages. See [Polls](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/POLLS.md) for question, option, deadline and vote semantics. The original `create_poll` remains available without context.
+Create the same encrypted NIP-88 poll as `create_poll`, adding reply `e`, NIP-22 `E`/`K`/`P`, or effect context on the same event. Rejects `imeta`, `option`, `polltype`, `endsAt`, and `response` context rows. Generated poll tags plus context must total at most 32; context also follows the tagged-text bounds of 64 tags and 16 KiB of values. Poll replies project the same reply target and preview as chat messages. See [Polls](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/POLLS.md) for question, option, deadline and vote semantics. The original `create_poll` remains available without context.
 
 ### `Marmot::create_poll`
 
 **Current.** Typed API for an encrypted NIP-88 group poll; do not build kinds 1068/1018 through `send_custom_event`.
 
-Pass two through ten option labels and an optional Unix-seconds deadline no more than 30 days after creation. MDK validates bounded display text, assigns stable option ids in display order, and exposes results through the timeline poll projection. Creation follows MDK's canonical conversation classification: named two-member conversations are groups, while unnamed two-member conversations are direct. Polls are neither anonymous nor election-grade. See [Polls](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/POLLS.md).
+Pass two through ten option labels and an optional Unix-seconds deadline no more than 30 days after creation. MDK validates bounded display text, assigns stable option ids in display order, and exposes results through the timeline poll projection. Creation follows MDK's canonical conversation classification: named two-member conversations are groups, while unnamed two-member conversations are direct. Polls are neither anonymous nor election-grade. See [Polls](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/POLLS.md).
 
 ### `Marmot::cast_poll_vote`
 
 **Current.** Use for a complete replacement selection on an existing encrypted group poll.
 
-The poll must already be a valid local timeline row in this group and remain open. Pass one option id for single choice or one through ten unique ids for multiple choice; use the ids from `TimelineMessageRecordFfi.poll`, not option labels. To clear the last selection, use `withdraw_poll_vote`. MDK checks the deadline against the response event's timestamp at send time. See [Polls](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/POLLS.md).
+The poll must already be a valid local timeline row in this group and remain open. Pass one option id for single choice or one through ten unique ids for multiple choice; use the ids from `TimelineMessageRecordFfi.poll`, not option labels. To clear the last selection, use `withdraw_poll_vote`. MDK checks the deadline against the response event's timestamp at send time. See [Polls](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/POLLS.md).
 
 ### `Marmot::withdraw_poll_vote`
 
-Clear this account's selection in an open single-choice or multiple-choice poll. Pass the poll event id from the same group's timeline. The call sends an encrypted response and rejects a closed poll. Once the withdrawal takes effect, the account is absent from `poll_votes` and can vote again while the poll remains open. See [Polls](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/POLLS.md) for mixed-version behavior.
+Clear this account's selection in an open single-choice or multiple-choice poll. Pass the poll event id from the same group's timeline. The call sends an encrypted response and rejects a closed poll. Once the withdrawal takes effect, the account is absent from `poll_votes` and can vote again while the poll remains open. See [Polls](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/POLLS.md) for mixed-version behavior.
 
 ### `Marmot::message_reactions`
 
-Read every effective user/emoji pair for an exact account/group/message. Use for reaction details, because conversation references contain only a bounded preview. Returns one local snapshot, ordered by timestamp/sender/emoji, with duplicate events collapsed to the latest pair. Blocked reactors and hidden, deleted, invalidated or retention-pruned targets are excluded. Run off the UI thread, refresh on installed conversation revisions, and discard results when the owning screen closes. No network work, localization or durable client cache is involved; records are caller-owned. See [conversation details](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/CONVERSATION-WINDOW.md#complete-reaction-details).
+Read every effective user/emoji pair for an exact account/group/message. Use for reaction details, because conversation references contain only a bounded preview. Returns one local snapshot, ordered by timestamp/sender/emoji, with duplicate events collapsed to the latest pair. Blocked reactors and hidden, deleted, invalidated or retention-pruned targets are excluded. Run off the UI thread, refresh on installed conversation revisions, and discard results when the owning screen closes. No network work, localization or durable client cache is involved; records are caller-owned. See [conversation details](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/CONVERSATION-WINDOW.md#complete-reaction-details).
 
 ### `Marmot::poll_votes`
 
 **Current.** Use for a "View votes" sheet that lists who chose each option.
 
-Returns one page of each voter's effective selection, resolved by the same rules as `TimelineMessageRecordFfi.poll`: all pages together hold `participants` entries whose selections sum to each option's `votes`. Polls are not anonymous; every member can already read each response and its sender. Blocked voters stay listed because the shared tally still counts them; mark them with the account's block list. A missing, deleted, hidden, or non-poll row returns an empty page. Votes are ordered by `(voted_at, voter_account_id_hex)`. Omit both cursor fields for the first page, then pass the last vote's `voted_at` and `voter_account_id_hex` while `has_more_after` is true. `limit` is 1..=100 because retained votes from former members are not bounded by the current group size. Re-read from the start when the poll row is reprojected, and run this synchronous query off the UI thread. See [Polls](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/POLLS.md).
+Returns one page of each voter's effective selection, resolved by the same rules as `TimelineMessageRecordFfi.poll`: all pages together hold `participants` entries whose selections sum to each option's `votes`. Polls are not anonymous; every member can already read each response and its sender. Blocked voters stay listed because the shared tally still counts them; mark them with the account's block list. A missing, deleted, hidden, or non-poll row returns an empty page. Votes are ordered by `(voted_at, voter_account_id_hex)`. Omit both cursor fields for the first page, then pass the last vote's `voted_at` and `voter_account_id_hex` while `has_more_after` is true. `limit` is 1..=100 because retained votes from former members are not bounded by the current group size. Re-read from the start when the poll row is reprojected, and run this synchronous query off the UI thread. See [Polls](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/POLLS.md).
 
 ### `Marmot::messages`
 
@@ -1704,7 +1722,7 @@ Read a bounded page of dismissal labels.
 
 **Current.**
 
-Privately report a user to the deployment's moderation team: a NIP-56 kind-1984 report about `reported_pubkey` (hex or `npub`), sealed by the account key and gift-wrapped per NIP-59 to the configured reports key, published only to the configured relays. It carries the reported key, the NIP-56 type mapped from `reason`, an origin label and the trimmed explanation (at most 1,000 characters; empty is omitted), and never message content, message ids, group ids or relay metadata. Additive to `report_message`, which stays the in-group path and is unchanged; "Block and Report" still calls `block_user` separately. `Published`, `AcceptedPending` and `CompletionUnknown` follow send summaries: the two retained states are queued, retried on catch-up and must not be resubmitted. A repeat of the same reported key, reason and origin within 10 minutes returns the existing outcome. Typed errors: `ModerationReportingNotConfigured`, `InvalidReportedPublicKey`, `CannotReportSelf`, `ModerationReportRateLimited` (20 per account per hour). Sign-out and wipe delete the account's queued reports. See [moderation reports](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/docs/marmot-architecture/moderation-reports.md).
+Privately report a user to the deployment's moderation team: a NIP-56 kind-1984 report about `reported_pubkey` (hex or `npub`), sealed by the account key and gift-wrapped per NIP-59 to the configured reports key, published only to the configured relays. It carries the reported key, the NIP-56 type mapped from `reason`, an origin label and the trimmed explanation (at most 1,000 characters; empty is omitted), and never message content, message ids, group ids or relay metadata. Additive to `report_message`, which stays the in-group path and is unchanged; "Block and Report" still calls `block_user` separately. `Published`, `AcceptedPending` and `CompletionUnknown` follow send summaries: the two retained states are queued, retried on catch-up and must not be resubmitted. A repeat of the same reported key, reason and origin within 10 minutes returns the existing outcome. Typed errors: `ModerationReportingNotConfigured`, `InvalidReportedPublicKey`, `CannotReportSelf`, `ModerationReportRateLimited` (20 per account per hour). Sign-out and wipe delete the account's queued reports. See [moderation reports](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/moderation-reports.md).
 
 ### `Marmot::moderation_reporting_available`
 
@@ -2180,7 +2198,7 @@ Messages for a specific group (when `group_id_hex` is `Some`) or every message a
 
 **Lower-level.** Custom timeline subscription; complete screens use open\_conversation\_window.
 
-Live materialized timeline updates for a group or account-wide tail. The snapshot and each `next()` result replace the retained window in ascending display order. Use the handle's `paginate_backwards` and `paginate_forwards` methods rather than merging cursor pages. The lower-level [`timeline_messages` contract](https://marmot.build/docs/native-api.html#marmottimeline_messages) describes selection order and cursor boundaries; complete chat screens use the [conversation window](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/CONVERSATION-WINDOW.md#open-and-render).
+Live materialized timeline updates for a group or account-wide tail. The snapshot and each `next()` result replace the retained window in ascending display order. Use the handle's `paginate_backwards` and `paginate_forwards` methods rather than merging cursor pages. The lower-level [`timeline_messages` contract](https://marmot.build/docs/native-api.html#marmottimeline_messages) describes selection order and cursor boundaries; complete chat screens use the [conversation window](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/CONVERSATION-WINDOW.md#open-and-render).
 
 ### `Marmot::subscribe_group_state`
 
@@ -2222,7 +2240,7 @@ Accepted edit versions, oldest first within a latest-first page (1..=100). Suppl
 
 ### `Marmot::timeline_messages`
 
-**Lower-level.** Supported custom timeline page. Complete chat screens start from [`open_conversation_window`](https://marmot.build/docs/native-api.html#marmotopen_conversation_window) and use the [conversation window paging and lifetime contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/CONVERSATION-WINDOW.md#paging-and-lifetime).
+**Lower-level.** Supported custom timeline page. Complete chat screens start from [`open_conversation_window`](https://marmot.build/docs/native-api.html#marmotopen_conversation_window) and use the [conversation window paging and lifetime contract](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/CONVERSATION-WINDOW.md#paging-and-lifetime).
 
 Materialized conversation timeline for a group or account-wide tail. This read is synchronous and local; run it off the UI thread. Custom live timelines can use [`subscribe_timeline_messages`](https://marmot.build/docs/native-api.html#marmotsubscribe_timeline_messages) and its [`paginate_backwards`](https://marmot.build/docs/native-api.html#timelinemessagessubscriptionpaginate_backwards) and [`paginate_forwards`](https://marmot.build/docs/native-api.html#timelinemessagessubscriptionpaginate_forwards) methods. Those methods return a bounded replacement window, not a page to merge.
 
@@ -2326,7 +2344,7 @@ Observe block-list snapshots.
 
 ### `MessageDraftRevisionFfi::includes_chat_list_version`
 
-Compare a chat-list row’s opaque `draft_version` with this captured composer revision. True means the same account store/group and a version no newer than this revision; false includes foreign store/group metadata and newer identical edits. This is presentation correlation, not mutation authorization. Keep both values device-local and use revision-checked cleanup. See [pending-send draft presentation](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/CHAT-LIST-ROWS.md#pending-send-draft-presentation-0130).
+Compare a chat-list row’s opaque `draft_version` with this captured composer revision. True means the same account store/group and a version no newer than this revision; false includes foreign store/group metadata and newer identical edits. This is presentation correlation, not mutation authorization. Keep both values device-local and use revision-checked cleanup. See [pending-send draft presentation](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/CHAT-LIST-ROWS.md#pending-send-draft-presentation-0130).
 
 &lt;/details>
 
@@ -2764,15 +2782,15 @@ Wait for the next value; None means the observation ended. Bind one receive loop
 
 ### `Marmot::begin_attachment_permission_update`
 
-Revoke automatic permission for this account before asynchronous network/preference evaluation. Returns a single-use runtime/account generation. Requires HostManaged construction; do not persist the token or mint a new one from a stale callback. See the [host-managed contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
+Revoke automatic permission for this account before asynchronous network/preference evaluation. Returns a single-use runtime/account generation. Requires HostManaged construction; do not persist the token or mint a new one from a stale callback. See the [host-managed contract](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
 
 ### `Marmot::request_automatic_attachment`
 
-Submit idempotent automatic demand for an authoritative original source slot. Returns current status plus whether work was newly queued; preserves suppression, history, deadlines and retry budgets. Use from foreground and restored workers; never substitute explicit download-again or legacy downloadMedia after a local miss. See [Android migration](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#android-migration).
+Submit idempotent automatic demand for an authoritative original source slot. Returns current status plus whether work was newly queued; preserves suppression, history, deadlines and retry budgets. Use from foreground and restored workers; never substitute explicit download-again or legacy downloadMedia after a local miss. See [Android migration](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#android-migration).
 
 ### `Marmot::set_attachment_automatic_permission`
 
-Apply media-category permission using the generation captured before evaluating host policy. False means stale, foreign or already consumed; it is not permission to retry with a fresh token. Approval is runtime-only and cannot override the durable automatic policy. See the [permission lifecycle](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
+Apply media-category permission using the generation captured before evaluating host policy. False means stale, foreign or already consumed; it is not permission to retry with a fresh token. Approval is runtime-only and cannot override the durable automatic policy. See the [permission lifecycle](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
 
 &lt;/details>
 
@@ -2780,51 +2798,51 @@ Apply media-category permission using the generation captured before evaluating 
 
 ### `Marmot::local_send_status`
 
-Read a retained submission's local state without relay I/O. `None` means no retained association. `Completed` describes the worker attempt; inspect its summary disposition and follow timeline updates for later delivery. `Queued` and `EngineOwned` name the send's event (`message_id_hex`), so a host that lost the acceptance learns it by asking rather than by submitting again. `RefusedNewMembers` is final: a send limited to member accounts was not sent because the group has a member it leaves out. See [local sends](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Read a retained submission's local state without relay I/O. `None` means no retained association. `Completed` describes the worker attempt; inspect its summary disposition and follow timeline updates for later delivery. `Queued` and `EngineOwned` name the send's event (`message_id_hex`), so a host that lost the acceptance learns it by asking rather than by submitting again. `RefusedNewMembers` is final: a send limited to member accounts was not sent because the group has a member it leaves out. See [local sends](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::edit_local_message_with_client_token`
 
-Durably admit a revision of an original text or reply submitted with a client token, even while the original awaits relay publication. Use a new edit token for each submitted revision. The return value is local acceptance, not delivery; follow the edit token with `local_send_status` and preserve rejected text for retry. The original token must belong to the same account and group. See [pending edits](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md#edits-of-a-pending-local-send-0110).
+Durably admit a revision of an original text or reply submitted with a client token, even while the original awaits relay publication. Use a new edit token for each submitted revision. The return value is local acceptance, not delivery; follow the edit token with `local_send_status` and preserve rejected text for retry. The original token must belong to the same account and group. See [pending edits](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md#edits-of-a-pending-local-send-0110).
 
 ### `Marmot::reply_to_message_with_client_token`
 
-Durably admit a reply and bind its optimistic bubble to an opaque local token. Returns local acceptance before relay publication. Repeating the original request and token returns the same identity; changed requests are rejected. See [local sends](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Durably admit a reply and bind its optimistic bubble to an opaque local token. Returns local acceptance before relay publication. Repeating the original request and token returns the same identity; changed requests are rejected. See [local sends](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::send_message_draft_with_client_token`
 
-Atomically consume exactly the supplied draft revision and retain its token-bound message. Prepared attachments must match selected descriptors. Returns local acceptance, not delivery; never clear a newer composer on completion. See [local sends](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Atomically consume exactly the supplied draft revision and retain its token-bound message. Prepared attachments must match selected descriptors. Returns local acceptance, not delivery; never clear a newer composer on completion. See [local sends](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::send_prepared_media_with_client_token`
 
-Admit an uploaded ordinary-media snapshot with its stable client token and optional captured draft revision. Conditional consumption is transactional, bound to ordered plaintext SHA-256 hashes, and preserves newer drafts. The method has no reply target. See the [captured-media contract](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md#captured-ordinary-media-drafts) for token replay, interruption recovery and matching bindings.
+Admit an uploaded ordinary-media snapshot with its stable client token and optional captured draft revision. Conditional consumption is transactional, bound to ordered plaintext SHA-256 hashes, and preserves newer drafts. The method has no reply target. See the [captured-media contract](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md#captured-ordinary-media-drafts) for token replay, interruption recovery and matching bindings.
 
 ### `Marmot::send_custom_event_with_client_token`
 
-Admit an app-defined event durably under `send_custom_event`'s rules, with the same token correlation and status reporting as `send_text_with_client_token`. Use it for an answer or a control sent to an agent (kind 1202): the same token after a restart returns the same event and sends nothing, so a retried interrupt is not sent twice. See [local sends](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Admit an app-defined event durably under `send_custom_event`'s rules, with the same token correlation and status reporting as `send_text_with_client_token`. Use it for an answer or a control sent to an agent (kind 1202): the same token after a restart returns the same event and sends nothing, so a retried interrupt is not sent twice. See [local sends](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::send_text_with_client_token`
 
-Admit text durably outside the account publication queue. Use one token per logical submission and reconcile by the exact token on timeline rows. Acceptance survives caller cancellation and restart; delivery uses ordinary subscriptions. See [local sends](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Admit text durably outside the account publication queue. Use one token per logical submission and reconcile by the exact token on timeline rows. Acceptance survives caller cancellation and restart; delivery uses ordinary subscriptions. See [local sends](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::submit_tagged_reply`
 
-Durably admit a kind-9 inline reply with application tags. MDK supplies the `e` and `q` tags from `target_message_id`. Use `submit_thread_message` for a NIP-22 comment. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Durably admit a kind-9 inline reply with application tags. MDK supplies the `e` and `q` tags from `target_message_id`. Use `submit_thread_message` for a NIP-22 comment. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::submit_tagged_sticker`
 
-Durably admit a pack sticker with context tags. MDK checks the coordinate, shortcode, and hash against the account's catalog. Do not supply a `sticker` or `imeta` tag. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Durably admit a pack sticker with context tags. MDK checks the coordinate, shortcode, and hash against the account's catalog. Do not supply a `sticker` or `imeta` tag. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::submit_tagged_text`
 
-Durably admit a kind-9 text message with application tags. Do not pass `imeta` tags. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Durably admit a kind-9 text message with application tags. Do not pass `imeta` tags. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::submit_thread_message`
 
-Durably admit a NIP-22 comment with text, uploaded attachments, or both. MDK resolves `parent_message_id` in the local timeline and builds the placement tags. Pass the attachment references with their upload epoch identity and in display order. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md).
+Durably admit a NIP-22 comment with text, uploaded attachments, or both. MDK resolves `parent_message_id` in the local timeline and builds the placement tags. Pass the attachment references with their upload epoch identity and in display order. See [retry and delivery status](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ### `Marmot::upload_media_with_client_token`
 
-Upload encrypted attachments and optionally admit the resulting token-bound message. The result includes uploaded references and optional local acceptance. Uploads themselves are not idempotent or restart-resumable; query token status after unknown outcomes. See [local sends](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/LOCAL-SENDS.md) for cancellation and epoch-bound media handling.
+Upload encrypted attachments and optionally admit the resulting token-bound message. The result includes uploaded references and optional local acceptance. Uploads themselves are not idempotent or restart-resumable; query token status after unknown outcomes. See [local sends](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md) for cancellation and epoch-bound media handling.
 
 ### `Marmot::upload_media_files_with_client_token`
 
@@ -2866,7 +2884,7 @@ Compare a freshly read account version with the original loaded-page baseline. R
 
 ### `Marmot::account_attachment_history_page`
 
-Read at most 100 indexed attachment candidates across one local account with group, sender and inclusive date constraints. Empty filtered pages can have a continuation. Keep handles in memory, replace pages on RestartRequired, and use the typed metadata with the existing on-demand open/download APIs. See [Account attachment history](https://github.com/marmot-protocol/mdk/blob/abf100f10bcea1a1766210cfd85b2af559478682/crates/marmot-uniffi/ACCOUNT-ATTACHMENT-HISTORY.md) for bounds and ownership.
+Read at most 100 indexed attachment candidates across one local account with group, sender and inclusive date constraints. Empty filtered pages can have a continuation. Keep handles in memory, replace pages on RestartRequired, and use the typed metadata with the existing on-demand open/download APIs. See [Account attachment history](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ACCOUNT-ATTACHMENT-HISTORY.md) for bounds and ownership.
 
 ### `Marmot::account_attachment_history_version`
 
@@ -2890,11 +2908,11 @@ Synchronously clone fixed native phases, monotonic durations and migration progr
 
 ### `Marmot::cached_public_event_previews`
 
-Network-free read of cached public Nostr events referenced from message content, for first-frame rendering of event cards. Pass up to 16 `note`, `nevent`, `naddr` or hex event-ID references, with or without `nostr:`; each gets one row in input order, duplicates included, echoing the reference. `Present` rows carry the signature-verified event JSON. `Deleted` means the author published a NIP-09 deletion; `Missing` is not durable, so call `resolve_public_event_preview`; `Unsupported` rows never resolve. More than 16 references fails with `InvalidPublicEventReferences`; split the batch. The cache is per account and survives restarts. A cold call may open the account's encrypted cache, so warm it off the UI thread. Read author names and avatars from `cached_identity_projections`.
+Network-free read of cached public Nostr events referenced from message content, for first-frame rendering of event cards. Pass up to 16 `note`, `nevent`, `naddr` or hex event-ID references, with or without `nostr:`; each gets one row in input order, duplicates included, echoing the reference. `Present` rows carry the signature-verified event JSON and an optional `share_reference` with public relay hints for the same target. Use that URI for copying when present and fall back to the authored reference otherwise. `Deleted` means the author published a NIP-09 deletion; `Missing` is not durable, so call `resolve_public_event_preview`; `Unsupported` rows never resolve. More than 16 references fails with `InvalidPublicEventReferences`; split the batch. The cache is per account and survives restarts. A cold call may open the account's encrypted cache, so warm it off the UI thread. Read author names and avatars from `cached_identity_projections`.
 
 ### `Marmot::resolve_public_event_preview`
 
-Keep this synchronous SQLCipher read off the UI thread. `ready` means a current compatible KeyPackage has not expired, not that a particular client is installed. `unknown` covers missing, stale, incomplete, malformed, replaced, and expired results. A completed clean, deleted, or obsolete miss is `not_found` for 15 minutes. Fetch one referenced event from at most two safe relay hints plus the configured directory relays when it is missing or stale, store it if it verifies and matches, and return the resulting local state. An event-ID preview never refetches once every relay answered the fetch that cached it; otherwise, and for `naddr` previews, it refetches after 30 minutes. `naddr` keeps the newest version. Author-signed NIP-09 deletions apply in either tag form: an `e` tag removes that event (an `naddr` falls back to the previous version), an `a` tag removes every version up to its timestamp. Calls within 30 seconds of a finished fetch for the same reference return local state without network I/O, as does any call while the row is fresh, so call it for every reference a screen shows. A failed or empty fetch keeps prior content and stores no miss.
+Keep this synchronous SQLCipher read off the UI thread. `ready` means a current compatible KeyPackage has not expired, not that a particular client is installed. `unknown` covers missing, stale, incomplete, malformed, replaced, and expired results. A completed clean, deleted, or obsolete miss is `not_found` for 15 minutes. Fetch one referenced event from at most two safe relay hints plus the configured directory relays when it is missing or stale, store it if it verifies and matches, and return the resulting local state. An event-ID preview refetches after 30 minutes if relay coverage was incomplete or the preview predates relay hint retention. `naddr` previews also refetch after 30 minutes and keep the newest version. Author-signed NIP-09 deletions apply in either tag form: an `e` tag removes that event (an `naddr` falls back to the previous version), an `a` tag removes every version up to its timestamp. Calls within 30 seconds of a finished fetch for the same reference return local state without network I/O, as does any call while the row is fresh, so call it for every reference a screen shows. A failed or empty fetch keeps prior content and stores no miss.
 
 &lt;/details>
 
