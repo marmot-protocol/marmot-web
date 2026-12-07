@@ -1,4 +1,4 @@
-import{c as t,b as o,d as c,u as e,r as d,o as a}from"./app-D6j3ZgBB.js";const r="mdk",s="0.22.0",l="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/integration/0.22.0.md",p=`<div id="mdk-0210--0220-integration-guide" class="mm-source-title">MDK 0.21.0 → 0.22.0 Integration Guide</div>
+import{c as t,b as o,d as c,u as e,r as d,o as a}from"./app-Bo5JsVbx.js";const r="mdk",s="0.22.0",l="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/integration/0.22.0.md",p=`<div id="mdk-0210--0220-integration-guide" class="mm-source-title">MDK 0.21.0 → 0.22.0 Integration Guide</div>
 <h2 id="scope-and-provenance">Scope and provenance</h2>
 <ul>
 <li><strong>Baseline:</strong> <code>v0.21.0</code> (<code>abf100f10bcea1a1766210cfd85b2af559478682</code>)</li>

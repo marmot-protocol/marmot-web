@@ -1,4 +1,4 @@
-import{c as a,b as t,d as r,u as e,r as s,o as i}from"./app-D6j3ZgBB.js";const l="mdk",d="0.22.0",c="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/integrations/README.md",h=`<div id="marmot-integrations" class="mm-source-title">Marmot Integrations</div>
+import{c as a,b as t,d as r,u as e,r as s,o as i}from"./app-Bo5JsVbx.js";const l="mdk",d="0.22.0",c="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/integrations/README.md",h=`<div id="marmot-integrations" class="mm-source-title">Marmot Integrations</div>
 <p>Connectors that let you chat with an agent runtime you already run (Hermes, OpenClaw, Claude Code, Codex, OpenCode,
 Pi, or Goose) from White Noise, over end-to-end encrypted Marmot groups. Each connector runs next to the local <code>wn-agent</code>
 service on your Mac or Linux machine. Start with <a href="#get-started-white-noise--agents">Get Started</a>; the later sections

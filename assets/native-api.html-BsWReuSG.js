@@ -1,4 +1,4 @@
-import{c as a,b as t,d as r,u as e,r as s,o as i}from"./app-D6j3ZgBB.js";const d="mdk",c="0.22.0",l="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/API-GUIDE.md",p=`<div id="complete-marmotkit-method-reference" class="mm-source-title">Complete MarmotKit method reference</div>
+import{c as a,b as t,d as r,u as e,r as s,o as i}from"./app-Bo5JsVbx.js";const d="mdk",c="0.22.0",l="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/API-GUIDE.md",p=`<div id="complete-marmotkit-method-reference" class="mm-source-title">Complete MarmotKit method reference</div>
 <p>This reference inventories the UniFFI exports and is maintained alongside source changes.
 Start with the <a href="__MARMOT_BASE__docs/native-apps.html#integration-guide-and-api-reference">integration guide</a>
 for API selection, lifecycle, localization and ownership. For the 0.14.0 changes, read
