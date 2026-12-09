@@ -1,6 +1,6 @@
 # MarmotKit distribution
 
-> MDK 0.22.0 · [Read on Marmot](https://marmot.build/docs/distribution.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/DISTRIBUTION.md)
+> MDK 0.23.0 · [Read on Marmot](https://marmot.build/docs/distribution.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/DISTRIBUTION.md)
 
 ## MarmotKit Binary Distribution
 
@@ -42,7 +42,7 @@ Platform manifests identify this layout with `distribution: static-library-and-p
 
 Release CI builds a simulator consumer and archives iOS app/notification-extension and macOS consumers from the released ZIP, matching Swift and privacy assets. It checks resource content in each consumer, unchanged static linkage, real Rust references, executable/dSYM UUIDs, and absence of the empty framework stub. The fixture uses a local binary target after checking the downloaded ZIP's hash; existing remote SwiftPM link checks still exercise the URL and checksum path. Signed export, Organizer privacy report and App Store Connect upload remain separate host checks. Rust source-level debug information is unchanged and belongs in the crash-symbol PR.
 
-[Consumer migration tracking](https://github.com/marmot-protocol/mdk/issues/1874) records downstream adoption and host release evidence. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/apple-privacy/README.md) for outstanding privacy questions.
+[Consumer migration tracking](https://github.com/marmot-protocol/mdk/issues/1874) records downstream adoption and host release evidence. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/apple-privacy/README.md) for outstanding privacy questions.
 
 ## iOS
 
@@ -68,7 +68,7 @@ https://github.com/marmot-protocol/mdk/releases/download/marmotkit-snapshot-<sha
 https://github.com/marmot-protocol/mdk/releases/download/marmotkit-snapshot-<sha>/PrivacyInfo-ios-snapshot-<sha>.xcprivacy.sha256
 ```
 
-A nightly `<X.Y.Z>-nightly.<YYYYMMDD>` uses the same names under the `marmotkit-v<X.Y.Z>-nightly.<YYYYMMDD>` tag; see [Nightlies](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/DISTRIBUTION.md#nightlies).
+A nightly `<X.Y.Z>-nightly.<YYYYMMDD>` uses the same names under the `marmotkit-v<X.Y.Z>-nightly.<YYYYMMDD>` tag; see [Nightlies](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/DISTRIBUTION.md#nightlies).
 
 These URLs always contain an exact tag or snapshot identifier. Do not use a `latest` URL for SwiftPM artifacts.
 
@@ -182,13 +182,13 @@ https://raw.githubusercontent.com/marmot-protocol/mdk/rc-meta/rc/latest.json
 https://raw.githubusercontent.com/marmot-protocol/mdk/rc-meta/rc/signature_delta.json
 ```
 
-`rc/latest.json` lists every asset's URL and SHA-256 for MarmotKit, Marmot C, and WN Agent along with the classified Patch/Minor SemVer impact. See [daily release candidates](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/release.md#daily-release-candidates) for naming, classification, publication, promotion, and retention.
+`rc/latest.json` lists every asset's URL and SHA-256 for MarmotKit, Marmot C, and WN Agent along with the classified Patch/Minor SemVer impact. See [daily release candidates](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/release.md#daily-release-candidates) for naming, classification, publication, promotion, and retention.
 
 ## Publishing
 
 Pushing a formal `marmotkit-v*` tag publishes iOS, macOS, and Android bindings. To publish an untagged snapshot, run the `MarmotKit Bindings` workflow with a full SHA on `master`. Its immutable release tag is derived from that SHA. Snapshots publish the iOS, macOS, and Android bindings from the same source SHA.
 
-Set the dispatch input `build_only=true` to build and validate workflow artifacts without publishing. This also permits testing the workflow on a development branch. Publishing retains the `master` workflow/source-ancestry restrictions. See [parallel builds and rehearsals](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/release.md#parallel-builds-and-build-only-rehearsals) for phase boundaries, concurrency limits and evidence scope.
+Set the dispatch input `build_only=true` to build and validate workflow artifacts without publishing. This also permits testing the workflow on a development branch. Publishing retains the `master` workflow/source-ancestry restrictions. See [parallel builds and rehearsals](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/release.md#parallel-builds-and-build-only-rehearsals) for phase boundaries, concurrency limits and evidence scope.
 
 Publishing first uploads and verifies every asset on a draft, then publishes it under repository-enforced immutable releases. A retry discards only an incomplete draft. Publishing fails if a public release already exists, and snapshot publishing also fails if its derived tag already exists. Assets and snapshot tags are never replaced or moved; a changed build requires a new formal version or a new source SHA.
 
@@ -196,4 +196,4 @@ Each platform manifest records both the packaged source SHA and the workflow bui
 
 ## Apple privacy resources
 
-Apple exporters publish raw static libraries and the reviewed SDK manifest as separate matching release inputs. The consuming Swift wrapper owns the privacy resource. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/apple-privacy/README.md) for declarations, archive validation and unresolved release questions.
+Apple exporters publish raw static libraries and the reviewed SDK manifest as separate matching release inputs. The consuming Swift wrapper owns the privacy resource. See the [privacy audit and adoption guide](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/apple-privacy/README.md) for declarations, archive validation and unresolved release questions.

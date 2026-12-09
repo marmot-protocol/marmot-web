@@ -1,4 +1,4 @@
-import{c as a,b as o,d as r,u as e,r as c,o as i}from"./app-Bo5JsVbx.js";const d="mdk",s="0.22.0",l="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-c/README.md",h=`<div id="marmot-c" class="mm-source-title">marmot-c</div>
+import{c as a,b as o,d as r,u as e,r as c,o as i}from"./app-B39uz7YD.js";const d="mdk",s="0.23.0",l="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-c/README.md",h=`<div id="marmot-c" class="mm-source-title">marmot-c</div>
 <p>C ABI over the Marmot app runtime (<code>marmot-uniffi</code>), for C/C++ and any raw-FFI consumer (Zig, Nim, Go, Odin, Lua,
 PHP, …). Runtime concepts, screen contracts and API selection are shared with Swift/Kotlin and live in the
 <a href="__MARMOT_BASE__docs/native-apps.html#integration-guide-and-api-reference">binding integration guide</a>; this README covers what is
@@ -100,7 +100,7 @@ Output records have concrete C layouts; this API has no tail-extension or
 cross-release layout-compatibility guarantee, and a shared major/minor number does not imply layout compatibility.
 Do not swap in a new library under an application compiled against older record layouts. Any additive record field,
 union tag or function requires regenerating <code>marmot.h</code>, recompiling consumers and shipping the matching library.</p>
-<p>See <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-c/CHANGELOG.md">the changelog</a> for record-layout changes and upgrade requirements
+<p>See <a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-c/CHANGELOG.md">the changelog</a> for record-layout changes and upgrade requirements
 for each release.</p>
 <p><code>MARMOT_STATUS_EVENT_TOO_LARGE</code> (119) reports the shared <a href="__MARMOT_BASE__docs/native-apps.html#runtime-lifecycle-threads-and-errors">size-refusal error</a>.
 The last-error string contains only the coarse artifact and size class; C has no structured size-error payload.
@@ -184,7 +184,7 @@ lifecycle, screen contracts, API selection, localization and upgrade policy.</li
 C-only compatibility shims.</li>
 <li><a href="__MARMOT_BASE__docs/native-api.html">Shared method guide</a>: runtime purposes and recommended alternatives to
 older screen paths.</li>
-<li><a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/integration/README.md">Integration index</a>: a per-release upgrade guide for every release from 0.10.2,
+<li><a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/integration/README.md">Integration index</a>: a per-release upgrade guide for every release from 0.10.2,
 including C record, enum, error and schema changes.</li>
 </ul>
 <p>Read the exact version's header and docs. The <code>marmot_nip46_*</code> adapter supports remote
@@ -286,7 +286,7 @@ lease, <code>MARMOT_STATUS_INVALID_MEDIA_REFERENCE</code> for a malformed one, a
 Freeing the record with <code>marmot_attachment_handoff_free</code> does not release the
 lease. Both calls block, and the open holds the calling thread for the whole copy:
 run them off the UI thread. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#handoff-leases">shared contract</a>.</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#handoff-leases">shared contract</a>.</p>
 <h2 id="attachment-storage">Attachment storage</h2>
 <p><code>marmot_attachment_storage_usage</code>, <code>marmot_attachment_storage_by_chat</code> and
 <code>marmot_largest_retained_attachments</code> read a Manage storage screen's usage and
@@ -297,13 +297,13 @@ ordinary Remove. <code>marmot_attachment_keep_media</code> and
 window as <code>MarmotAttachmentKeepMedia</code> discriminants; attachments it removes read
 <code>CleanedBySetting</code>. Page cursors are borrowed from their page: keep the page alive
 while passing its <code>next_cursor</code>, then free the page. Calls block. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#manage-storage">shared contract</a>.</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#manage-storage">shared contract</a>.</p>
 <p><code>marmot_attachment_removals(client, account_ref, cursor, limit, out)</code> reads
 durable removal pages for host-owned derivative caches. The cursor is a borrowed
 nullable string, not a storage-list handle. Copy <code>next_cursor</code> before freeing
 the page with <code>marmot_body_removal_page_free</code>; it deep-frees the
 nested array and strings. Calls block. Follow the shared
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#derivative-cache-removal-journal">reset and reconciliation contract</a>
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#derivative-cache-removal-journal">reset and reconciliation contract</a>
 before persisting cursors.</p>
 <h2 id="custom-reaction-artwork">Custom reaction artwork</h2>
 <p><code>marmot_reaction_attachment</code> performs a bounded local lookup using the exact
@@ -312,7 +312,7 @@ reaction event ID. It blocks off the UI thread and writes a standalone owned
 the standalone result with <code>marmot_attachment_entry_free</code>; never use that free
 for an entry borrowed from a page. Use its original source target with ordinary
 attachment acquisition and local reads. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ATTACHMENT-HISTORY.md#reaction-artwork">shared reaction contract</a>.</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-HISTORY.md#reaction-artwork">shared reaction contract</a>.</p>
 <h2 id="sticker-pack-sharing">Sticker pack sharing</h2>
 <p><code>marmot_sticker_pack_share_link(account_ref, coordinate)</code> follows the shared
 <a href="__MARMOT_BASE__docs/native-apps.html#stickers">sticker sharing contract</a>. It runs synchronously without network I/O and
@@ -346,20 +346,21 @@ File-backed calls have no fixed worker-response timeout; per-endpoint network
 deadlines still apply. Cancellation observed before message admission starts
 prevents publication; admission is not interruptible once started.</p>
 <h2 id="account-attachment-history">Account attachment history</h2>
-<p><code>marmot_account_attachment_history_page</code> blocks off the UI thread and borrows its query arrays and cursor. Deep-free the result with <code>marmot_account_attachment_page_read_free</code>; its cursor and version are borrowed fields and must not be freed separately. Clone a version baseline with <code>marmot_account_attachment_version_clone</code> when it must outlive a page. Query flags use <code>uint8_t</code>, and arrays are capped at 100 before decoding. See the <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/ACCOUNT-ATTACHMENT-HISTORY.md">shared contract</a>.</p>
+<p><code>marmot_account_attachment_history_page</code> blocks off the UI thread and borrows its query arrays and cursor. Deep-free the result with <code>marmot_account_attachment_page_read_free</code>; its cursor and version are borrowed fields and must not be freed separately. Clone a version baseline with <code>marmot_account_attachment_version_clone</code> when it must outlive a page. Query flags use <code>uint8_t</code>, and arrays are capped at 100 before decoding. See the <a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ACCOUNT-ATTACHMENT-HISTORY.md">shared contract</a>.</p>
 <h2 id="discarding-a-failed-send">Discarding a failed send</h2>
 <p><code>marmot_discard_failed_send(client, account_ref, group_id_hex, message_id_hex, &amp;out)</code> follows the shared
 <a href="__MARMOT_BASE__docs/native-apps.html#discarding-a-failed-send">contract</a> and publishes nothing. Inputs are borrowed; free
 <code>*out</code> with <code>marmot_discard_failed_send_result_free</code>, which also frees its <code>media_ciphertext_sha256</code> array.</p>
 <h2 id="local-sends">Local sends</h2>
-<p>The <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/LOCAL-SENDS.md">local-send contract</a> (0.10.4) adds token-aware
+<p>The <a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md">local-send contract</a> (0.10.4) adds token-aware
 send/reply/draft/upload calls. C calls block until local acceptance (or upload then
 acceptance), rather than relay completion. Free their results with
 <code>marmot_local_send_acceptance_free</code>, <code>marmot_media_upload_submission_free</code>, or
 <code>marmot_local_send_status_free</code>. The nullable timeline <code>client_token</code> is owned by
 its row and released by the row's existing deep-free.</p>
 <p><code>marmot_submit_tagged_text</code>, <code>marmot_submit_tagged_reply</code>,
-<code>marmot_submit_thread_message</code>, and <code>marmot_submit_tagged_sticker</code> also return
+<code>marmot_submit_tagged_media</code>, <code>marmot_submit_thread_message</code>, and
+<code>marmot_submit_tagged_sticker</code> also return
 <code>MarmotLocalSendAcceptance</code>. Tag and attachment arrays and sticker reference
 strings are borrowed for the call.</p>
 <p>Since 0.11.0, <code>marmot_edit_local_message_with_client_token</code> provides
@@ -379,7 +380,7 @@ stages in addition to the existing readiness and visibility milestones. Read the
 readiness and outbound/inbound message visibility remain in <code>host_splash_ready</code>,
 <code>host_foreground_local_ready</code>, <code>host_outbound_message_visible</code> and
 <code>host_inbound_message_visible</code>, respectively. Free snapshots with <code>marmot_app_performance_snapshot_free</code>. Stage
-boundaries are defined in the <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/runtime-latency-telemetry.md#boundaries">runtime telemetry catalog</a>.
+boundaries are defined in the <a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/marmot-architecture/runtime-latency-telemetry.md#boundaries">runtime telemetry catalog</a>.
 See the <a href="__MARMOT_BASE__docs/native-apps.html#localization-privacy-and-diagnostics">diagnostics contract</a>.</p>
 <h2 id="markdown-rendering">Markdown rendering</h2>
 <p><code>MarmotMarkdownInline::Timestamp</code> carries signed <code>int64_t</code> Unix seconds and a
@@ -393,7 +394,7 @@ labels after locale, time-zone or clock changes and when the app resumes; visibl
 <code>Relative</code> nodes also need updates as time passes. An absolute-time tooltip or
 accessibility label is optional. Timestamp payloads require no separate free;
 <code>marmot_markdown_document_free</code> releases the containing tree. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-markdown/README.md">shared Markdown contract</a> for host
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-markdown/README.md">shared Markdown contract</a> for host
 rendering guidance and <a href="#binary-compatibility">Binary compatibility</a> for adopting
 the new union tag.</p>
 <p><code>MarmotMarkdownBlock</code> includes a <code>Details</code> tag (bounded <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code> blocks) whose fields live behind
@@ -467,7 +468,7 @@ can briefly show an accepted relay until MDK marks the Welcome delivered.</p>
 plus MDK-selected title/avatar descriptors. <code>MarmotPresentedChatRow</code> also embeds <code>preview</code> and <code>actions</code>
 (0.10.3; this changed its binary layout). The Draft preview owns its text; the parent row/snapshot free releases it.
 Message selection refers to the same row's <code>last_message</code>. See the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/CHAT-LIST-ROWS.md">shared chat-list row contract</a>.</p>
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/CHAT-LIST-ROWS.md">shared chat-list row contract</a>.</p>
 <p><code>marmot_open_presented_chat_list</code> returns an attached handle; take its <code>*_snapshot</code> once, then use <code>*_next</code> for
 whole-list replacements. The initial item has sequence zero. A repeated snapshot call returns CLOSED with NULL.
 This fallible subscription offers blocking next with timeout and typed storage/preparation errors. It has no callback
@@ -477,10 +478,10 @@ Free each result with <code>marmot_presented_chat_list_update_free</code> and th
 for version ordering, localization, readiness, and account-switch behavior.</p>
 <h2 id="chat-screens-and-avatars">Chat screens and avatars</h2>
 <p>Live Chats/Unread/Archived/Left windows and independent account attention follow the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/further-context/chat-projections-native.md">native handoff contract</a>
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/marmot-architecture/further-context/chat-projections-native.md">native handoff contract</a>
 for paging, sequence handling, cancellation, C ownership, and compatibility. Prepared conversation windows (history,
 header/capabilities, visible identities, read state and revisioned draft descriptors) follow the
-<a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/crates/marmot-uniffi/CONVERSATION-WINDOW.md">native conversation contract</a> for opening, paging, cancellation, timeout,
+<a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/CONVERSATION-WINDOW.md">native conversation contract</a> for opening, paging, cancellation, timeout,
 ownership and draft migration.</p>
 <p>Avatar screen metadata is mirrored as <code>MarmotAvatarAsset</code>; resolved chat/conversation records carry an optional
 avatar metadata pointer. Use <code>marmot_request_avatar_assets</code> for up to 16 visible
@@ -746,7 +747,7 @@ announces a direct one, and <code>marmot_acknowledge_change_not_delivered</code>
 <code>commit_id_hex</code>. A record names the change by its group, kind and time only. See the
 <a href="__MARMOT_BASE__docs/native-apps.html#group-changes-that-were-not-applied">shared contract</a>.</p>
 <p>Automatic Unrecoverable rejoin runs inside the account workers; C hosts keep their existing group-state
-subscriptions. See the <a href="https://github.com/marmot-protocol/mdk/blob/6ef5a3480b93e1f7ba7ab2f12b997b6ce535b91b/docs/marmot-architecture/invitation-recovery.md#automatic-rejoin-of-an-unrecoverable-copy">shared automatic rejoin contract</a>
+subscriptions. See the <a href="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/marmot-architecture/invitation-recovery.md#automatic-rejoin-of-an-unrecoverable-copy">shared automatic rejoin contract</a>
 for authorization, history retention and availability requirements.</p>
 <h2 id="blocked-leaves">Blocked leaves</h2>
 <p>When <code>leave_blocked</code> is set on <code>MarmotAppGroupRecord</code>, <code>MarmotChatListRow</code> or <code>MarmotGroupManagementState</code>, the
