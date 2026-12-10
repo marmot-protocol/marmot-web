@@ -1,4 +1,4 @@
-import{c as r,b as t,d as n,u as e,r as d,o as l}from"./app-B39uz7YD.js";const c="mdk",s="0.23.0",i="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/README.md",m=`<div id="mdk--marmot-development-kit" class="mm-source-title">MDK — Marmot Development Kit</div>
+import{c as r,b as t,d as n,u as e,r as d,o as l}from"./app-BkYRI2Nv.js";const c="mdk",s="0.23.0",i="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/README.md",m=`<div id="mdk--marmot-development-kit" class="mm-source-title">MDK — Marmot Development Kit</div>
 <p>MDK is the Rust implementation of <a href="https://github.com/marmot-protocol/marmot">Marmot</a>, an end-to-end encrypted group
 messaging protocol built on <a href="https://www.rfc-editor.org/rfc/rfc9420">MLS (RFC 9420)</a> with Nostr identity. It powers
 White Noise: the protocol engine, encrypted storage, Nostr transport, the app runtime behind the mobile bindings, the

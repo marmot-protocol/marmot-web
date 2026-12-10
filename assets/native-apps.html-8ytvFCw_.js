@@ -1,4 +1,4 @@
-import{c as a,b as t,d as i,u as e,r,o as s}from"./app-B39uz7YD.js";const d="mdk",c="0.23.0",l="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/README.md",h=`<div id="marmot-uniffi" class="mm-source-title">marmot-uniffi</div>
+import{c as a,b as t,d as i,u as e,r,o as s}from"./app-BkYRI2Nv.js";const d="mdk",c="0.23.0",l="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/README.md",h=`<div id="marmot-uniffi" class="mm-source-title">marmot-uniffi</div>
 <p>MarmotKit: UniFFI bindings for the Marmot app runtime (<code>marmot-app</code>), generated as Swift for iOS/macOS and Kotlin for
 Android from one Rust API. This README is the entry point for app developers integrating MDK: what MDK owns, which
 API to choose, the contracts behind each feature family, and how to build bindings locally. C and other raw-FFI hosts

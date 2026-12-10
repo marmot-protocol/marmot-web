@@ -1,4 +1,4 @@
-import{c as n,b as t,d as a,u as e,r as c,o as i}from"./app-B39uz7YD.js";const s="mdk",d="0.23.0",l="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/marmot-architecture/index.md",m=`<div id="marmot-architecture--index" class="mm-source-title">Marmot Architecture — Index</div>
+import{c as n,b as t,d as a,u as e,r as c,o as i}from"./app-BkYRI2Nv.js";const s="mdk",d="0.23.0",l="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/marmot-architecture/index.md",m=`<div id="marmot-architecture--index" class="mm-source-title">Marmot Architecture — Index</div>
 <p>A technical reference for the Marmot stack: where the current architecture stands, which contracts are becoming spec
 text, and which older notes are kept only for background.</p>
 <p>This wiki is organized in two tiers:</p>

@@ -1,4 +1,4 @@
-import{c as r,b as t,d as n,u as e,r as i,o as d}from"./app-B39uz7YD.js";const s="mdk",c="0.23.0",_="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-c/API-GUIDE.md",m=`<div id="complete-marmot-c-symbol-reference" class="mm-source-title">Complete Marmot C symbol reference</div>
+import{c as r,b as t,d as n,u as e,r as i,o as d}from"./app-BkYRI2Nv.js";const s="mdk",c="0.23.0",_="https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-c/API-GUIDE.md",m=`<div id="complete-marmot-c-symbol-reference" class="mm-source-title">Complete Marmot C symbol reference</div>
 <p>All <strong>C functions declared in the generated header</strong> are indexed below, including constructors,
 commands, opaque-object operations, callbacks, free functions and compatibility shims.
 Read <a href="__MARMOT_BASE__docs/c-interface.html">the C integration guide</a> first; this index does not replace its memory,
