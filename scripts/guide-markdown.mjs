@@ -1,3 +1,4 @@
+import { documentationProjects } from '../docs/.vuepress/data/documentation-sources.mjs'
 import TurndownService from 'turndown'
 import { gfm } from 'turndown-plugin-gfm'
 import { normalizeDocumentHeadings } from '../docs/.vuepress/utils/document-headings.mjs'
@@ -18,7 +19,7 @@ export function guideMarkdown(document, title, canonical, siteBase) {
   const html = normalizeDocumentHeadings(document.html)
     .replaceAll('href="__MARMOT_BASE__', `href="${siteBase.href}`)
     .replaceAll('href="#', `href="${canonical.href}#`)
-  const project = document.repo === 'mdk' ? 'MDK' : 'Marmot TypeScript'
+  const project = documentationProjects[document.repo]
   return [
     `# ${title}`,
     `> ${project} ${document.version} · [Read on Marmot](${canonical.href}) · [Version-pinned source](${document.sourceUrl})`,

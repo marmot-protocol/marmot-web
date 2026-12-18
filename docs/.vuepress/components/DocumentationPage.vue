@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter, withBase } from 'vuepress/client'
+import { documentationProjects } from '../data/documentation-sources.mjs'
 import { normalizeDocumentHeadings } from '../utils/document-headings.mjs'
 
 const props = defineProps<{ document: {
@@ -26,7 +27,7 @@ function followLink(event: MouseEvent) {
 <template>
   <div class="mm-documentation">
     <div class="mm-doc-source">
-      <span>{{ document.repo === 'mdk' ? 'MDK' : 'Marmot TypeScript' }} {{ document.version }}</span>
+      <span>{{ documentationProjects[document.repo] }} {{ document.version }}</span>
       <a :href="document.sourceUrl">View source on GitHub</a>
     </div>
     <p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p>

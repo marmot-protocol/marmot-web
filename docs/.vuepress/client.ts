@@ -9,10 +9,14 @@ export default defineClientConfig({
     app.component('CopyValue', defineAsyncComponent(() => import('./components/CopyValue.vue')))
     app.component('DeveloperPaths', defineAsyncComponent(() => import('./components/DeveloperPaths.vue')))
     app.component('CatalogDirectory', defineAsyncComponent(() => import('./components/CatalogDirectory.vue')))
+    app.component('CatalogMap', defineAsyncComponent(() => import('./components/CatalogMap.vue')))
     app.component('ReleasesFeed', defineAsyncComponent(() => import('./components/ReleasesFeed.vue')))
     app.component('DocumentationPage', defineAsyncComponent(() => import('./components/DocumentationPage.vue')))
     const scrollBehavior = router.options.scrollBehavior
     router.options.scrollBehavior = async (to, from, savedPosition) => {
+      if (!savedPosition && to.path === '/awesome/map/' && from.path === to.path && to.hash === from.hash) {
+        return false
+      }
       const position = await scrollBehavior?.(to, from, savedPosition)
       if (!position) return position
       // Only same-page section links should animate; page changes and history
