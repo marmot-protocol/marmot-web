@@ -54,8 +54,8 @@ async function select(id, focus = 'heading') {
   else delete nextQuery.project
   await router.push({ path: '/awesome/map/', query: nextQuery })
   await nextTick()
-  if (id) (focus === 'jump' ? jump.value : heading.value)?.focus({ preventScroll: true })
-  else search.value?.focus({ preventScroll: true })
+  if (id) (focus === 'jump' ? jump.value : heading.value)?.focus()
+  else search.value?.focus()
 }
 
 function browse(category) {
