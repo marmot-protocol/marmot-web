@@ -61,7 +61,9 @@ export function renderDocumentation(text, source, sources) {
           const href = token.attrGet('href')
           if (href.startsWith('#')) { localLinks.push({ route: source.route, hash: href.slice(1) }); continue }
           let url
-          if (source.repo === 'marmot-ts' && href.startsWith('/') && !href.startsWith('//')) {
+          if (source.repo === 'marmot-ts' && href.startsWith('pathname:///reference/')) {
+            url = new URL(`https://marmot-protocol.github.io/marmot-ts${href.slice('pathname://'.length)}`)
+          } else if (source.repo === 'marmot-ts' && href.startsWith('/') && !href.startsWith('//')) {
             url = new URL(`https://github.com/marmot-protocol/marmot-ts/blob/${source.sha}/docs${href}`)
             if (url.pathname.endsWith('/')) url.pathname += 'index.md'
             else if (!/\.[a-z]+$/i.test(url.pathname)) url.pathname += '.md'
@@ -87,8 +89,8 @@ export function renderDocumentation(text, source, sources) {
   return { html, headings, anchors: [...ids.keys()], localLinks }
 }
 
-export async function collectDocumentation({ mdkReleases, tsReleases, json, raw }) {
-  const versions = await Promise.all([['mdk', mdkReleases], ['marmot-ts', tsReleases]].map(async ([repo, releases]) => {
+export async function collectDocumentation({ releasesByRepo, json, raw }) {
+  const versions = await Promise.all(Object.entries(releasesByRepo).map(async ([repo, releases]) => {
     const release = latestStableRelease(releases)
     const commit = await json(`${repo}/commits/${encodeURIComponent(release.tag_name)}`)
     if (!/^[a-f0-9]{40}$/.test(commit.sha)) throw new Error(`Invalid documentation revision: ${repo}`)

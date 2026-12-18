@@ -1,6 +1,6 @@
 ---
 title: Bots and agents
-description: Connect a bot or coding agent to White Noise over a local control socket and manage its messaging permissions.
+description: Use Marmot Agents from White Noise and manage who can prompt an agent or approve its actions.
 pageClass: mm-docs
 editLink: false
 sidebarDepth: 0

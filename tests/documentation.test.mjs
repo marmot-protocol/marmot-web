@@ -36,9 +36,10 @@ test('hosted guides retain code, heading anchors and local links without executi
 test('TypeScript website paths map to hosted guides and callout syntax preserves code examples', () => {
   const ts = { repo:'marmot-ts',sha:'abc',path:'docs/getting-started.md',route:'/docs/typescript.html',sourceUrl:'https://github.com/marmot-protocol/marmot-ts/blob/abc/docs/getting-started.md' }
   const storage = { ...ts,route:'/docs/typescript-storage.html',sourceUrl:'https://github.com/marmot-protocol/marmot-ts/blob/abc/docs/client/storage.md' }
-  const result = renderDocumentation('# Start\n\n::: tip Production storage\nRead [Storage](/client/storage) and [Client](/client/).\n:::\n\n::: code-group\n```sh [npm]\nnpm install example\n::: literal example\n```\n:::', ts, [ts,storage])
+  const result = renderDocumentation('# Start\n\n::: tip Production storage\nRead [Storage](/client/storage) and [Client](/client/). See [API reference](pathname:///reference/index.html).\n:::\n\n::: code-group\n```sh [npm]\nnpm install example\n::: literal example\n```\n:::', ts, [ts,storage])
   assert.match(result.html, /href="__MARMOT_BASE__docs\/typescript-storage.html"/)
   assert.match(result.html, /docs\/client\/index.md/ )
+  assert.match(result.html, /https:\/\/marmot-protocol.github.io\/marmot-ts\/reference\/index.html/)
   assert.match(result.html, /<strong>Production storage<\/strong>/)
   assert.doesNotMatch(result.html, /::: code-group|::: tip/)
   assert.match(result.html, /::: literal example/)

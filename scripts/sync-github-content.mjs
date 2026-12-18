@@ -38,9 +38,9 @@ export async function syncGithubContent({ output = fileURLToPath(new URL('../doc
   }))
   const [catalogSource, mdkSource, tsSource] = sources
   const blob = (source, path) => `https://github.com/marmot-protocol/${source.repo}/blob/${source.sha}/${path}`
-  const [catalogText, changelog, mdkAll, tsAll] = await Promise.all([
+  const [catalogText, changelog, mdkAll, tsAll, agentsAll] = await Promise.all([
     raw('awesome-marmot', catalogSource.sha, 'README.md'),
-    raw('marmot-ts', tsSource.sha, 'CHANGELOG.md'), releases('mdk'), releases('marmot-ts'),
+    raw('marmot-ts', tsSource.sha, 'CHANGELOG.md'), releases('mdk'), releases('marmot-ts'), releases('marmot-agents'),
   ])
   let previous
   try { previous = JSON.parse(await readFile(output, 'utf8')) } catch (error) { if (error.code !== 'ENOENT') throw error }
@@ -81,7 +81,11 @@ export async function syncGithubContent({ output = fileURLToPath(new URL('../doc
   }
   updates.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '') || a.project.localeCompare(b.project) || b.version.localeCompare(a.version, undefined, { numeric: true }))
   if (new Set(updates.map(item => item.id)).size !== updates.length) throw new Error('Duplicate update IDs')
-  const documents = await collectDocumentation({ mdkReleases, tsReleases, json, raw })
+  const documents = await collectDocumentation({
+    releasesByRepo: { mdk: mdkReleases, 'marmot-ts': tsReleases, 'marmot-agents': agentsAll },
+    json,
+    raw,
+  })
   const documentationFingerprint = createHash('sha256').update(JSON.stringify(documents)).digest('hex')
   const documentationDirectory = join(dirname(output), 'documentation')
   let documentationMissing = false

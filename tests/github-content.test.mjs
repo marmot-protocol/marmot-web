@@ -88,6 +88,8 @@ test('sync follows release pagination, preserves snapshots on failure and detect
       return Response.json([release('v1.0.0')])
     }
     if (url.includes('/awesome-marmot/') && url.endsWith('README.md')) return new Response('## Marmot v2 · recently updated\n### Apps\n- [App](https://example.com/app) · **v2, active** · An app.\n### SDKs and libraries\n- [SDK](https://example.com/sdk) · **v2, active** · A library.')
+    if (url.includes('/marmot-agents/') && url.endsWith('/docs/using.md')) return new Response('# Using your agent')
+    if (url.endsWith('/integrations/README.md')) return new Response('removed', { status: 404 })
     if (url.endsWith('CHANGELOG.md')) return new Response('## Unreleased\n\n- Coming soon.\n\n## 1.0.0\n\nReleased changes.\n\n## 0.9.0\n\nChangelog only.')
     if (url.endsWith('1.0.0.md')) return fail ? new Response('rate limited',{status:403}) : new Response(`# MDK 1.0.0\n\n${note}`)
     if (failGuide && url.endsWith('/crates/marmot-uniffi/API-GUIDE.md')) return new Response('unavailable', {status:503})
@@ -97,6 +99,10 @@ test('sync follows release pagination, preserves snapshots on failure and detect
   try {
     assert.equal((await syncGithubContent({output,fetchImpl})).changed,true)
     const first = await readFile(output,'utf8')
+    const agents = JSON.parse(await readFile(join(directory, 'documentation', 'agents.json'), 'utf8'))
+    assert.equal(agents.repo, 'marmot-agents')
+    assert.equal(agents.route, '/docs/agents.html')
+    assert.equal(agents.sourceUrl, `https://github.com/marmot-protocol/marmot-agents/blob/${'a'.repeat(40)}/docs/using.md`)
     const catalogPath = join(directory, 'catalog.json')
     const releasesPath = join(directory, 'releases.json')
     const firstCatalog = await readFile(catalogPath, 'utf8')
