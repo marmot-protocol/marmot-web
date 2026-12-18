@@ -46,7 +46,7 @@
   .results button:hover, .results button:focus-visible { color: var(--accent); outline-offset: -2px; }
   .results small { color: var(--muted); text-align: right; }
   .results > li:not(:has(button)) { padding: 8px 11px; }
-  .map-plot { display: block; grid-column: 2; grid-row: 1; position: relative; min-width: 0; }
+  .map-plot { align-self: stretch; grid-column: 2; grid-row: 1; position: relative; min-width: 0; }
   .has-preview { cursor: pointer; }
   canvas { display: block; width: 100%; height: max(470px, calc(100svh - var(--mast))); touch-action: manipulation; }
   .tooltip { position: absolute; inset: auto auto 14px 0; max-width: min(245px, 88%); pointer-events: none; border-left: 2px solid var(--tone); background: var(--paper); padding: 3px 12px; font-weight: 700; overflow-wrap: anywhere; }
