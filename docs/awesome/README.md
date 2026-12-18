@@ -9,5 +9,7 @@ sidebar: false
 ---
 
 <div class="mm-container">
+[Ecosystem map](./map/)
+
 <CatalogDirectory audience="all" />
 </div>
