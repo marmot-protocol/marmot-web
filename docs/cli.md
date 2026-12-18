@@ -1,6 +1,6 @@
 # Terminal and scripts
 
-> MDK 0.23.0 · [Read on Marmot](https://marmot.build/docs/cli.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/cli/README.md)
+> MDK 0.24.0 · [Read on Marmot](https://marmot.build/docs/cli.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/cli/README.md)
 
 ## wn
 
@@ -170,7 +170,7 @@ wn --account <npub-or-hex> keys delete-all --confirm
 
 *   `keys publish` initializes or retries the durable KeyPackage lifecycle and publishes a fresh replacement under the account-device's stable kind-30443 `d` slot. Once an exact event has been signed, every retry reuses it.
 *   `keys rotate` (alias `force-publish`) explicitly starts the same replacement when none is already pending. Routine replacement does not publish a kind-5 deletion.
-*   `keys maintenance-status` shows the persisted slot, lifetime, refresh, replacement, retry, and retained-private-material state.
+*   `keys maintenance-status` shows the persisted slot, lifetime, refresh, replacement, retry, and retained-private-material state of the primary slot, and in `key_package_slots` each configured ciphersuite's slot (primary `0x0001`, then secondary such as `0x0020`) with whether it is published and the SHA-256 of the account quantum-safe key its KeyPackage carries. `key_package_slots` is `null` when they cannot be read, as while the device group's roster is unreadable.
 *   `keys list` returns the current winner per addressable slot (plus local-only rows).
 *   `keys delete` and `keys delete-all` are explicit teardown/legacy-cleanup tools. `keys delete` publishes a Nostr deletion for one event id; pass a superseded event id to retire it without deleting the current slot winner. `keys delete-all --confirm` publishes deletions for every observed relay KeyPackage event in the validated fetch window, including superseded same-slot events.
 
@@ -383,7 +383,7 @@ wn --account <npub-or-hex> media download <group-hex> <file-hash> --output ./fil
 *   A stale reference is refused before publication with `media_reference_stale_epoch` (`source_epoch`, `current_epoch`). Upload the file again and send the returned JSON reference. Missing upload identity requires a fresh upload even when both epoch numbers match.
 *   The send is pinned to the reference's epoch inside the engine too: an epoch change during the send, including a move to another branch at the same epoch number, gives the same error, and while the epoch is unsettled (your commit still publishing, or peer commits not yet applied) the send is refused with `media_reference_epoch_unsettled` rather than queued. Sync and retry, or upload again if the epoch advanced.
 
-**Download.** `media download` resolves a projected media reference by plaintext hash, fetches, verifies, and decrypts the blob, and writes the plaintext file. `--output` is a file path or an existing directory (which receives the attachment's own file name); without it the file lands in the current directory. The file is written `0600`; existing directories keep their permissions, and only directories the download creates are made private.
+**Download.** `media download` resolves a projected media reference by plaintext hash, fetches, verifies, and decrypts the blob, and writes the plaintext file. `--output` is a file path or an existing directory (which receives the attachment's own file name); without it the file lands in the current directory. On Unix, media and group-image downloads set the destination file to `0600` before writing and refuse a symlink in place of the file. Existing directories keep their permissions, and only directories the download creates are made private.
 
 **File paths.** `media upload`, `media download --output`, `groups set-image`, `groups create --image`, and `groups download-image --output` resolve relative paths against the directory `wn` was run from, so a command forwarded to a running `wnd` reads and writes exactly the files the caller named.
 
@@ -416,7 +416,7 @@ wn usage-diagnostics disable
 *   `users search` searches your follow graph; `--radius START..END` defaults to `0..1` (0 is you, 1 who you follow, 2 follows-of-follows).
 *   `notifications subscribe` (deprecated) streams daemon-backed local notification updates as JSON lines.
 *   `relay-stats` prints device-local relay telemetry: aggregate lifecycle counters, cross-relay arrival spread, per-relay first-deliverer and first-event/EOSE timing, and redacted relay health. It reads the live `wnd` runtime when a daemon socket exists. Per-relay rows use opaque device-local indices, never relay URLs.
-*   `usage-diagnostics show|enable|disable` manages the local combined "Share usage and diagnostics" permission. An active `wnd` owns the update. Audit consent is separate. See the [host and operator contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/marmot-architecture/usage-diagnostics.md) for disclosure, endpoint/key configuration, and reporting limitations.
+*   `usage-diagnostics show|enable|disable` manages the local combined "Share usage and diagnostics" permission. An active `wnd` owns the update. Audit consent is separate. See the [host and operator contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/docs/marmot-architecture/usage-diagnostics.md) for disclosure, endpoint/key configuration, and reporting limitations.
 
 ### Sync
 
@@ -459,7 +459,7 @@ wn --account "$ACCOUNT" devices link confirm-match
 wn --account "$ACCOUNT" devices link status
 ```
 
-Both confirmations are required; either may happen first. The existing device shows `linking` until the new device's first selected change arrives, then `linked`; the new device also shows `linked`. Read `devices list` on both to see their own distinct slots. `devices link cancel` cancels on the new device. Approval uses the existing defaults of adding to existing chats and bringing history; `--no-add-to-all-chats` and `--no-bring-history` opt out individually. No command creates or authenticates a device by its account key alone.
+Both confirmations are required; either may happen first. The existing device shows `linking` until the new device's first selected change arrives, then `linked`; the new device also shows `linked`. Read `devices list` on both to see their own distinct slots. `devices status` shows what to compare after a link: the device group's id, ciphersuite and required components, the SHA-256 of the account quantum-safe key each device's leaf carries, this device's own key, and each of its KeyPackage slots. Both devices should show the same group. The new device's own key and slots move to the account key once it takes it from its linker; its leaf in the device group follows when the new device next refreshes that leaf, so re-run `devices status` until every device shows the same key. `devices link cancel` cancels on the new device. Approval uses the existing defaults of adding to existing chats and bringing history; `--no-add-to-all-chats` and `--no-bring-history` opt out individually. No command creates or authenticates a device by its account key alone.
 
 The link status JSON includes `chat_progress` for each recent approved link. On the new device, `remaining` counts chats still joining. On its approver, it counts Adds still owed. `closed` counts the approver's chats that take no device of this account, which `total` leaves out. An empty list means progress is unavailable.
 
@@ -582,8 +582,8 @@ The intended first-class public installer is the namespaced Homebrew tap, whose 
 brew install marmot-protocol/tap/wn
 ```
 
-The formula lives in `github.com/marmot-protocol/homebrew-tap`; the project-side checklist is [`docs/release/wn-homebrew.md`](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/docs/release/wn-homebrew.md). `cargo install wn-cli` from crates.io is not available: the workspace has `publish = false` and the CLI depends on local workspace crates.
+The formula lives in `github.com/marmot-protocol/homebrew-tap`; the project-side checklist is [`docs/release/wn-homebrew.md`](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/docs/release/wn-homebrew.md). `cargo install wn-cli` from crates.io is not available: the workspace has `publish = false` and the CLI depends on local workspace crates.
 
 ## Changelog
 
-Release notes for the CLI crate live in [`CHANGELOG.md`](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/cli/CHANGELOG.md).
+Release notes for the CLI crate live in [`CHANGELOG.md`](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/cli/CHANGELOG.md).

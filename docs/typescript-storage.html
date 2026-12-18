@@ -95,254 +95,170 @@
   src: url('/fonts/jetbrains-mono-v24-latin-600.woff2') format('woff2');
 }
 </style><title>TypeScript storage | Marmot</title><meta name="description" content="Choose and configure Marmot TypeScript storage for browser or server applications, including how to plug in custom storage.">
-    <link rel="preload" href="/assets/style-CxR0i9Dw.css" as="style"><link rel="stylesheet" href="/assets/style-CxR0i9Dw.css">
-    <link rel="modulepreload" href="/assets/app-BkYRI2Nv.js"><link rel="modulepreload" href="/assets/typescript-storage.html-CZV3JVqY.js">
+    <link rel="preload" href="/assets/style-B-xg-L4L.css" as="style"><link rel="stylesheet" href="/assets/style-B-xg-L4L.css">
+    <link rel="modulepreload" href="/assets/app-D_AYFAek.js"><link rel="modulepreload" href="/assets/typescript-storage.html-D_fHagiR.js">
     
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container external-link-icon mm-docs" vp-container><!--[--><header class="vp-navbar" vp-navbar><div class="mm-container"><div class="vp-toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0" aria-controls="mm-site-menu"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></span><div class="vp-navbar-items-wrapper" style=""><!--[--><!--]--><nav class="vp-navbar-items vp-hide-mobile" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><!----><!----></div></div></header><!--]--><div id="mm-page-wrap"><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar id="mm-site-menu"><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="vp-sidebar-items"><!--[--><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Start here <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link route-link-active auto-link vp-sidebar-item" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading active">Integration guides <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-apps.html" aria-label="Native apps · MarmotKit"><!--[--><!--[--><!--]--><!--]-->Native apps · MarmotKit<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/rust-runtime.html" aria-label="Rust application runtime"><!--[--><!--[--><!--]--><!--]-->Rust application runtime<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-interface.html" aria-label="C and native hosts"><!--[--><!--[--><!--]--><!--]-->C and native hosts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/agents.html" aria-label="Bots and agents"><!--[--><!--[--><!--]--><!--]-->Bots and agents<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/cli.html" aria-label="Terminal and scripts"><!--[--><!--[--><!--]--><!--]-->Terminal and scripts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript.html" aria-label="TypeScript quickstart"><!--[--><!--[--><!--]--><!--]-->TypeScript quickstart<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link route-link-active auto-link vp-sidebar-item active" href="/docs/typescript-storage.html" aria-label="TypeScript storage"><!--[--><!--[--><!--]--><!--]-->TypeScript storage<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-network.html" aria-label="TypeScript networking"><!--[--><!--[--><!--]--><!--]-->TypeScript networking<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Reference <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/distribution.html" aria-label="MarmotKit distribution"><!--[--><!--[--><!--]--><!--]-->MarmotKit distribution<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-api.html" aria-label="MarmotKit API"><!--[--><!--[--><!--]--><!--]-->MarmotKit API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-api.html" aria-label="C API"><!--[--><!--[--><!--]--><!--]-->C API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/architecture.html" aria-label="Architecture"><!--[--><!--[--><!--]--><!--]-->Architecture<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/upgrading.html" aria-label="Upgrade guide"><!--[--><!--[--><!--]--><!--]-->Upgrade guide<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-page"><!--[--><!--]--><div vp-content><!--[--><!--]--><div id="content"><h1 id="typescript-storage" tabindex="-1"><a class="header-anchor" href="#typescript-storage"><span>TypeScript storage</span></a></h1><div class="mm-documentation"><div class="mm-doc-source"><span>Marmot TypeScript 0.9.0</span><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/storage.md">View source on GitHub</a></div><p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p><div class="mm-doc-body"><div id="storage" class="mm-source-title">Storage</div>
-<p>Marmot persists its data through pluggable key/value stores: serialized MLS <strong>group state</strong>, local <strong>key package</strong> material, received <strong>invites</strong>, and the durable records behind ingest replay protection, fork recovery, removal, and disband. All of them share one interface, so any backend that matches its shape works — in-memory for tests, IndexedDB or LocalForage in the browser, the filesystem or SQLite on the server.</p>
-<h2 id="the-generickeyvaluestore-interface">The <code>GenericKeyValueStore</code> interface</h2>
-<pre><code class="language-typescript">interface GenericKeyValueStore&lt;T&gt; {
-  getItem(key: string): Promise&lt;T | null&gt;;
-  setItem(key: string, value: T): Promise&lt;T&gt;;
-  removeItem(key: string): Promise&lt;void&gt;;
-  clear(): Promise&lt;void&gt;;
-  keys(): Promise&lt;string[]&gt;;
-}
+    <div id="app"><!--[--><div class="vp-theme-container external-link-icon mm-docs" vp-container><!--[--><header class="vp-navbar" vp-navbar><div class="mm-container"><div class="vp-toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0" aria-controls="mm-site-menu"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></span><div class="vp-navbar-items-wrapper" style=""><!--[--><!--]--><nav class="vp-navbar-items vp-hide-mobile" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><!----><!----></div></div></header><!--]--><div id="mm-page-wrap"><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar id="mm-site-menu"><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="vp-sidebar-items"><!--[--><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Start here <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link route-link-active auto-link vp-sidebar-item" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading active">Integration guides <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-apps.html" aria-label="Native apps · MarmotKit"><!--[--><!--[--><!--]--><!--]-->Native apps · MarmotKit<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/rust-runtime.html" aria-label="Rust application runtime"><!--[--><!--[--><!--]--><!--]-->Rust application runtime<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-interface.html" aria-label="C and native hosts"><!--[--><!--[--><!--]--><!--]-->C and native hosts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/agents.html" aria-label="Bots and agents"><!--[--><!--[--><!--]--><!--]-->Bots and agents<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/cli.html" aria-label="Terminal and scripts"><!--[--><!--[--><!--]--><!--]-->Terminal and scripts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript.html" aria-label="TypeScript quickstart"><!--[--><!--[--><!--]--><!--]-->TypeScript quickstart<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link route-link-active auto-link vp-sidebar-item active" href="/docs/typescript-storage.html" aria-label="TypeScript storage"><!--[--><!--[--><!--]--><!--]-->TypeScript storage<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-network.html" aria-label="TypeScript networking"><!--[--><!--[--><!--]--><!--]-->TypeScript networking<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Reference <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/distribution.html" aria-label="MarmotKit distribution"><!--[--><!--[--><!--]--><!--]-->MarmotKit distribution<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-api.html" aria-label="MarmotKit API"><!--[--><!--[--><!--]--><!--]-->MarmotKit API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-api.html" aria-label="C API"><!--[--><!--[--><!--]--><!--]-->C API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/architecture.html" aria-label="Architecture"><!--[--><!--[--><!--]--><!--]-->Architecture<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/upgrading.html" aria-label="Upgrade guide"><!--[--><!--[--><!--]--><!--]-->Upgrade guide<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-page"><!--[--><!--]--><div vp-content><!--[--><!--]--><div id="content"><h1 id="typescript-storage" tabindex="-1"><a class="header-anchor" href="#typescript-storage"><span>TypeScript storage</span></a></h1><div class="mm-documentation"><div class="mm-doc-source"><span>Marmot TypeScript 0.10.0</span><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/storage.md">View source on GitHub</a></div><p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p><div class="mm-doc-body"><div id="storage" class="mm-source-title">Storage</div>
+<p><code>MarmotClient</code> persists everything through one <code>database</code> option: an <strong>account database</strong> plus <strong>one database per group</strong>. Each is a small set of typed tables with named, index-backed queries, so a real database (IndexedDB, SQLite) does the indexing instead of the library scanning keys in memory.</p>
+<pre><code class="language-typescript">import { MarmotClient } from &quot;@internet-privacy/marmot-ts&quot;;
+import { indexedDBDatabase } from &quot;@internet-privacy/marmot-ts/databases/indexeddb&quot;;
+
+const client = new MarmotClient({
+  signer,
+  network,
+  database: indexedDBDatabase({ prefix: `marmot:${pubkey}` }),
+});
 </code></pre>
-<p>The interface is exported from both the root and the <code>./utils</code> subpath:</p>
-<pre><code class="language-typescript">import type { GenericKeyValueStore } from &quot;@internet-privacy/marmot-ts&quot;;
-</code></pre>
-<h2 id="all-stores">All stores</h2>
+<h2 id="what-lives-where">What lives where</h2>
 <table class="mm-responsive-table" role="table">
 <thead role="rowgroup">
 <tr role="row">
-<th scope="col" role="columnheader">Constructor option</th>
-<th scope="col" role="columnheader">Value type</th>
+<th scope="col" role="columnheader">Database</th>
+<th scope="col" role="columnheader">Tables</th>
 <th scope="col" role="columnheader">Holds</th>
-<th scope="col" role="columnheader">If omitted</th>
 </tr>
 </thead>
 <tbody role="rowgroup">
 <tr role="row">
-<td data-label="Constructor option" role="cell"><code>groupStateStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;SerializedClientState&gt;</code></td>
-<td data-label="Holds" role="cell">Serialized MLS group state (one entry per group)</td>
-<td data-label="If omitted" role="cell">Required</td>
+<td data-label="Database" role="cell">Account</td>
+<td data-label="Tables" role="cell"><code>keyPackages</code>, <code>invites</code>, <code>groups</code>, <code>intents</code></td>
+<td data-label="Holds" role="cell">Your key packages (<strong>including private keys</strong>), received invites and seen gift wraps, the list of groups, and in-progress operations that span databases</td>
 </tr>
 <tr role="row">
-<td data-label="Constructor option" role="cell"><code>keyPackageStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;StoredKeyPackage&gt;</code></td>
-<td data-label="Holds" role="cell">Local key package public + private material and publish tracking</td>
-<td data-label="If omitted" role="cell">Required</td>
-</tr>
-<tr role="row">
-<td data-label="Constructor option" role="cell"><code>inviteStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;StoredInviteEntry&gt;</code></td>
-<td data-label="Holds" role="cell">Received gift wraps and decrypted Welcome rumors</td>
-<td data-label="If omitted" role="cell">In-memory</td>
-</tr>
-<tr role="row">
-<td data-label="Constructor option" role="cell"><code>ingestStateStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;Uint8Array&gt;</code></td>
-<td data-label="Holds" role="cell">Terminal-wrapper and convergence-effect evidence (replay suppression, acknowledged state invalidations)</td>
-<td data-label="If omitted" role="cell">In-memory; <code>client.ingestPersistence</code> reports <code>{ kind: &quot;ephemeral&quot; }</code></td>
-</tr>
-<tr role="row">
-<td data-label="Constructor option" role="cell"><code>rewindStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;Uint8Array&gt;</code></td>
-<td data-label="Holds" role="cell">The per-group <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/fork-history.md">fork-history tree</a> used for fork recovery</td>
-<td data-label="If omitted" role="cell">In-memory; rebuilt from the current tip after a restart</td>
-</tr>
-<tr role="row">
-<td data-label="Constructor option" role="cell"><code>removedMarkerStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;boolean&gt;</code></td>
-<td data-label="Holds" role="cell">Consumed removal-notification attempt and removed-membership fence</td>
-<td data-label="If omitted" role="cell">Per-instance in-memory realization</td>
-</tr>
-<tr role="row">
-<td data-label="Constructor option" role="cell"><code>lifecycleStore</code></td>
-<td data-label="Value type" role="cell"><code>GenericKeyValueStore&lt;Uint8Array&gt;</code></td>
-<td data-label="Holds" role="cell">Disband and lifecycle intent and terminal records</td>
-<td data-label="If omitted" role="cell">Stored in <code>groupStateStore</code> under scoped keys</td>
+<td data-label="Database" role="cell">Group (one per group)</td>
+<td data-label="Tables" role="cell"><code>group</code>, <code>history</code>, <code>disbandCandidates</code>, <code>publication</code>, <code>wrappers</code>, <code>effects</code>, <code>backfill</code>, <code>messages</code>, <code>deliveries</code></td>
+<td data-label="Holds" role="cell">The group's MLS state and lifecycle records; its <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/fork-history.md">fork-history tree</a> as one <code>history</code> row per state, whose node fields (<code>history.nodes()</code>) all load when the group opens and whose MLS material (<code>history.get()</code>) is read on demand; disband commits under review; a commit awaiting publication; processed transport events; decrypted messages, and how each message was delivered (epoch, state, transport event)</td>
 </tr>
 </tbody>
 </table>
-<p>The spec requires replay evidence, fork-recovery state, and terminal records to survive a restart (<a href="https://github.com/marmot-protocol/marmot/blob/master/protocol-core/durability.md"><code>protocol-core/durability.md</code></a>). For production, back <code>ingestStateStore</code>, <code>rewindStore</code>, and <code>removedMarkerStore</code> with the same durable (ideally encrypted) storage as <code>groupStateStore</code>, and check <code>client.ingestPersistence.kind === &quot;durable&quot;</code> at startup.</p>
-<p><code>ingestPersistence</code> reports ingestion evidence configuration; it does not certify the durability of every adapter. The default <code>lifecycleStore</code> uses the group-state backend. Direct <code>MarmotGroup</code> / <code>GroupSession</code> construction can omit lifecycle storage; internal disband selection still fences that instance, but <code>session.persistSelectedDisband()</code> requires a lifecycle store and throws without one.</p>
-<h2 id="durable-adapter-requirements">Durable adapter requirements</h2>
-<p>For restart guarantees, each successful <code>setItem</code> must durably replace the complete value at that key, and each successful <code>removeItem</code> must durably remove it. Reads must observe completed writes; <code>keys()</code> must expose the stored keys. Preserve <code>Uint8Array</code> values exactly. Serialize competing read/modify/write operations in your adapter when they share a backing database or file; the minimal file example below does not provide that coordination or atomic file replacement.</p>
-<p>An adapter can throw before writing or after forwarding a successful write. Lifecycle and retention repair tolerate both cases by repeating ordered operations; an error alone does not establish whether the write reached storage. These stores do not provide a cross-store transaction, compare-and-swap, or locking primitive. Configure all lifecycle and recovery stores durably, and retain them together across restarts. The library fences admissions within its owned engine/session during retention; applications must coordinate separate instances, processes or adapters that write the same group. Sharing a database does not supply that coordination automatically.</p>
-<h3 id="retention-checkpoint-and-restart-repair">Retention checkpoint and restart repair</h3>
-<p>Finite retention runs only after convergence genuinely settles. An active pass,
-undrained <code>ingest()</code> generator, staged publication, running callback or unresolved
-dependency postpones destructive work. Drain each ingestion batch before starting
-another. Ordinary persistence may still complete while work is unsettled; a later
-settled save can checkpoint. Scheduled convergence gets one automatic retention
-followup after callback admission releases. A storage failure is reported through
-the existing history-error path and waits for a later retry, rather than looping.</p>
-<p>The session captures exact pending publication, recovery, retraction, same-rumor
-support, state-effect and receiver dependencies under an engine admission fence.
-The durable order is:</p>
-<ol>
-<li>Flush required history bytes and wait for admitted history adapter writes.</li>
-<li>Save the live canonical ratchet projection and complete retained delivery,
-wrapper and effect evidence projections.</li>
-<li>Publish one complete version-2 tree checkpoint: authoritative node membership,
-logical root, original boundary provenance, receiver allowlists, temporary
-copied snapshot projections and exact garbage-key inventory.</li>
-<li>Materialize those copied projections, delete only inventoried obsolete edge,
-state and Commit keys, then durably clear the cleanup inventories.</li>
-</ol>
-<p>Until step 3 succeeds, the previous tree remains recoverable; earlier canonical
-or evidence writes do not authorize deleting its material. After step 3, complete
-checkpoint membership is the topology authority. Excluded physical keys cannot
-resurrect branches. Copied projections remain in that authority until ordinary
-snapshot keys are repaired, so interruption during a later receiver rewrite is
-also restartable. A reject-after-forward checkpoint error adopts only the
-validated exact authority actually stored and still reports the write failure.</p>
-<p>Loading validates membership, connectivity, epochs, snapshot identity, required
-Commit bytes/digests, receiver allowlists and boundary provenance. It resumes
-materialization, exact-key deletion and acknowledgement before constructing or
-activating a group. Failed repair rejects loading; missing/corrupt required
-version-2 history or a canonical tip absent from its membership never silently
-resets to a tip-only tree. Absent history is optional only when there are no exact
-owned history keys. For backward compatibility, a readable <strong>version-1</strong> tree
-whose tip no longer matches the saved canonical state retains its legacy
-tip-only fallback; this exception does not apply to committed version-2 authority.</p>
-<p>Adapters must atomically replace a <strong>single complete value</strong>, preserve bytes, and
-settle promises according to actual completion. They need no new transactional
-API. Ordered writes and repeated cleanup support failures both before and after
-forwarding; they do not make application side effects atomic with storage. See
-<a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/fork-history.md">Fork History</a> for inclusive windows, exact pins, temporary
-growth and the reviewed MDK transaction difference.</p>
-<h3 id="upgrading-existing-stores">Upgrading existing stores</h3>
-<p>Use the updated loader for every reader of a group before allowing it to write
-new checkpoints. Tree metadata version 1 remains readable; successful retention
-checkpointing writes version 2. Once that authority is stored, an older loader
-cannot safely resume the group. Keep the saved group state, rewind, ingestion,
-lifecycle and removal-marker stores together; no application key rename or
-store clearing is required.</p>
-<p>Wrapper records now write version 4 and read legacy records; effect records write
-version 3 and read version 2. Delivered evidence retains version 1 with stricter
-coordinate validation. Legacy terminal wrappers without authenticated source
-coordinates get an explicitly local <code>completedAtEpoch</code> once, and retire below the
-finite floor on a later checkpoint; migration does not invent an old
-authenticated epoch.</p>
-<p>Let the updated loader finish any checkpoint materialization and exact-key
-cleanup before resuming group operations. Preserve failed-repair data for a later
-retry and surface the load error; clearing a store or reopening with an older
-loader does not repair the committed authority. The adapter still needs complete
-single-value atomic writes and application-coordinated writers, as described
-above; this upgrade adds no cross-store transaction or cross-process lock.</p>
-<h3 id="duplicate-and-completed-evidence-retention">Duplicate and completed evidence retention</h3>
-<p>Sent/seen inner content identities and outer own-echo identities use authenticated
-MLS <strong>source epochs</strong>, rather than arrival time. Completed identities strictly
-below the finite floor retire after authority publication; equality and exact
-pending dependencies remain protected. Consuming an outer echo leaves the inner
-identity available to reject a rewrapped echo. Infinity intentionally preserves
-historical recovery and age-based duplicate evidence, while application delivery
-still obeys its independent window.</p>
-<p>Completed delivery/rewind evidence can leave the durable projection when its
-producing state is no longer retained. Completed effects retire only when their
-producing digest is no longer named by selectable membership. Prepared/applied
-wrappers, pending retractions, unacknowledged effects and their required branch
-provenance remain unfinished. A pending retraction protects surviving deliveries
-of the same inner rumor as well, until durable acknowledgement succeeds. Opaque,
-corrupt or unresolved obligations postpone pruning.</p>
-<p>Actual outbound publication pins are owned by the current session/runtime and
-released by its acknowledgement or conclusive rollback. This retention protocol
-does not add a durable outbound publication journal; it does not turn a
-process-local pending send into a restart-safe send queue.</p>
-<h3 id="removal-recovery-ordering">Removal recovery ordering</h3>
-<p>Recovery requires durable <code>groupStateStore</code>, <code>lifecycleStore</code>, <code>rewindStore</code>, and <code>removedMarkerStore</code>. The removal-attribution record identifies the authenticated removal, its exact active parent and the local member. A winning retained branch must replay legally from that parent and restore the same local identity and leaf. A boolean marker alone cannot establish that proof.</p>
-<p>The session writes recovery authority first, saves the active snapshot and retained history, reads and validates the saved snapshot, clears the removal marker, then deletes the attribution record last. Until that sequence finishes, public membership remains <code>removed</code> and outbound work stays blocked, even if an active snapshot is already saved or the marker was cleared before an adapter threw. Loading and activation revalidate the durable authority and finish interrupted cleanup. Missing, malformed or mismatched evidence leaves the group fenced; it never authorizes clearing a legacy marker.</p>
-<h3 id="terminal-disband-ordering">Terminal disband ordering</h3>
-<p>Canonical disband selection fences the running instance before observers or storage calls. Persistence then writes a versioned terminal intent containing authenticated terminal evidence and a scrubbed repair shell, the terminal tombstone, and the registry shell, followed by repeatable cleanup. Intent or tombstone authority takes precedence over a stale live snapshot on restart. Existing terminal tombstones remain readable.</p>
-<p>Selection also closes ordinary session history saves. Cleanup waits for already-started history adapter writes to settle before purging plaintext, so an overlapping send cannot recreate history after the purge. Pending retractions still preserve their required history and provenance until acknowledged.</p>
-<p><strong>The restart guarantee begins at the first successful recoverable terminal write.</strong> A crash before that write can reload the previous durable active snapshot. With no lifecycle storage, only the in-process fence is available. Later write or cleanup failures leave terminal work available for retry during activation or ingestion; they cannot reopen the send gate once terminal authority is durable.</p>
-<h3 id="shared-keys-and-unfinished-work">Shared keys and unfinished work</h3>
-<p>Storage roles may share a physical backend, including different adapter objects over the same database. Keep the library's scoped keys intact: terminal cleanup removes only completed work, and tree purge owns only its metadata, edge, state and commit keys. Do not implement group cleanup as <code>clear()</code> or deletion of every group-prefixed key while other roles still own records there.</p>
-<p>Prepared wrapper records and unacknowledged convergence effects survive terminal cleanup. Delivered-message evidence, pending history retractions and their branch provenance remain until retraction acknowledgement succeeds. Both durable <code>ingestStateStore</code> and <code>rewindStore</code> are required to validate and retry those retractions after restart. Custom history adapters must make message removal idempotent and resolve only after persistence succeeds. Applications acknowledge applied state effects with <code>session.acknowledgeConvergenceEffect(result)</code>; failed acknowledgement leaves the effect replayable. Finite retention releases obsolete completed protocol evidence, while unfinished work can exceed the nominal horizon. Application rumor history and custom media remain <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/history.md#retention-and-backfill">application-owned</a>.</p>
-<h3 id="callback-delivery-boundary">Callback delivery boundary</h3>
-<p>Removal markers and a tombstone's <code>notificationState: &quot;delivered&quot;</code> record a <strong>consumed callback attempt</strong>, written before external listeners run. Durable records suppress repeated attempts on restart, but a crash or an error after forwarding the consumed record can lose a callback that never ran. This is an at-most-once callback-attempt boundary, not exactly-once callback execution or an atomic transaction with application side effects. Durable membership and terminal authority are independent of callback success. Use <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/marmot-group.md#removal-and-terminal-disband">group status</a> to reconcile application state after loading.</p>
-<ul>
-<li><strong><code>SerializedClientState</code></strong> is a <code>Uint8Array</code> — the encoded MLS client state.</li>
-<li><strong><code>StoredKeyPackage</code></strong> carries a key package's public package plus its private key material and publish tracking. Treat it as <strong>secret</strong>.</li>
-</ul>
-<p><strong>Key package material is sensitive</strong></p>
-<p><code>keyPackageStore</code> holds private keys. Use a store with the same protection you would give any signing key, and never share an instance across user accounts.</p>
-<h2 id="in-memory-store">In-memory store</h2>
-<p>For tests and short-lived processes, the <code>./extra</code> subpath ships an in-memory implementation:</p>
-<pre><code class="language-typescript">import { InMemoryKeyValueStore } from &quot;@internet-privacy/marmot-ts/extra&quot;;
-
-import type { SerializedClientState } from &quot;@internet-privacy/marmot-ts&quot;;
-import type {
-  StoredInviteEntry,
-  StoredKeyPackage,
-} from &quot;@internet-privacy/marmot-ts/client&quot;;
-
-const groupStateStore = new InMemoryKeyValueStore&lt;SerializedClientState&gt;();
-const keyPackageStore = new InMemoryKeyValueStore&lt;StoredKeyPackage&gt;();
-const inviteStore = new InMemoryKeyValueStore&lt;StoredInviteEntry&gt;();
+<p>Destroying or leaving a group drops its whole database. Values contain MLS secrets and private keys: protect storage the way you would protect a signing key.</p>
+<h2 id="built-in-adapters">Built-in adapters</h2>
+<table class="mm-responsive-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th scope="col" role="columnheader">Adapter</th>
+<th scope="col" role="columnheader">Import</th>
+<th scope="col" role="columnheader">Use for</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Adapter" role="cell"><code>memoryDatabase()</code></td>
+<td data-label="Import" role="cell"><code>@internet-privacy/marmot-ts</code></td>
+<td data-label="Use for" role="cell">Tests, demos and throwaway sessions. Everything is lost on exit.</td>
+</tr>
+<tr role="row">
+<td data-label="Adapter" role="cell"><code>indexedDBDatabase(options?)</code></td>
+<td data-label="Import" role="cell"><code>@internet-privacy/marmot-ts/databases/indexeddb</code></td>
+<td data-label="Use for" role="cell">Browsers and workers: one IndexedDB database per group</td>
+</tr>
+<tr role="row">
+<td data-label="Adapter" role="cell"><code>sqliteDatabase(connection)</code></td>
+<td data-label="Import" role="cell"><code>@internet-privacy/marmot-ts/databases/sqlite</code></td>
+<td data-label="Use for" role="cell">Node, Bun, Deno, React Native: any SQLite driver</td>
+</tr>
+</tbody>
+</table>
+<p>Each adapter is its own entry point, so an app bundles only the one it imports.</p>
+<h3 id="indexeddb">IndexedDB</h3>
+<pre><code class="language-typescript">const database = indexedDBDatabase({ prefix: `marmot:${pubkey}` });
 </code></pre>
-<h2 id="localforage-browser">LocalForage (browser)</h2>
-<p><a href="https://github.com/localForage/localForage">LocalForage</a> instances satisfy <code>GenericKeyValueStore</code> directly (IndexedDB/WebSQL/localStorage under the hood):</p>
-<pre><code class="language-typescript">import localforage from &quot;localforage&quot;;
+<p>The account lives in <code>&lt;prefix&gt;:account</code> and each group in <code>&lt;prefix&gt;:group:&lt;groupId&gt;</code>. Use one prefix per account.</p>
+<h3 id="sqlite">SQLite</h3>
+<p><code>sqliteDatabase</code> takes any object with an <code>execute(sql, params)</code> method that returns result rows as plain objects. For example with <code>bun:sqlite</code>:</p>
+<pre><code class="language-typescript">import { Database } from &quot;bun:sqlite&quot;;
+import { sqliteDatabase } from &quot;@internet-privacy/marmot-ts/databases/sqlite&quot;;
 
-const groupStateStore = localforage.createInstance({ name: &quot;marmot-groups&quot; });
-const keyPackageStore = localforage.createInstance({ name: &quot;marmot-keys&quot; });
+const db = new Database(&quot;marmot.sqlite&quot;);
+db.exec(&quot;PRAGMA journal_mode = WAL&quot;);
+const database = sqliteDatabase({
+  execute: (sql, params = []) =&gt; db.query(sql).all(...(params as any[])),
+});
 </code></pre>
-<h2 id="custom-backend">Custom backend</h2>
-<p>Any object with the five methods works. A minimal adapter over a load/persist pair (for example a file):</p>
-<pre><code class="language-typescript">import type { GenericKeyValueStore } from &quot;@internet-privacy/marmot-ts&quot;;
-
-function fileStore&lt;T&gt;(
-  load: () =&gt; Promise&lt;Record&lt;string, T&gt;&gt;,
-  persist: (all: Record&lt;string, T&gt;) =&gt; Promise&lt;void&gt;,
-): GenericKeyValueStore&lt;T&gt; {
-  return {
-    async getItem(key) {
-      return (await load())[key] ?? null;
-    },
-    async setItem(key, value) {
-      const all = await load();
-      all[key] = value;
-      await persist(all);
-      return value;
-    },
-    async removeItem(key) {
-      const all = await load();
-      delete all[key];
-      await persist(all);
-    },
-    async clear() {
-      await persist({});
-    },
-    async keys() {
-      return Object.keys(await load());
-    },
+<p>All groups share the connection; each group's rows carry its id, and indexes cover message time, kind, author and tags. Give each account its own file (or a distinct <code>tablePrefix</code>) and dedicate the connection to the adapter.</p>
+<h2 id="querying-messages">Querying messages</h2>
+<p>Messages are rows in the group's <code>messages</code> table, indexed by <code>kind</code>, <code>pubkey</code>, <code>createdAt</code> and single-letter tags. <code>group.store</code> reads them through applesauce (see <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/history.md">Message store</a>), and you can query the table directly with any Nostr filter: NIP-01 fields and <code>#</code> tags, NIP-91 <code>&amp;</code> tags (every value required) and NIP-50 <code>search</code> (a case-insensitive substring of the content). Results are newest first and truncated to <code>limit</code>:</p>
+<pre><code class="language-typescript">const db = group.database;
+const replies = await db.messages.query({
+  kinds: [9],
+  &quot;#e&quot;: [parentId],
+  limit: 50,
+});
+const deliveries = await db.deliveries.byRumor(replies[0].id);
+</code></pre>
+<p>Each <code>deliveries</code> row records how a message arrived: the epoch it decrypted at and the fork-history state it belongs to. When a fork switch abandons the branch it arrived on, its delivery and (if it was the last one) the message are removed in the same transaction. Group message expiration also limits visibility; <code>messages.query()</code> excludes expired rows before applying its limit.</p>
+<h2 id="inspecting-tables">Inspecting tables</h2>
+<p>Built-in adapters provide optional <code>all()</code> methods on every table and
+<code>database.groups.list()</code> to discover stored group databases, including groups
+absent from the account registry. Custom adapters may omit these diagnostic
+capabilities; check for them before calling. An unsupported enumeration is not
+an empty table.</p>
+<pre><code class="language-typescript">const database = client.database;
+if (database.groups.list) {
+  for (const id of await database.groups.list()) {
+    const group = await database.groups.open(id);
+    try {
+      if (group.wrappers.all) {
+        console.log(await group.wrappers.all());
+      }
+    } finally {
+      await group.close();
+    }
+  }
+}
+</code></pre>
+<p><code>all()</code> returns independent row copies in primary-key order, unlike the
+time-ordered <code>messages.query()</code>. These reads load entire tables and can expose
+private keys and plaintext. Protect inspection output accordingly. Reads of
+different tables are not an atomic whole-database snapshot.</p>
+<p><code>groups.list()</code> does not create databases and may omit empty ones. When it is
+unavailable, account group records and pending intents can identify known groups,
+but cannot discover unregistered storage. The demos app's <strong>Inspect database</strong>
+modal uses only this public API.</p>
+<h2 id="transactions">Transactions</h2>
+<p>Every change the client makes to a group — new MLS state, fork-history nodes, the processed transport event, new or retracted messages — commits in <strong>one group transaction</strong>. After a crash either all of it is durable or none of it is, so a message is never shown without the state that produced it, and an event is never applied twice.</p>
+<p>Operations that touch both the account and a group database (creating, joining and destroying a group) write an <code>intents</code> row first and are finished or undone the next time the client starts.</p>
+<h2 id="encryption-at-rest">Encryption at rest</h2>
+<p>The adapters store values as given. Encrypt at the storage layer when the threat model requires it: SQLCipher or an encrypted file system for SQLite, an encrypted volume or a wrapper around IndexedDB in the browser. Index columns (message kinds, authors, timestamps and tags; epochs; invite states) must stay readable by the database to be indexed.</p>
+<p>Group databases also keep <code>mediaSecrets</code> (the encrypted-media exporter secret of each state a stored attachment was sent in, overwritten and deleted with the last message that needs it) and <code>mediaSecretRefs</code>. Downloaded files are not in the database: they live in the separate <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/media.md#cache-downloaded-media">media cache</a> (<code>mediaCache</code>), which holds decrypted files and should be protected like the database, or wrapped with <code>encryptedMediaCache</code>.</p>
+<p>The SQLite adapter turns on <code>PRAGMA secure_delete</code>, so deleted rows, including expired messages and retired media secrets, are overwritten on disk.</p>
+<h2 id="write-your-own-adapter">Write your own adapter</h2>
+<p>Implement <code>MarmotDatabase</code> from <code>@internet-privacy/marmot-ts</code>:</p>
+<pre><code class="language-typescript">interface MarmotDatabase {
+  account: MarmotAccountDatabase;
+  groups: {
+    open(groupId: string): Promise&lt;MarmotGroupDatabase&gt;;
+    drop(groupId: string): Promise&lt;void&gt;;
   };
 }
 </code></pre>
-<p>Stored values include <code>Uint8Array</code>s (<code>SerializedClientState</code>, <code>StoredKeyPackage</code>, and the <code>Uint8Array</code> stores above). Use a binary-safe encoding such as structured clone, CBOR, or base64 per field. Plain <code>JSON.stringify</code> silently corrupts them.</p>
-<h2 id="per-account-isolation">Per-account isolation</h2>
-<p>Each user account <strong>must</strong> use completely isolated stores (all of the stores above) — mixing key package material between accounts would leak private keys. Namespace your stores by the account's public key:</p>
-<pre><code class="language-typescript">const store = localforage.createInstance({ name: `marmot-${pubkey}` });
-</code></pre>
-<p>See <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/marmot-client.md#multi-account-support">Multi-Account Support</a> for the full pattern.</p>
-<h2 id="encrypted-store-demo-only">Encrypted store (demo only)</h2>
-<p>The <code>./extra</code> subpath also exports <code>EncryptedKeyValueStore</code>, a password-encrypting wrapper.</p>
-<p><strong>Not for production</strong></p>
-<p><code>EncryptedKeyValueStore</code> is a demonstration of the wrapping pattern only. It is <strong>not</strong> a secure at-rest encryption scheme — use platform key storage (Keychain, DPAPI, libsecret, WebCrypto + a hardware-backed key) for real deployments.</p>
+<p>Requirements:</p>
+<ul>
+<li><code>transaction(fn)</code> is <strong>all-or-nothing</strong> across every table and resolves only once durable. Reads inside <code>fn</code> see its own writes.</li>
+<li><code>fn</code> only awaits the transaction's own methods: the library prepares every value before the transaction opens, which keeps IndexedDB transactions alive.</li>
+<li>Reads outside a transaction see committed data.</li>
+<li>Index the columns each query names: <code>wrappers.deleteBelow</code> by <code>epoch</code>, <code>messages.query</code> by time, kind, author and tags, <code>deliveries.byRumor</code> / <code>countByRumor</code> by <code>rumorId</code>, <code>deliveries.withEvidence</code> (rows that still hold <code>evidence</code>), and <code>invites.byState</code> / <code>byRumor</code>.</li>
+<li><code>messages.query(filter)</code> answers one Nostr filter. <code>compileMessageFilter</code> and <code>matchesMessage</code> (from <code>@internet-privacy/marmot-ts/client</code>) define the matching rules, <code>indexTags</code> the tag keys to index, and <code>selectMessages</code> answers a filter over rows you have loaded, for clauses your store cannot index.</li>
+<li>For group message expiration, persist optional <code>expiresAt</code> values as exact Unix seconds. Implement <code>due(now)</code> and <code>nextExpiry()</code> on the message and delivery tables, including their transaction views. Compare deadlines numerically: the decimal string <code>&quot;100&quot;</code> expires after <code>&quot;99&quot;</code>. A deadline equal to <code>now</code> is already due.</li>
+<li>Persist <code>messageRetention</code> with the same transaction as the accepted rumor. Its entry records the original deadline (or <code>null</code> for no timer) without storing the body, so redelivery of the same rumor ID cannot extend or reverse expiry.</li>
+<li><code>deliveries.withWitness()</code> returns ciphertext-only rows retained for fork resolution after their plaintext expires. Exclude those rows from <code>countByRumor()</code>; they do not support displaying the message. Use transaction <code>allForCleanup()</code> when removing all messages or deliveries, including hidden rows.</li>
+<li>Store <code>mediaSecrets</code> and <code>mediaSecretRefs</code> rows and the group record's <code>mediaSecretsRetiredThroughEpoch</code> and <code>mediaSecretsBackfilled</code> fields as given; the client uses them to keep each attachment's key for exactly as long as its message.</li>
+<li><code>history.nodes()</code> returns only each row's node fields, so a group opens without reading MLS snapshots. If your store cannot read part of a record, keep the node fields and the MLS material apart (the IndexedDB adapter uses two object stores), write and delete both halves together, and throw from <code>history.get</code> if only one half is found.</li>
+<li>Store <code>Uint8Array</code> fields byte for byte. They are always top-level row fields (MLS states, messages and key packages), so each can have its own binary column; nested objects (Nostr events, tag lists, small lifecycle records) never contain bytes and can be stored as plain JSON.</li>
+<li>One <code>MarmotDatabase</code> holds one account. Run only one <code>MarmotClient</code> at a time over it.</li>
+</ul>
+<p>The IndexedDB and SQLite adapters in <code>src/databases</code> are complete reference implementations, and both pass the same conformance suite as the in-memory database.</p>
+<h2 id="upgrading-from-v09">Upgrading from v0.9</h2>
+<p><code>migrateV09Database()</code> from <code>@internet-privacy/marmot-ts/databases/migrate-v0.9</code> copies the v0.9 key-value stores into any <code>MarmotDatabase</code>. See <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/migrating-from-v0.9.md">Migrating from v0.9</a>.</p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/marmot-client.md">MarmotClient</a></strong> — wiring stores into the client</li>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/history.md">History</a></strong> — message history is a separate, optional backend</li>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/core/state.md">Client State</a></strong> — what gets serialized into <code>groupStateStore</code></li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/history.md">History</a>: reading decrypted messages</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/multi-account.md">Multi-account</a>: isolated storage for each account</li>
+<li><a href="/docs/typescript-network.html">Network</a>: the other adapter <code>MarmotClient</code> needs</li>
 </ul>
 </div></div></div><!--[--><!--]--></div><footer class="vp-page-meta"><!----><div class="vp-meta-item git-info"><!----><!----></div></footer><nav class="vp-page-nav" aria-label="page navigation"><a class="route-link auto-link prev" href="/docs/typescript.html" aria-label><!--[--><div class="hint"><span class="arrow left"></span> Prev</div><div class="link"><span class="external-link">TypeScript quickstart</span></div><!--]--></a><a class="route-link auto-link next" href="/docs/typescript-network.html" aria-label><!--[--><div class="hint">Next <span class="arrow right"></span></div><div class="link"><span class="external-link">TypeScript networking</span></div><!--]--></a></nav><!--[--><!--]--></main><!--]--></div><div id="mm-footer-wrap"><div class="mm-container"><nav class="navfoot-items" style="--mm-footer-link-rows:5;"><!--[--><div class="navfoot-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><div class="bottom"><div class="copyright"><span>©2025–2026 <a href="https://ipf.dev/">Internet Privacy Foundation</a>. </span><span>All rights reserved.</span></div><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></div></div></div></div><!--[--><!--]--><!--]--></div>
-    <script type="module" src="/assets/app-BkYRI2Nv.js" defer></script>
+    <script type="module" src="/assets/app-D_AYFAek.js" defer></script>
   </body>
 </html>

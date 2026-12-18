@@ -1,6 +1,6 @@
 # C API
 
-> MDK 0.23.0 · [Read on Marmot](https://marmot.build/docs/c-api.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-c/API-GUIDE.md)
+> MDK 0.24.0 · [Read on Marmot](https://marmot.build/docs/c-api.html) · [Version-pinned source](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-c/API-GUIDE.md)
 
 ## Complete Marmot C symbol reference
 
@@ -36,7 +36,7 @@ Free a value of this type returned by this library. NULL is a no-op.
 
 ## `marmot_attachment_local_assets`
 
-Look up up to 64 original slots in one group, preserving input order/duplicates. Does not load bytes, enqueue demand, start a worker or perform network work. # Safety Client/strings and targets\[0..targets\_len\] must be live. Targets may be NULL only with zero length. Out must be writable. Inputs are borrowed, outputs owned.
+Look up up to 64 original slots in one group, preserving input order/duplicates. Each available asset carries a `MarmotAttachmentVerification` sniffed from a bounded header of its bytes. Does not enqueue demand, start a worker or perform network work. # Safety Client/strings and targets\[0..targets\_len\] must be live. Targets may be NULL only with zero length. Out must be writable. Inputs are borrowed, outputs owned.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotattachment_local_assets)
 
@@ -46,7 +46,7 @@ Deep-free one standalone owned entry returned by `marmot_reaction_attachment`, i
 
 ## `marmot_reaction_attachment`
 
-Bounded local lookup of one active custom-emoji reaction's matching encrypted artwork, keyed by the exact reaction event ID within the account and chat. Call off the UI thread. Writes an owned `MarmotAttachmentEntry`, or NULL with `MARMOT_STATUS_OK` when unavailable or unmatched. Use its original source target with ordinary attachment acquisition and opaque local reads, then free the standalone result with `marmot_attachment_entry_free`. Inputs are borrowed; the required out-pointer is cleared before work. The reaction ID is exactly 64 hexadecimal characters; malformed IDs return `MARMOT_STATUS_INVALID_MEDIA_REFERENCE`. See the [shared reaction lookup limits and adoption contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-HISTORY.md#reaction-artwork).
+Bounded local lookup of one active custom-emoji reaction's matching encrypted artwork, keyed by the exact reaction event ID within the account and chat. Call off the UI thread. Writes an owned `MarmotAttachmentEntry`, or NULL with `MARMOT_STATUS_OK` when unavailable or unmatched. Use its original source target with ordinary attachment acquisition and opaque local reads, then free the standalone result with `marmot_attachment_entry_free`. Inputs are borrowed; the required out-pointer is cleared before work. The reaction ID is exactly 64 hexadecimal characters; malformed IDs return `MARMOT_STATUS_INVALID_MEDIA_REFERENCE`. See the [shared reaction lookup limits and adoption contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/ATTACHMENT-HISTORY.md#reaction-artwork).
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotreaction_attachment)
 
@@ -894,6 +894,12 @@ On the new device, record that the user says both screens show the same emoji. F
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotconfirm_device_link_match)
 
+## `marmot_confirm_peer_pq_key`
+
+Accept the key an alert observed for `peer_account_id_hex` (`observed_pq_key_hash_hex`, or NULL when it carried none), adding it to the account's pinned keys, and drop the account's alerts for it; blocks on the account worker. A held invite can then be accepted once every leaf of that account in it carries a pinned key.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotconfirm_peer_pq_key)
+
 &lt;/details>
 
 &lt;details> &lt;summary>marmot\_d…&lt;/summary>
@@ -916,11 +922,43 @@ Decline the selected replacement offer without changing active group state.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdecline_group_rejoin)
 
+## `marmot_pending_external_tree_invites`
+
+List incoming invites whose external ratchet tree is hosted only outside the deployment's media servers and therefore await explicit user consent before any external host is contacted. Local read; blocks on the account worker. Re-read on `MARMOT_EVENT_PENDING_EXTERNAL_TREE_INVITES_CHANGED`. Free with `marmot_pending_external_tree_invite_list_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotpending_external_tree_invites)
+
+## `marmot_accept_external_tree_invite`
+
+Consent to fetch the external ratchet tree for `delivery_id_hex` from its external host(s) and complete the MLS Welcome ingest. Call only after showing the invite's `external_hosts` and warning that group metadata cannot be MLS-authenticated until the fetch succeeds. Free with `marmot_external_tree_invite_accept_outcome_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotaccept_external_tree_invite)
+
+## `marmot_decline_external_tree_invite`
+
+Decline a consent-pending external ratchet-tree invite without contacting any external host or consuming any KeyPackage. Writes `true` if a pending invite was declined, `false` otherwise.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdecline_external_tree_invite)
+
+## `marmot_pending_external_tree_invite_list_free`
+
+Deep-free a `MarmotPendingExternalTreeInviteList` returned by `marmot_pending_external_tree_invites`. NULL-safe.
+
+## `marmot_external_tree_invite_accept_outcome_free`
+
+Deep-free a `MarmotExternalTreeInviteAcceptOutcome` returned by `marmot_accept_external_tree_invite`. NULL-safe.
+
 ## `marmot_dismiss_compromise_warning`
 
 Dismiss the compromise warning on this device: everything it gathers now is marked seen here, and it stays closed until a new rejection arrives; blocks on the account worker. Other devices' warnings are unchanged. While device groups are off it is refused with a device-group error.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdismiss_compromise_warning)
+
+## `marmot_dismiss_peer_pq_key_alert`
+
+Hide the alerts for `observed_pq_key_hash_hex` on `peer_account_id_hex` without accepting the key; blocks on the account worker. The pins stay, so a held invite stays refused.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdismiss_peer_pq_key_alert)
 
 ## `marmot_dismiss_history_notice`
 
@@ -966,7 +1004,7 @@ Delete one on-disk audit-log file. Free with `marmot_audit_log_delete_result_fre
 
 ## `marmot_download_profile_image`
 
-Fetch a profile image by URL, refusing anything over `max_bytes`. Free the buffer with `marmot_bytes_free`.
+Fetch a profile image by URL, refusing anything over `max_bytes`. Free the buffer with `marmot_bytes_free`. `profile_account_id_hex` is the account whose kind:0 named `url`; while `account_ref` blocks it nothing is dialed and the call returns `MARMOT_STATUS_HELD_FOR_BLOCKED_ACCOUNT`.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdownload_profile_image)
 
@@ -996,7 +1034,7 @@ Deterministic cosmetic display name for a canonical hex account id. Free with `m
 
 ## `marmot_download_media`
 
-Download, verify, and decrypt one attachment. Free with `marmot_media_download_result_free`.
+Download, verify, and decrypt one attachment. Free with `marmot_media_download_result_free`. `message_id_hex` is the message that carries `reference`. While the account blocks its sender nothing is dialed and the call returns `MARMOT_STATUS_HELD_FOR_BLOCKED_ACCOUNT`.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdownload_media)
 
@@ -1022,15 +1060,35 @@ On a device already signed in, Not now for the prompt `prompt_id`. Free the snap
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdecline_device_link)
 
+## `marmot_device_link_activity`
+
+Read incoming link requests from the account worker's published view. On success, a NULL result means the view is unavailable. A present list can be empty before the worker first checks for requests. Refresh on `MARMOT_EVENT_DEVICE_LINK_ACTIVITY_CHANGED`. `received_at` is when this device read the request, by its own clock. Free the list with `marmot_device_link_attempt_list_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdevice_link_activity)
+
+## `marmot_device_link_attempt_list_free`
+
+Free an activity list and all its entries. NULL is a no-op.
+
 ## `marmot_device_link_snapshot`
 
-Linking as this device shows it now, changing nothing. `new_device` is NULL unless this device asked to be linked; `prompts` lists the sign-ins it can link. The states are C tagged unions: `Comparing` carries `code`/`code_len` emoji, `CannotLink` carries `missing`/`missing_len` strings, and `AddedElsewhere` carries both labels. Re-read on `MARMOT_EVENT_DEVICE_LINK_CHANGED`. Free with `marmot_device_link_snapshot_free`. The snapshot's `chat_progress` gives the approver's remaining Adds or, on the new device, the remaining local joins among the reported chats. An absent entry means unavailable.
+Read the interactive linking snapshot after the account worker drives pairing. `new_device` is NULL unless this device asked to be linked; `prompts` lists the sign-ins it can link. The states are C tagged unions: `Comparing` carries `code`/`code_len` emoji, `CannotLink` carries `missing`/`missing_len` strings (a `device_group:` entry names a requirement an older post-quantum device group lacks), `UpdateNewDevice` and `UpdateThisDevice` name the device whose app must update for post-quantum linking, and `AddedElsewhere` carries both labels. Re-read on `MARMOT_EVENT_DEVICE_LINK_CHANGED`. Free with `marmot_device_link_snapshot_free`. The snapshot's `chat_progress` gives the approver's remaining Adds or, on the new device, the remaining local joins among the reported chats. An absent entry means unavailable.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdevice_link_snapshot)
 
 ## `marmot_device_link_snapshot_free`
 
 Free a snapshot returned by this library, with every nested emoji, string and prompt. NULL is a no-op.
+
+## `marmot_device_security_status`
+
+Read what a device-group security screen shows; blocks on the account worker without network I/O. `device_group` is NULL until this device trusts a device group, and always while device groups are off; otherwise it carries the group's `group_id_hex`, `ciphersuite` (`0x0001` or `0x0020`) and `post_quantum`, the `required_app_components`/`required_app_components_len` array of `uint16_t` ids, ascending, and one `MarmotDeviceGroupDeviceKey` per roster device in `devices`/`devices_len`. `account_pq_key_hash_hex` is this device's own account post-quantum key. `key_package_slots`/`key_package_slots_len` holds one `MarmotKeyPackageSlotStatus` per configured ciphersuite, the primary slot first, with `published`, `event_id_hex`, `has_published_at`/`published_at` and `replacement_pending`. Every key is a SHA-256 in lowercase hex, NULL when there is none; nothing secret is returned. Fails with `MARMOT_STATUS_RUNTIME` (`device group refused: roster_unavailable`) when the roster cannot be read. Re-read on `MARMOT_EVENT_LINKED_DEVICES_CHANGED`. Free the result with `marmot_device_security_status_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdevice_security_status)
+
+## `marmot_device_security_status_free`
+
+Free a status returned by this library, with its device group, devices and slots. NULL is a no-op.
 
 &lt;/details>
 
@@ -1504,6 +1562,12 @@ Cancel this account's blocked leave on this device. Offer it while `MarmotGroupM
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotcancel_leave)
 
+## `marmot_dismiss_reinit_successor_notice`
+
+Dismiss the "successor group not received" notice of a reinitialized group on this device. Offer it while `MarmotAppGroupRecord.successor_status` is `MARMOT_RE_INIT_SUCCESSOR_STATUS_NOT_RECEIVED` (with `has_successor_status` set); afterwards it reads `MARMOT_RE_INIT_SUCCESSOR_STATUS_DISMISSED`. The successor can no longer be joined here. Pass the reinitialized group's own id. Blocks on the account worker; nothing is published.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotdismiss_reinit_successor_notice)
+
 ## `marmot_list_media`
 
 Stored media records for the group, capped by `limit` when `has_limit`. Free with `marmot_media_record_list_free`.
@@ -1724,6 +1788,12 @@ Return durable client credentials and pinned identities as JSON. Store only in a
 
 Release only this C handle without cancelling the shared session, remote logout, or removing persisted credentials. MDK retains attached sessions, so account signing and other handles remain usable. An unbound session stops when its final owner drops. Explicit `marmot_nip46_cancel` remains terminal. Join all callers first and free before the creating client. NULL is a no-op.
 
+## `marmot_begin_nip46_onboarding`
+
+Adopt an already-verified `Ready` NIP-46 session into MDK's durable interactive onboarding flow without publishing relay lists or KeyPackages yet. Requires successful explicit `marmot_nip46_connect` first; other states, foreign-owner handles, unlinked accounts, and existing local-signing accounts are rejected without mutating account state. Pass `flags` as a bitmask of `MARMOT_ONBOARDING_*` constants (`0` for defaults) and `NULL, 0` for `inbox_relays` to reuse `default_relays`. Run off UI; free the returned snapshot with `marmot_onboarding_snapshot_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotbegin_nip46_onboarding)
+
 ## `marmot_nip46_login`
 
 Create or reopen an external account using the verified session signer. Requires successful explicit `marmot_nip46_connect` and an already-verified `Ready` session; other states are rejected without connecting, discovering relays, or creating an account. Run off UI; free the returned summary with `marmot_account_summary_free`. Set `inbox_relays` independently, or pass `NULL, 0` to reuse the default relays.
@@ -1903,6 +1973,16 @@ Free a value of this type returned by this library. NULL is a no-op.
 &lt;/details>
 
 &lt;details> &lt;summary>marmot\_p…&lt;/summary>
+
+## `marmot_peer_pq_key_alerts`
+
+List the peer key alerts on this device, the earliest first; blocks on the account worker without network I/O. Each `MarmotPeerPqKeyAlert` names a peer account seen with a post-quantum key outside those this device pinned for it (every key seen on first contact, and each confirmed since), or with none while pinned. `source` is a `MarmotPeerPqKeyAlertSource` discriminant carried as `uint32_t`: `MARMOT_PEER_PQ_KEY_ALERT_SOURCE_KEY_PACKAGE` (not used to invite), `MARMOT_PEER_PQ_KEY_ALERT_SOURCE_WELCOME` (`marmot_accept_group_invite` fails with `MARMOT_STATUS_PEER_PQ_KEY_UNCONFIRMED` until confirmed) or `MARMOT_PEER_PQ_KEY_ALERT_SOURCE_COMMIT` (another member added or replaced the leaf). Key hashes are SHA-256 in lowercase hex; `observed_pq_key_hash_hex` is NULL when no proof was carried, and `group_id_hex` and `has_leaf_index`/`leaf_index` are unset for a KeyPackage. Re-read on `MARMOT_EVENT_PEER_PQ_KEY_ALERTS_CHANGED`. Free the list with `marmot_peer_pq_key_alert_list_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotpeer_pq_key_alerts)
+
+## `marmot_peer_pq_key_alert_list_free`
+
+Free a list returned by this library. NULL is a no-op.
 
 ## `marmot_publish_relay_lists`
 
@@ -2198,7 +2278,7 @@ Deep-free an owned removal page, including its removal array, identity strings, 
 
 ## `marmot_attachment_removals`
 
-Blocking local durable body-removal query, `limit` 1..=256. Inputs are borrowed for the call; `cursor` is a nullable string, not an opaque listing handle. NULL captures the high water with `reset_required=true` and no removals. Follow the [shared reconciliation contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#derivative-cache-removal-journal) before saving that cursor; invalidated cursors also require reset. Historical states do not authorize byte reads. Run off the UI thread and free the result with `marmot_body_removal_page_free`, which owns all nested fields.
+Blocking local durable body-removal query, `limit` 1..=256. Inputs are borrowed for the call; `cursor` is a nullable string, not an opaque listing handle. NULL captures the high water with `reset_required=true` and no removals. Follow the [shared reconciliation contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#derivative-cache-removal-journal) before saving that cursor; invalidated cursors also require reset. Historical states do not authorize byte reads. Run off the UI thread and free the result with `marmot_body_removal_page_free`, which owns all nested fields.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotattachment_removals)
 
@@ -2267,6 +2347,12 @@ Current relay-telemetry export settings. Free with `marmot_relay_telemetry_setti
 Refresh the cached profile for an account id from `relays`.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotrefresh_profile)
+
+## `marmot_refresh_profiles`
+
+Batch-refresh up to 100 profiles using MDK-selected relays for `account_ref` and return one cached identity projection row per input in order. Free with `marmot_cached_identity_projection_list_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotrefresh_profiles)
 
 ## `marmot_refresh_user_relay_lists`
 
@@ -2369,6 +2455,10 @@ Report one group message. Reason is a MarmotReportReason discriminant. # Safety 
 Free a value of this type returned by this library. NULL is a no-op.
 
 ## `marmot_retention_sweep_report_free`
+
+Free a value of this type returned by this library. NULL is a no-op.
+
+## `marmot_retention_sweep_due_free`
 
 Free a value of this type returned by this library. NULL is a no-op.
 
@@ -2600,6 +2690,12 @@ Prune messages past their disappearing-message retention. `now_ms` is the caller
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotsweep_expired_retention)
 
+## `marmot_next_retention_sweep_due`
+
+When `marmot_sweep_expired_retention` next has work to do. `now_ms` is the caller's wall clock. Sweep now when `due_at_ms` is at or before `now_ms`; stop waking when `has_due_at_ms` is false. Ask again after a sweep, a sync, sending or recording a message, a retention change, marking messages read, or a block-list change; back off when a prune fails and keep a minimum gap between wakes. Free with `marmot_retention_sweep_due_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotnext_retention_sweep_due)
+
 ## `marmot_set_relay_telemetry_settings`
 
 Deprecated consent control: use `marmot_set_usage_diagnostics_consent`. Enable requires a combined grant; disable revokes both exporters. The telemetry interval remains configurable. Free the result with `marmot_relay_telemetry_settings_free`.
@@ -2694,21 +2790,21 @@ Create a typed encrypted poll with reply `e`, NIP-22 `E`/`K`/`P`, or effect cont
 
 **Current.** Create an encrypted NIP-88 group poll through the bounded typed surface.
 
-Pass two through ten labels, a valid `MarmotPollType` discriminant, and use `has_ends_at` to distinguish no deadline from the Unix-seconds `ends_at` value. Creation follows MDK's canonical conversation classification: named two-member conversations are groups, while unnamed two-member conversations are direct. MDK assigns stable option ids. The call blocks and `out` is released with `marmot_send_summary_free`; recompile for the added timeline poll record. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/POLLS.md).
+Pass two through ten labels, a valid `MarmotPollType` discriminant, and use `has_ends_at` to distinguish no deadline from the Unix-seconds `ends_at` value. Creation follows MDK's canonical conversation classification: named two-member conversations are groups, while unnamed two-member conversations are direct. MDK assigns stable option ids. The call blocks and `out` is released with `marmot_send_summary_free`; recompile for the added timeline poll record. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/POLLS.md).
 
 ## `marmot_cast_poll_vote`
 
 **Current.** C mirror of the typed replacement-vote API.
 
-Pass the complete option-id selection from the poll projection. To clear it, use `marmot_withdraw_poll_vote`. The poll must be valid, local to the named group, and open. MDK revalidates it against the response event's actual timestamp at send time, and it remains votable after conversation reclassification. The call blocks and `out` is released with `marmot_send_summary_free`. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/POLLS.md).
+Pass the complete option-id selection from the poll projection. To clear it, use `marmot_withdraw_poll_vote`. The poll must be valid, local to the named group, and open. MDK revalidates it against the response event's actual timestamp at send time, and it remains votable after conversation reclassification. The call blocks and `out` is released with `marmot_send_summary_free`. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/POLLS.md).
 
 ## `marmot_withdraw_poll_vote`
 
-Clear this account's selection in an open poll. Pass the poll event id from the named group's timeline. The call blocks while MDK sends the response. Inputs are borrowed, and the caller releases a returned summary with `marmot_send_summary_free`. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/POLLS.md).
+Clear this account's selection in an open poll. Pass the poll event id from the named group's timeline. The call blocks while MDK sends the response. Inputs are borrowed, and the caller releases a returned summary with `marmot_send_summary_free`. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/POLLS.md).
 
 ## `marmot_message_reactions`
 
-Read a complete local snapshot of effective sender/emoji participants for one message; see [shared details semantics](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/CONVERSATION-WINDOW.md#complete-reaction-details). Call off the UI thread. Inputs are borrowed valid NUL-terminated strings; the required out pointer is cleared before validation. On success the caller owns the result and releases it with `marmot_timeline_user_reaction_list_free`.
+Read a complete local snapshot of effective sender/emoji participants for one message; see [shared details semantics](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/CONVERSATION-WINDOW.md#complete-reaction-details). Call off the UI thread. Inputs are borrowed valid NUL-terminated strings; the required out pointer is cleared before validation. On success the caller owns the result and releases it with `marmot_timeline_user_reaction_list_free`.
 
 ## `marmot_sync_sticker_packs`
 
@@ -2724,7 +2820,7 @@ Deep-free a root reaction list returned by `marmot_message_reactions`, including
 
 **Current.** C mirror of the per-voter poll read.
 
-Returns one page of each voter's effective selection by the same rules as `MarmotTimelineMessageRecord.poll`; all pages together sum to the tally. Blocked voters stay listed; a missing, deleted, hidden, or non-poll row gives an empty page. Votes are ordered by `(voted_at, voter_account_id_hex)`. Pass `has_after = 0` and a NULL voter for the first page, then the last vote's `voted_at` and `voter_account_id_hex` while `has_more_after` is set. `limit` is 1..=100 because retained votes from former members are not bounded by the current group size. The call blocks, and `out` is released with `marmot_poll_vote_page_free`. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/POLLS.md).
+Returns one page of each voter's effective selection by the same rules as `MarmotTimelineMessageRecord.poll`; all pages together sum to the tally. Blocked voters stay listed; a missing, deleted, hidden, or non-poll row gives an empty page. Votes are ordered by `(voted_at, voter_account_id_hex)`. Pass `has_after = 0` and a NULL voter for the first page, then the last vote's `voted_at` and `voter_account_id_hex` while `has_more_after` is set. `limit` is 1..=100 because retained votes from former members are not bounded by the current group size. The call blocks, and `out` is released with `marmot_poll_vote_page_free`. See [the shared poll contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/POLLS.md).
 
 ## `marmot_poll_vote_page_free`
 
@@ -2966,7 +3062,7 @@ Free a list returned by this library. NULL is a no-op.
 
 ## `marmot_unrecognized_sign_ins`
 
-List the sign-ins of this account that this device does not recognize, the earliest to appear first; blocks on the account worker without network I/O. Each `MarmotUnrecognizedSignIn` carries its `slot_id_hex` handle, the `client` it reports (empty when none), `appeared_at`, `last_seen_at`, `before_this_device` (ask whether the user still has it rather than whether it was them), `signed_in`, its `state`, and `linked_by_slot_id_hex`, set only for `LinkedElsewhere`. Always empty unless the host turns device groups on. Re-read on `MARMOT_EVENT_UNRECOGNIZED_SIGN_INS_CHANGED`. Free the list with `marmot_unrecognized_sign_in_list_free`.
+List the sign-ins of this account that this device does not recognize, the earliest to appear first; blocks on the account worker without network I/O. Each `MarmotUnrecognizedSignIn` carries its `slot_id_hex` handle, the `client` it reports (empty when none), `appeared_at`, `last_seen_at`, `before_this_device` (ask whether the user still has it rather than whether it was them), `signed_in`, its `state`, `linked_by_slot_id_hex`, set only for `LinkedElsewhere`, `previously_linked_here`, and `other_pq_key` (its KeyPackage holds another post-quantum key than the account's, or none: lead "that was me" into linking it from this device). Always empty unless the host turns device groups on. Re-read on `MARMOT_EVENT_UNRECOGNIZED_SIGN_INS_CHANGED`. Free the list with `marmot_unrecognized_sign_in_list_free`.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotunrecognized_sign_ins)
 
@@ -3124,21 +3220,53 @@ Free a value of this type returned by this library. NULL is a no-op.
 
 &lt;details> &lt;summary>Host-managed automatic attachment acquisition&lt;/summary>
 
+## `marmot_automatic_fetch_policy`
+
+Read the account's durable `MarmotAutomaticFetchPolicy`. Free the returned record with `marmot_automatic_fetch_policy_free`.
+
+## `marmot_automatic_fetch_policy_free`
+
+Deep-free a `MarmotAutomaticFetchPolicy` returned by `marmot_automatic_fetch_policy`. NULL is a no-op.
+
+## `marmot_set_automatic_fetch_policy`
+
+Persist the account's durable automatic fetch policy from a borrowed `MarmotAutomaticFetchPolicyInput` (validated `u32` enum discriminants). Immediately revokes stale in-flight automatic approvals and wakes attachment and avatar workers.
+
+## `marmot_begin_network_class_update`
+
+Revoke current runtime network approval and issue a single-use generation token. Free the returned string with `marmot_string_free`. Call before asynchronous OS network or Lockdown Mode evaluation.
+
+## `marmot_set_runtime_network_class`
+
+Apply a runtime-only `MarmotRuntimeNetworkClass` discriminant (`u32`) for the current, unused generation. Writes `false` to `out` when the generation is stale or already consumed. Never persisted to disk.
+
+## `marmot_trusted_fetch_senders`
+
+List explicitly trusted sender public keys (lowercase 64-character hex) for this account. Free the returned list with `marmot_string_list_free`.
+
+## `marmot_set_trusted_fetch_sender`
+
+Add (nonzero `trusted`) or remove (`0`) a sender public key in this account's explicit trusted-sender allowlist. Writes whether membership changed to `out`. Removing trust immediately revokes in-flight automatic approvals while preserving ready local files.
+
+## `marmot_clear_trusted_fetch_senders`
+
+Clear all explicitly trusted sender public keys for this account. Writes whether any entries were removed to `out`.
+
 ## `marmot_automatic_attachment_request_free`
 
 Deep-free the returned automatic-request record and its nested status/reference. NULL is a no-op; do not free nested fields separately.
 
 ## `marmot_begin_attachment_permission_update`
 
-Blocking revocation and generation issuance for HostManaged mode. Inputs are borrowed; free the returned generation with marmot\_string\_free. Call before asynchronous policy evaluation and keep the token with that evaluation. See the [shared permission contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
+Blocking revocation and generation issuance for HostManaged mode. Inputs are borrowed; free the returned generation with marmot\_string\_free. Call before asynchronous policy evaluation and keep the token with that evaluation. See the [shared permission contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
 
 ## `marmot_request_automatic_attachment`
 
-Blocking, idempotent automatic demand for the exact source slot. Inputs are borrowed; free the returned status/result with marmot\_automatic\_attachment\_request\_free. Repeated requests preserve suppression, acquisition history and retry budgets. See the [migration contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#android-migration).
+Blocking, idempotent automatic demand for the exact source slot. Inputs are borrowed; free the returned status/result with marmot\_automatic\_attachment\_request\_free. Repeated requests preserve suppression, acquisition history and retry budgets. See the [migration contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#android-migration).
 
 ## `marmot_set_attachment_automatic_permission`
 
-Blocking application of runtime-only category permission. All inputs are borrowed; boolean input integers use nonzero for true. False output means the generation was stale, foreign or already consumed. Required output validation occurs before mutation. See the [shared permission contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
+Blocking application of runtime-only category permission. All inputs are borrowed; boolean input integers use nonzero for true. False output means the generation was stale, foreign or already consumed. Required output validation occurs before mutation. See the [shared permission contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/ATTACHMENT-ACCESS.md#host-managed-automatic-acquisition-0104).
 
 &lt;/details>
 
@@ -3150,7 +3278,7 @@ Deep-free a returned local acceptance, including its token and message identity.
 
 ## `marmot_local_send_status`
 
-Look up a retained token's local state without relay I/O. A NULL result means no association. While MDK holds the send (state `0` or `1`), `message_id_hex` names its event. State `4` means a send limited to member accounts was refused because the group has a member it leaves out. Free a non-NULL result with `marmot_local_send_status_free`. Follow timeline updates for subsequent delivery; see [local sends](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md).
+Look up a retained token's local state without relay I/O. A NULL result means no association. While MDK holds the send (state `0` or `1`), `message_id_hex` names its event. State `4` means a send limited to member accounts (`marmot_send_custom_event_to_members_with_client_token`) was refused because an unlisted account was present in the selected encryption epoch when the engine was about to encrypt. Free a non-NULL result with `marmot_local_send_status_free`. Follow timeline updates for subsequent delivery; see [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ## `marmot_local_send_status_free`
 
@@ -3162,23 +3290,27 @@ Deep-free an upload/submission result, including references and its optional tok
 
 ## `marmot_edit_local_message_with_client_token`
 
-Block until MDK durably admits a revision of an original token-aware text or reply in the same account and group. Give each submitted revision a new edit token. This call returns local acceptance, not delivery; use `marmot_local_send_status` for recovery and free the result with `marmot_local_send_acceptance_free`. All string inputs are borrowed. Pair the generated header with the matching library. See [pending edits](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md#edits-of-a-pending-local-send-0110).
+Block until MDK durably admits a revision of an original token-aware text or reply in the same account and group. Give each submitted revision a new edit token. This call returns local acceptance, not delivery; use `marmot_local_send_status` for recovery and free the result with `marmot_local_send_acceptance_free`. All string inputs are borrowed. Pair the generated header with the matching library. See [pending edits](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md#edits-of-a-pending-local-send-0110).
 
 ## `marmot_reply_to_message_with_client_token`
 
-Block until durable local reply acceptance, independently of relay publication. Inputs are borrowed. Free the result with `marmot_local_send_acceptance_free` and reconcile the optimistic bubble by timeline token. See [local sends](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md).
+Block until durable local reply acceptance, independently of relay publication. Inputs are borrowed. Free the result with `marmot_local_send_acceptance_free` and reconcile the optimistic bubble by timeline token. See [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ## `marmot_send_message_draft_with_client_token`
 
-Atomically consume the borrowed draft revision and admit a correlated message. Keep its revision owner alive during the call; attachment inputs are borrowed. Free acceptance with `marmot_local_send_acceptance_free`; do not clear the composer on delivery. See [local sends](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md).
+Atomically consume the borrowed draft revision and admit a correlated message. Keep its revision owner alive during the call; attachment inputs are borrowed. Free acceptance with `marmot_local_send_acceptance_free`; do not clear the composer on delivery. See [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ## `marmot_send_custom_event_with_client_token`
 
-Block until a custom application event is durably admitted under `marmot_send_custom_event`'s rules, without waiting for relay publication. Use it for an answer or a control sent to an agent (kind 1202): repeating the token after a restart returns the same event and sends nothing. Free with `marmot_local_send_acceptance_free`. See [local sends](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md).
+Block until a custom application event is durably admitted under `marmot_send_custom_event`'s rules, without waiting for relay publication. Use it for an answer or a control sent to an agent (kind 1202): repeating the token after a restart returns the same event and sends nothing. Free with `marmot_local_send_acceptance_free`. See [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md).
+
+## `marmot_send_custom_event_to_members_with_client_token`
+
+`marmot_send_custom_event_with_client_token` limited to the listed member accounts (`members`, `members_len`: 64-character hex account public keys, including the sending account's). All inputs are borrowed; case, order, and duplicates in `members` are ignored, and the normalized list is part of the request bound to `client_token`. If an unlisted account is present in the selected encryption epoch when the engine is about to encrypt the event, nothing is sent and `marmot_local_send_status` reports state `4` (`RefusedNewMembers`); an account that joined and left before encryption does not cause refusal. Free with `marmot_local_send_acceptance_free`. See [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ## `marmot_send_text_with_client_token`
 
-Block until text is durably admitted, without waiting for relay publication. Use a unique token per logical submission; repeating its original request returns the same identity. Free with `marmot_local_send_acceptance_free`. See [local sends](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md).
+Block until text is durably admitted, without waiting for relay publication. Use a unique token per logical submission; repeating its original request returns the same identity. Free with `marmot_local_send_acceptance_free`. See [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md).
 
 ## `marmot_submit_tagged_media`
 
@@ -3202,7 +3334,7 @@ Admit a NIP-22 comment. Pass uploaded attachments in display order, with their u
 
 ## `marmot_upload_media_with_client_token`
 
-Block for upload and optional durable message admission. Inputs are borrowed; free the result with `marmot_media_upload_submission_free`. Uploads are not idempotent: query token status after an unknown outcome before repeating them. See [local sends](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md) for epoch and cancellation semantics.
+Block for upload and optional durable message admission. Inputs are borrowed; free the result with `marmot_media_upload_submission_free`. Uploads are not idempotent: query token status after an unknown outcome before repeating them. See [local sends](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md) for epoch and cancellation semantics.
 
 &lt;/details>
 
@@ -3276,7 +3408,7 @@ Read monotonic processed bytes into a required cleared output. It counts the cop
 
 ## `marmot_upload_media_files`
 
-Blocking file-backed upload using borrowed regular-file inputs, copied into the account's encrypted media store before PUT; `MARMOT_STATUS_STORAGE_FULL` when the disk cannot hold a source beyond its reserve, before anything is uploaded. Use off the UI thread and keep strings, request and source paths valid until return. Required output preflight precedes work. Ordered fallback preserves identical ciphertext; signer denial/cancellation stops. Free the owned result with `marmot_media_upload_result_free`. See the [shared contract](https://marmot.build/docs/native-apps.html#file-backed-media-upload).
+Blocking file-backed upload using borrowed regular-file inputs, copied into the account's encrypted media store before PUT; `MARMOT_STATUS_STORAGE_FULL` when the disk cannot hold a source beyond its reserve, before anything is uploaded. Use off the UI thread and keep strings, request and source paths valid until return. Required output preflight precedes work. Ordered fallback reuses the same ciphertext and upload key without involving the account signer. Cancellation stops the transfer. A commit during the upload is handled as the shared `upload_media` guidance describes. Free the owned result with `marmot_media_upload_result_free`. See the [shared contract](https://marmot.build/docs/native-apps.html#file-backed-media-upload).
 
 ## `marmot_abandon_uploaded_media`
 
@@ -3330,7 +3462,7 @@ Compare the opaque `draft_version` from a presented chat-list row with a live ca
 
 ## `marmot_account_attachment_history_page`
 
-Blocking account-local candidate paging; call off the UI thread. Borrow query arrays and an optional cursor only for the call. Empty filtered pages can have a continuation; deep-free the root result once and keep its cursor/version fields borrowed. See [Account attachment history](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/ACCOUNT-ATTACHMENT-HISTORY.md).
+Blocking account-local candidate paging; call off the UI thread. Borrow query arrays and an optional cursor only for the call. Empty filtered pages can have a continuation; deep-free the root result once and keep its cursor/version fields borrowed. See [Account attachment history](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/ACCOUNT-ATTACHMENT-HISTORY.md).
 
 ## `marmot_account_attachment_history_version`
 
@@ -3394,11 +3526,11 @@ Read bounded fixed phases and migration progress without database or keystore qu
 
 ## `marmot_send_prepared_media_with_client_token`
 
-C binding for [captured ordinary-media admission](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md#captured-ordinary-media-drafts). Inputs and the nullable captured revision are borrowed; free the owned result with `marmot_local_send_acceptance_free`. Use the matching generated header and native library.
+C binding for [captured ordinary-media admission](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md#captured-ordinary-media-drafts). Inputs and the nullable captured revision are borrowed; free the owned result with `marmot_local_send_acceptance_free`. Use the matching generated header and native library.
 
 ## `marmot_send_prepared_media_reply_with_client_token`
 
-`marmot_send_prepared_media_with_client_token` as a reply to the required `target_message_id`, under the [captured-media contract](https://github.com/marmot-protocol/mdk/blob/64d29df981a28d20c9280ecf49edb779ec225d73/crates/marmot-uniffi/LOCAL-SENDS.md#captured-ordinary-media-drafts). Inputs and the nullable captured revision are borrowed; free the owned result with `marmot_local_send_acceptance_free`. Use the matching generated header and native library.
+`marmot_send_prepared_media_with_client_token` as a reply to the required `target_message_id`, under the [captured-media contract](https://github.com/marmot-protocol/mdk/blob/17ed88612429cab69d16886fd2660a4572bbfd75/crates/marmot-uniffi/LOCAL-SENDS.md#captured-ordinary-media-drafts). Inputs and the nullable captured revision are borrowed; free the owned result with `marmot_local_send_acceptance_free`. Use the matching generated header and native library.
 
 &lt;/details>
 
@@ -3423,6 +3555,22 @@ Free a `MarmotPublicEventPreviewList` and every row in it. Do not free individua
 Blocking relay refresh of one reference when it is missing or stale, then its local state. Free with `marmot_public_event_preview_free`.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotresolve_public_event_preview)
+
+&lt;/details>
+
+&lt;details> &lt;summary>Nostr reference decoding&lt;/summary>
+
+Pure, network-free decoding of one Nostr reference token: no client, account or runtime access, so both calls are safe anywhere, including before the first client exists.
+
+## `marmot_decode_reference`
+
+Decode one reference token for one context and write an owned `MarmotDecodedReference` to `out`: the target plus the untrusted relay, author and kind hints that traveled with the token. `context` is a `MarmotReferenceContext` discriminant as `uint32_t` (0 Identity, 1 Event, 2 Prose) — the generated header exports the enum as `MARMOT_REFERENCE_CONTEXT_*` constants, so pass those instead of hard-coded numbers — and an out-of-range value is `MARMOT_STATUS_INVALID_ARGUMENT`; a NULL `reference` or a required out-pointer is `MARMOT_STATUS_NULL_POINTER`, both checked before any work. The token is borrowed and never retained. A bounded decode failure — empty or oversized input, a token of no accepted shape, a family the context does not accept, or a secret-key reference — is not a status error: the status stays `MARMOT_STATUS_OK`, `out` is written NULL, and `out_reason` carries the matching `MarmotReferenceDecodeError` discriminant. A bounded rejection is not a failed call: it leaves `marmot_last_error_message()` untouched, preserving the most recent failure's diagnostic, and reports only through `out_reason`. `out_reason` is written only for that case. A reference that decodes but whose target carries a U+0000 byte — which a NUL-terminated C string cannot hold unaltered — returns `MARMOT_STATUS_REFERENCE_UNREPRESENTABLE` (140), sets `*out` to NULL, and leaves `*out_reason` unchanged, instead of silently altering the identifier; the uniffi surface is unaffected. The hints cannot carry a U+0000: relay hints are WHATWG-serialized relay URLs (C0 controls percent-encode in the path, NUL hosts are refused at parse) and the author hint is lowercase hex. Failures never echo the input, and an `nsec` is never resolved on any context. Free the record with `marmot_decoded_reference_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#decode_reference)
+
+## `marmot_decoded_reference_free`
+
+Free a `MarmotDecodedReference` returned by `marmot_decode_reference`, deeply: the target's strings and the relay-hint list with its strings. NULL is a no-op.
 
 &lt;/details>
 
@@ -3815,5 +3963,31 @@ Read current or last refresh progress without starting another refresh. Use its 
 Refresh at most 100 direct follows with bounded relay work and persist each completed target. Page committed results while the call runs; concurrent callers share one refresh. The call blocks the calling thread. Free the returned status.
 
 [Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotrefresh_follow_availability)
+
+&lt;/details>
+
+&lt;details> &lt;summary>Push v2 server KEM configuration&lt;/summary>
+
+### `marmot_push_server_kem_config`
+
+Read the stored `marmot-push-v2` authenticated server KEM configuration for `server_pubkey_hex`; writes NULL with `MARMOT_STATUS_OK` when unset. Free with `marmot_push_server_kem_config_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotpush_server_kem_config)
+
+### `marmot_set_push_server_kem_public_key`
+
+Persist or rotate an authenticated `1,216`\-byte `MLKEM768-X25519` (`0x647a`) server KEM public key for `server_pubkey_hex` and retry pending push shares. Fails closed on invalid server public keys or malformed KEM lengths. Free with `marmot_push_server_kem_config_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotset_push_server_kem_public_key)
+
+### `marmot_upsert_push_registration_v2`
+
+Register (or update) the account's native push token with an optional authenticated `marmot-push-v2` server KEM public key (`MLKEM768-X25519`, `1,216` bytes) and share it. Pass `server_kem_pk == NULL` with `server_kem_pk_len == 0` when omitting an inline KEM key. `platform` is a `MarmotPushPlatform` discriminant; out-of-range values are rejected with `MARMOT_STATUS_INVALID_ARGUMENT`. Free with `marmot_push_registration_sync_result_free`.
+
+[Shared method and API guidance](https://marmot.build/docs/native-api.html#marmotupsert_push_registration_v2)
+
+### `marmot_push_server_kem_config_free`
+
+Free a `MarmotPushServerKemConfig` value returned by this library, including its borrowed copy strings and `server_kem_pk` byte buffer. NULL is a no-op.
 
 &lt;/details>

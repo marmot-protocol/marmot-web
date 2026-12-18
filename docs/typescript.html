@@ -95,107 +95,45 @@
   src: url('/fonts/jetbrains-mono-v24-latin-600.woff2') format('woff2');
 }
 </style><title>TypeScript quickstart | Marmot</title><meta name="description" content="Install the Marmot TypeScript SDK, connect a client to Nostr, and start sending end-to-end encrypted group messages.">
-    <link rel="preload" href="/assets/style-CxR0i9Dw.css" as="style"><link rel="stylesheet" href="/assets/style-CxR0i9Dw.css">
-    <link rel="modulepreload" href="/assets/app-BkYRI2Nv.js"><link rel="modulepreload" href="/assets/typescript.html-RJeb1gn5.js">
+    <link rel="preload" href="/assets/style-B-xg-L4L.css" as="style"><link rel="stylesheet" href="/assets/style-B-xg-L4L.css">
+    <link rel="modulepreload" href="/assets/app-D_AYFAek.js"><link rel="modulepreload" href="/assets/typescript.html-B5iQM1Q-.js">
     
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container external-link-icon mm-docs" vp-container><!--[--><header class="vp-navbar" vp-navbar><div class="mm-container"><div class="vp-toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0" aria-controls="mm-site-menu"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></span><div class="vp-navbar-items-wrapper" style=""><!--[--><!--]--><nav class="vp-navbar-items vp-hide-mobile" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><!----><!----></div></div></header><!--]--><div id="mm-page-wrap"><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar id="mm-site-menu"><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="vp-sidebar-items"><!--[--><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Start here <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link route-link-active auto-link vp-sidebar-item" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading active">Integration guides <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-apps.html" aria-label="Native apps · MarmotKit"><!--[--><!--[--><!--]--><!--]-->Native apps · MarmotKit<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/rust-runtime.html" aria-label="Rust application runtime"><!--[--><!--[--><!--]--><!--]-->Rust application runtime<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-interface.html" aria-label="C and native hosts"><!--[--><!--[--><!--]--><!--]-->C and native hosts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/agents.html" aria-label="Bots and agents"><!--[--><!--[--><!--]--><!--]-->Bots and agents<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/cli.html" aria-label="Terminal and scripts"><!--[--><!--[--><!--]--><!--]-->Terminal and scripts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link route-link-active auto-link vp-sidebar-item active" href="/docs/typescript.html" aria-label="TypeScript quickstart"><!--[--><!--[--><!--]--><!--]-->TypeScript quickstart<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-storage.html" aria-label="TypeScript storage"><!--[--><!--[--><!--]--><!--]-->TypeScript storage<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-network.html" aria-label="TypeScript networking"><!--[--><!--[--><!--]--><!--]-->TypeScript networking<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Reference <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/distribution.html" aria-label="MarmotKit distribution"><!--[--><!--[--><!--]--><!--]-->MarmotKit distribution<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-api.html" aria-label="MarmotKit API"><!--[--><!--[--><!--]--><!--]-->MarmotKit API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-api.html" aria-label="C API"><!--[--><!--[--><!--]--><!--]-->C API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/architecture.html" aria-label="Architecture"><!--[--><!--[--><!--]--><!--]-->Architecture<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/upgrading.html" aria-label="Upgrade guide"><!--[--><!--[--><!--]--><!--]-->Upgrade guide<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-page"><!--[--><!--]--><div vp-content><!--[--><!--]--><div id="content"><h1 id="typescript-quickstart" tabindex="-1"><a class="header-anchor" href="#typescript-quickstart"><span>TypeScript quickstart</span></a></h1><div class="mm-documentation"><div class="mm-doc-source"><span>Marmot TypeScript 0.9.0</span><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/getting-started.md">View source on GitHub</a></div><p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p><div class="mm-doc-body"><div id="getting-started" class="mm-source-title">Getting Started</div>
-<h2 id="what-is-marmot">What is Marmot?</h2>
-<p>Marmot is a privacy-preserving group messaging protocol that combines <strong>MLS (Message Layer Security)</strong> for end-to-end encryption with <strong>Nostr</strong> for decentralized message distribution.</p>
-<p><strong>Key Features:</strong></p>
-<ul>
-<li><strong>End-to-End Encrypted:</strong> Messages are encrypted using MLS, providing forward secrecy and post-compromise security</li>
-<li><strong>Decentralized:</strong> Built on Nostr relays, no central server required</li>
-<li><strong>Privacy-First:</strong> Ephemeral signing keys and gift-wrapped welcome messages protect metadata</li>
-</ul>
-<h2 id="core-concepts">Core Concepts</h2>
-<h3 id="mls-message-layer-security">MLS (Message Layer Security)</h3>
-<p>MLS is an IETF standard (RFC 9420) for group messaging security. It provides:</p>
-<ul>
-<li><strong>Forward Secrecy:</strong> Past messages remain secure even if current keys are compromised</li>
-<li><strong>Post-Compromise Security:</strong> Security is restored after a compromise through key rotation</li>
-<li><strong>Efficient Group Operations:</strong> Add/remove members without re-encrypting for everyone</li>
-</ul>
-<h3 id="nostr">Nostr</h3>
-<p>Nostr is a decentralized protocol for distributing signed events over relays. Marmot uses Nostr for:</p>
-<ul>
-<li><strong>Key Package Distribution:</strong> Publishing cryptographic material for adding members</li>
-<li><strong>Message Delivery:</strong> Distributing encrypted group messages</li>
-<li><strong>Welcome Messages:</strong> Onboarding new members to groups</li>
-</ul>
-<h3 id="key-terms">Key Terms</h3>
-<ul>
-<li><strong>Group:</strong> A collection of members who can exchange encrypted messages</li>
-<li><strong>Key Package:</strong> Cryptographic material needed to add someone to a group</li>
-<li><strong>Proposal:</strong> A suggested change to the group (add member, remove member, update metadata)</li>
-<li><strong>Commit:</strong> A finalized set of proposals that advances the group's encryption state</li>
-<li><strong>Welcome:</strong> A message sent to new members containing the group state</li>
-<li><strong>Rumor:</strong> An unsigned Nostr event used as application message content</li>
-</ul>
-<h2 id="installation">Installation</h2>
-<pre><code class="language-bash">npm install @internet-privacy/marmot-ts
+    <div id="app"><!--[--><div class="vp-theme-container external-link-icon mm-docs" vp-container><!--[--><header class="vp-navbar" vp-navbar><div class="mm-container"><div class="vp-toggle-sidebar-button" title="toggle sidebar" aria-expanded="false" role="button" tabindex="0" aria-controls="mm-site-menu"><div class="icon" aria-hidden="true"><span></span><span></span><span></span></div></div><span><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></span><div class="vp-navbar-items-wrapper" style=""><!--[--><!--]--><nav class="vp-navbar-items vp-hide-mobile" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><!----><!----></div></div></header><!--]--><div id="mm-page-wrap"><div class="vp-sidebar-mask"></div><!--[--><aside class="vp-sidebar" vp-sidebar id="mm-site-menu"><nav class="vp-navbar-items" aria-label="site navigation"><!--[--><div class="vp-navbar-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="vp-navbar-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><!--[--><!--]--><ul class="vp-sidebar-items"><!--[--><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Start here <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link route-link-active auto-link vp-sidebar-item" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading active">Integration guides <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-apps.html" aria-label="Native apps · MarmotKit"><!--[--><!--[--><!--]--><!--]-->Native apps · MarmotKit<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/rust-runtime.html" aria-label="Rust application runtime"><!--[--><!--[--><!--]--><!--]-->Rust application runtime<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-interface.html" aria-label="C and native hosts"><!--[--><!--[--><!--]--><!--]-->C and native hosts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/agents.html" aria-label="Bots and agents"><!--[--><!--[--><!--]--><!--]-->Bots and agents<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/cli.html" aria-label="Terminal and scripts"><!--[--><!--[--><!--]--><!--]-->Terminal and scripts<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link route-link-active auto-link vp-sidebar-item active" href="/docs/typescript.html" aria-label="TypeScript quickstart"><!--[--><!--[--><!--]--><!--]-->TypeScript quickstart<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-storage.html" aria-label="TypeScript storage"><!--[--><!--[--><!--]--><!--]-->TypeScript storage<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/typescript-network.html" aria-label="TypeScript networking"><!--[--><!--[--><!--]--><!--]-->TypeScript networking<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><li><p tabindex="0" class="vp-sidebar-item vp-sidebar-heading">Reference <!----></p><ul class="vp-sidebar-children" style=""><!--[--><li><a class="route-link auto-link vp-sidebar-item" href="/docs/distribution.html" aria-label="MarmotKit distribution"><!--[--><!--[--><!--]--><!--]-->MarmotKit distribution<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/native-api.html" aria-label="MarmotKit API"><!--[--><!--[--><!--]--><!--]-->MarmotKit API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/c-api.html" aria-label="C API"><!--[--><!--[--><!--]--><!--]-->C API<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/architecture.html" aria-label="Architecture"><!--[--><!--[--><!--]--><!--]-->Architecture<!--[--><!--[--><!--]--><!--]--></a><!----></li><li><a class="route-link auto-link vp-sidebar-item" href="/docs/upgrading.html" aria-label="Upgrade guide"><!--[--><!--[--><!--]--><!--]-->Upgrade guide<!--[--><!--[--><!--]--><!--]--></a><!----></li><!--]--></ul></li><!--]--></ul><!--[--><!--]--></aside><!--]--><!--[--><main class="vp-page"><!--[--><!--]--><div vp-content><!--[--><!--]--><div id="content"><h1 id="typescript-quickstart" tabindex="-1"><a class="header-anchor" href="#typescript-quickstart"><span>TypeScript quickstart</span></a></h1><div class="mm-documentation"><div class="mm-doc-source"><span>Marmot TypeScript 0.10.0</span><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/getting-started.md">View source on GitHub</a></div><p class="mm-doc-version-note">This guide follows the latest stable release. Use the documentation at your installed version’s tag when working with an older release.</p><div class="mm-doc-body"><div id="getting-started" class="mm-source-title">Getting Started</div>
+<p>This page walks through a complete Marmot flow with <code>MarmotClient</code>: set up a client, publish a key package, create a group, invite someone, exchange messages and join a group from an invite. For the terms used here, see <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/guide/concepts.md">Concepts</a>.</p>
+<h2 id="install">Install</h2>
+<pre><code class="language-bash">npm install @internet-privacy/marmot-ts applesauce-core
 </code></pre>
-<pre><code class="language-bash">pnpm add @internet-privacy/marmot-ts
+<pre><code class="language-bash">pnpm add @internet-privacy/marmot-ts applesauce-core
 </code></pre>
-<pre><code class="language-bash">yarn add @internet-privacy/marmot-ts
+<pre><code class="language-bash">yarn add @internet-privacy/marmot-ts applesauce-core
 </code></pre>
-<p>The examples below also import types from <code>applesauce-core</code>. It is a dependency of marmot-ts, but package managers such as pnpm won't let your app import it unless you add it too (<code>pnpm add applesauce-core@^7</code>). marmot-ts v0.8 uses Applesauce v7; upgrade any Applesauce packages your application uses to v7 together. Nostr-specific gift-wrap helpers and factories live in <code>applesauce-common</code>.</p>
-<h2 id="setup-storage">Setup Storage</h2>
-<p>Marmot stores serialized MLS state and key package metadata in key/value stores that your app provides. For development, use the in-memory store from the <code>extra</code> subpath:</p>
-<pre><code class="language-typescript">import type {
-  SerializedClientState,
-  StoredKeyPackage,
-} from &quot;@internet-privacy/marmot-ts&quot;;
-import { InMemoryKeyValueStore } from &quot;@internet-privacy/marmot-ts/extra&quot;;
+<p>The examples import Nostr types from <code>applesauce-core</code>. marmot-ts depends on it already, but strict package managers such as pnpm only let your app import packages it lists itself, so add it alongside marmot-ts (use the same major version marmot-ts depends on).</p>
+<h2 id="create-a-database">Create a database</h2>
+<p>The client persists MLS group state, message history, key package private material and invites in a database you provide: one account database plus one database per group. The in-memory database is fine for trying things out:</p>
+<pre><code class="language-typescript">import { memoryDatabase } from &quot;@internet-privacy/marmot-ts&quot;;
 
-const groupStateStore = new InMemoryKeyValueStore&lt;SerializedClientState&gt;();
-const keyPackageStore = new InMemoryKeyValueStore&lt;StoredKeyPackage&gt;();
+const database = memoryDatabase();
 </code></pre>
-<p><strong>Production storage</strong></p>
-<p>Production apps need durable stores: IndexedDB in the browser, the file system in Node.js, or SQLite in React Native. Also pass <code>ingestStateStore</code>, <code>inviteStore</code>, <code>rewindStore</code> and <code>removedMarkerStore</code>, backed by the same durable storage. Any store you leave out falls back to memory and is lost on restart. Without <code>ingestStateStore</code>, <code>client.ingestPersistence.kind</code> is <code>&quot;ephemeral&quot;</code>. See <a href="/docs/typescript-storage.html">Storage</a>.</p>
-<h2 id="setup-network-interface">Setup Network Interface</h2>
-<p>Implement the <code>NostrNetworkInterface</code> so the client can talk to relays. It has four methods. In this sketch, <code>myPool</code> represents your adapter: its <code>publish</code> returns a record of relay outcomes and its <code>request</code> returns a promise of events. A raw Applesauce <code>RelayPool</code> needs conversion because its <code>publish</code> returns an array and its <code>request</code> returns an RxJS observable.</p>
-<pre><code class="language-typescript">import type {
-  NostrNetworkInterface,
-  PublishResponse,
-  Subscribable,
-} from &quot;@internet-privacy/marmot-ts/client&quot;;
-import { getInboxRelays } from &quot;@internet-privacy/marmot-ts&quot;;
-import type { NostrEvent } from &quot;applesauce-core/helpers/event&quot;;
-import type { Filter } from &quot;applesauce-core/helpers/filter&quot;;
+<p>Production apps use a durable adapter such as <code>indexedDBDatabase()</code> from <code>@internet-privacy/marmot-ts/databases/indexeddb</code> or <code>sqliteDatabase()</code> from <code>@internet-privacy/marmot-ts/databases/sqlite</code>. See <a href="/docs/typescript-storage.html">Storage</a>.</p>
+<h2 id="connect-to-relays">Connect to relays</h2>
+<p>marmot-ts does not ship a relay client. You implement <code>NostrNetworkInterface</code> on top of the Nostr library you already use. Here <code>myPool</code> stands in for that library:</p>
+<pre><code class="language-typescript">import { getInboxRelays } from &quot;@internet-privacy/marmot-ts&quot;;
+import type { NostrNetworkInterface } from &quot;@internet-privacy/marmot-ts/client&quot;;
 
-// Relays used to look up other users' relay lists (kind 10002 / 10050)
+// Relays used to look up other users' relay lists
 const lookupRelays = [&quot;wss://purplepag.es&quot;, &quot;wss://relay.example.com&quot;];
 
 const network: NostrNetworkInterface = {
-  // Publish an event and report the per-relay outcome.
-  async publish(
-    relays: string[],
-    event: NostrEvent,
-  ): Promise&lt;Record&lt;string, PublishResponse&gt;&gt; {
-    // { [relayUrl]: { from, ok, message? } }
-    return await myPool.publish(relays, event);
-  },
-
-  // Resolve a one-shot query to an array of events.
-  async request(
-    relays: string[],
-    filters: Filter | Filter[],
-  ): Promise&lt;NostrEvent[]&gt; {
-    return await myPool.request(relays, filters);
-  },
-
-  // Open a live subscription that emits events as they arrive.
-  subscription(
-    relays: string[],
-    filters: Filter | Filter[],
-  ): Subscribable&lt;NostrEvent&gt; {
-    return myPool.subscription(relays, filters);
-  },
-
-  // Resolve a user's kind 10050 inbox relays (where their Welcomes are delivered).
-  async getUserInboxRelays(pubkey: string): Promise&lt;string[]&gt; {
+  // Resolve to { [relayUrl]: { from, ok, message? } }
+  publish: (relays, event) =&gt; myPool.publish(relays, event),
+  // Resolve a one-shot query to an array of events
+  request: (relays, filters) =&gt; myPool.request(relays, filters),
+  // Return a live subscription: { subscribe(observer) =&gt; { unsubscribe() } }
+  subscription: (relays, filters) =&gt; myPool.subscription(relays, filters),
+  // Where a user receives Welcomes (their newest kind 10050 list)
+  async getUserInboxRelays(pubkey) {
     const lists = await myPool.request(lookupRelays, [
       { kinds: [10050], authors: [pubkey] },
     ]);
@@ -204,46 +142,40 @@ const network: NostrNetworkInterface = {
   },
 };
 </code></pre>
-<p><strong>Reference adapter</strong></p>
-<p>The <a href="https://github.com/marmot-protocol/marmot-ts/tree/master/examples/opentui"><code>opentui</code> example</a> wraps <a href="https://applesauce.build/"><code>applesauce-relay</code></a> in a complete <code>NostrNetworkInterface</code>. See <a href="/docs/typescript-network.html">Network</a> for the full contract and Applesauce v7 authentication guidance.</p>
-<h2 id="initialize-the-client">Initialize the Client</h2>
-<p>The signer must implement <code>nip44</code> encryption and decryption as well as <code>signEvent</code>. Marmot uses NIP-44 to seal outgoing Welcome gift wraps and to open incoming ones. In applesauce's <code>EventSigner</code> type, <code>nip44</code> is optional, so check that your signer provides it.</p>
-<p>Each install also needs a <strong>KeyPackage slot id</strong>. This is the <code>d</code> tag of your kind 30443 key package event. The spec (<a href="https://github.com/marmot-protocol/marmot/blob/master/transports/nostr.md"><code>transports/nostr.md</code></a>) requires 32 random bytes, written as lowercase hex. Generate it once, persist it, and reuse it. Never derive it from a device name or any identity key.</p>
+<p>See <a href="/docs/typescript-network.html">Network</a> for complete Applesauce and nostr-tools adapters.</p>
+<h2 id="create-the-client">Create the client</h2>
+<p>The signer must support <code>signEvent</code> and <code>nip44</code> encryption (used to seal and open gift-wrapped invites). Each install also needs a <code>clientId</code>: 32 random bytes as lowercase hex, generated once, persisted and reused. It is the <code>d</code> slot of your key package event.</p>
 <pre><code class="language-typescript">import { MarmotClient } from &quot;@internet-privacy/marmot-ts&quot;;
 
 const toHex = (bytes: Uint8Array) =&gt;
   Array.from(bytes, (b) =&gt; b.toString(16).padStart(2, &quot;0&quot;)).join(&quot;&quot;);
 
-// Generate once per install, persist, and reuse forever
-let clientId = await settings.get(&quot;marmotKeyPackageSlot&quot;);
+let clientId = await settings.get(&quot;marmotClientId&quot;);
 if (!clientId) {
   clientId = toHex(crypto.getRandomValues(new Uint8Array(32)));
-  await settings.set(&quot;marmotKeyPackageSlot&quot;, clientId);
+  await settings.set(&quot;marmotClientId&quot;, clientId);
 }
 
 const client = new MarmotClient({
-  signer: yourNostrSigner, // applesauce EventSigner with nip44 support
+  signer, // applesauce EventSigner with nip44 support
   network,
-  groupStateStore,
-  keyPackageStore,
-  clientId, // default kind 30443 `d` slot
+  database,
+  clientId,
 });
 
 const myPubkey = await client.signer.getPublicKey();
 </code></pre>
-<p><strong>Spec deviation</strong></p>
-<p>The spec requires the slot id to be random 32-byte hex (<code>transports/nostr.md</code>). marmot-ts rejects identifiers unless they are exactly 64 lowercase hex characters. Persist the generated slot; migrate device labels by generating a new conformant slot.</p>
-<p><strong>Multi-Account Applications</strong></p>
-<p>If your app supports multiple user accounts, give each account its own isolated storage so key material can't leak between accounts. See <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/marmot-client.md">MarmotClient</a> for the multi-account pattern.</p>
-<h2 id="publish-your-relay-lists">Publish Your Relay Lists</h2>
-<p>Peers look for your key packages on your kind 10002 (NIP-65) <strong>write</strong> relays. There is no dedicated key package relay list. They deliver Welcomes to your kind 10050 inbox relays. Publish both lists before you expect invites (<a href="https://github.com/marmot-protocol/marmot/blob/master/transports/nostr.md"><code>transports/nostr.md</code></a>):</p>
+<p><strong>warning</strong></p>
+<p>Never derive <code>clientId</code> from a device name or identity key, and don't regenerate it on each start. The client rejects anything other than 64 lowercase hex characters.</p>
+<h2 id="publish-relay-lists-and-a-key-package">Publish relay lists and a key package</h2>
+<p>Peers fetch your key packages from your NIP-65 (kind 10002) <strong>write</strong> relays and deliver invites to your kind 10050 inbox relays. Publish both lists, then make sure an unused key package is published:</p>
 <pre><code class="language-typescript">import {
   createInboxRelayListEvent,
   createNip65RelayListEvent,
 } from &quot;@internet-privacy/marmot-ts&quot;;
 
-const outboxRelays = [&quot;wss://relay.example.com&quot;]; // your NIP-65 write relays
-const inboxRelays = [&quot;wss://inbox.example.com&quot;]; // where you receive Welcomes
+const outboxRelays = [&quot;wss://relay.example.com&quot;];
+const inboxRelays = [&quot;wss://inbox.example.com&quot;];
 
 const nip65 = await client.signer.signEvent(
   createNip65RelayListEvent({ pubkey: myPubkey, relays: outboxRelays }),
@@ -253,43 +185,33 @@ const inbox = await client.signer.signEvent(
 );
 await client.network.publish([...outboxRelays, ...lookupRelays], nip65);
 await client.network.publish([...outboxRelays, ...lookupRelays], inbox);
-</code></pre>
-<h2 id="publish-a-key-package">Publish a Key Package</h2>
-<p>Before others can add you to groups, publish a key package to your NIP-65 write relays:</p>
-<pre><code class="language-typescript">const keyPackage = await client.keyPackages.create({
-  relays: outboxRelays, // your kind 10002 write relays
+
+// Idempotent: only publishes when no unused, current key package exists
+await client.keyPackages.ensurePublished({
+  relays: outboxRelays,
   client: &quot;my-chat-app&quot;,
-  // `d` slot defaults to the client's `clientId`
 });
 </code></pre>
-<p>To publish on startup only when you don't already hold an unused key package, call <code>client.keyPackages.ensurePublished({ relays: outboxRelays })</code>.</p>
-<p><strong>Spec deviation</strong></p>
-<p>The kind 30443 tag set in <code>transports/nostr.md</code> has no <code>relays</code> tag. marmot-ts still adds one, listing the relays you pass.</p>
-<h2 id="create-a-group">Create a Group</h2>
+<h2 id="create-a-group">Create a group</h2>
 <pre><code class="language-typescript">const group = await client.groups.create(&quot;Engineering Team&quot;, {
   description: &quot;Secure team communications&quot;,
   relays: [&quot;wss://relay.example.com&quot;],
-  // The creator is always an admin; list *additional* admins in `adminPubkeys`
 });
-
-console.log(`Created group (MLS group_id): ${group.idStr}`);
-console.log(`Routing tag (nostr_group_id): ${group.info.nostr.groupIdHex}`);
 </code></pre>
-<p>A solo create only builds local state. Nothing is published until you invite someone or send a message.</p>
-<h2 id="invite-a-member">Invite a Member</h2>
-<p>Get the invitee's key packages from their kind 10002 write relays. Then choose one that the group can actually add:</p>
+<p>You are the group's admin. A group created without invitees exists only locally until you invite someone or send a message.</p>
+<h2 id="invite-a-member">Invite a member</h2>
+<p>Fetch the invitee's key packages from their NIP-65 write relays, keep one this group can accept, and invite with it. After relays accept the commit, the client gift-wraps a Welcome to the invitee's inbox relays.</p>
 <pre><code class="language-typescript">import { getNip65Relays } from &quot;@internet-privacy/marmot-ts&quot;;
 
 const memberPubkey = &quot;&lt;64-char hex pubkey&gt;&quot;;
 
-// 1. Their NIP-65 write relays are where their key packages live
-const relayLists = await client.network.request(lookupRelays, [
-  { kinds: [10002], authors: [memberPubkey] },
-]);
-const relayList = relayLists.sort((a, b) =&gt; b.created_at - a.created_at)[0];
+const [relayList] = (
+  await client.network.request(lookupRelays, [
+    { kinds: [10002], authors: [memberPubkey] },
+  ])
+).sort((a, b) =&gt; b.created_at - a.created_at);
 const keyPackageRelays = relayList ? getNip65Relays(relayList, &quot;write&quot;) : [];
 
-// 2. Fetch their key packages and keep the newest one this group can add
 const candidates = await client.network.request(keyPackageRelays, [
   { kinds: [30443], authors: [memberPubkey] },
 ]);
@@ -297,28 +219,20 @@ const keyPackageEvent = candidates
   .sort((a, b) =&gt; b.created_at - a.created_at)
   .find((event) =&gt; group.evaluateKeyPackage(event).eligible);
 
-// 3. Commit the Add. Once relays ack the commit, the Welcome is gift-wrapped
-//    to the invitee's kind 10050 inbox relays (via network.getUserInboxRelays)
 if (keyPackageEvent) await client.groups.invite(group.id, keyPackageEvent);
 </code></pre>
-<p><code>client.groups.invite()</code> builds the commit with <code>createInviteIntent()</code>. The commit verifies the key package event's signature, tags and lifetime before anything is published. To add several people at once, or to add the first members while creating a group, see <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/marmot-client.md">MarmotClient</a> and <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/proposals.md">Proposals</a>.</p>
-<h2 id="send-a-message">Send a Message</h2>
-<p>Build the chat rumor in your app, turn it into an application-message intent, and send it with the manager's <code>send</code> helper:</p>
+<p>See <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/groups.md">Groups</a> for founding invitees, removals and other membership changes.</p>
+<h2 id="send-a-message">Send a message</h2>
 <pre><code class="language-typescript">import {
   createApplicationMessageIntent,
   createChatRumor,
 } from &quot;@internet-privacy/marmot-ts/client&quot;;
 
-const rumor = createChatRumor({
-  pubkey: myPubkey,
-  content: &quot;Hello team!&quot;,
-});
-
+const rumor = createChatRumor({ pubkey: myPubkey, content: &quot;Hello team!&quot; });
 await client.groups.send(group.id, createApplicationMessageIntent(rumor));
 </code></pre>
-<p>If the group is still resolving concurrent commits, <code>send()</code> queues the message and sends it once the group settles.</p>
-<h2 id="receive-messages">Receive Messages</h2>
-<p><code>client.groups.connectAll()</code> connects every loaded group to its relays. It fetches past kind 445 events, subscribes for new ones, verifies each event's signature and <code>h</code> tag, drops duplicates, and feeds the rest to the group. Decrypted messages are emitted as <code>applicationMessage</code> events:</p>
+<h2 id="receive-messages">Receive messages</h2>
+<p><code>connectAll()</code> makes every loaded group live: it backfills and subscribes each one, including groups created or joined later. To keep only some groups live, use <code>connect()</code> and <code>disconnect()</code> per group instead (<a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/groups.md#keep-groups-live">Groups</a>). Decrypted messages arrive as <code>applicationMessage</code> events:</p>
 <pre><code class="language-typescript">import { deserializeApplicationData } from &quot;@internet-privacy/marmot-ts&quot;;
 
 group.on(&quot;applicationMessage&quot;, (data) =&gt; {
@@ -326,77 +240,50 @@ group.on(&quot;applicationMessage&quot;, (data) =&gt; {
   console.log(`${message.pubkey}: ${message.content}`);
 });
 
-// Start once at app startup; groups created or joined later connect automatically
-const groupSync = client.groups.connectAll();
-// On shutdown: groupSync.unsubscribe();
+// Start once at app startup; call client.groups.disconnectAll() on shutdown
+client.groups.connectAll();
 </code></pre>
-<p>See <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/marmot-group.md">MarmotGroup</a> for ingest results and other group events.</p>
-<h2 id="join-a-group">Join a Group</h2>
-<p>Listen for gift-wrapped Welcomes on your kind 10050 inbox relays, then join from the decrypted invite:</p>
+<p>See <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/messages.md">Messages</a> for custom message kinds and ingest results.</p>
+<h2 id="join-a-group">Join a group</h2>
+<p>Listen for gift-wrapped invites on your inbox relays and join from the decrypted Welcome. After joining, rotate your leaf key with <code>selfUpdate()</code> and replace the consumed key package so others can still invite you.</p>
 <pre><code class="language-typescript">const inviteSync = await client.invites.listen(inboxRelays);
 
 for await (const invites of client.watchInvites()) {
   for (const { invite, joinable } of invites) {
-    if (!joinable) continue; // we no longer hold the key package it was sent to
+    if (!joinable) continue; // we no longer hold the key package it targets
 
     const preview = await client.previewWelcome(invite);
     console.log(`Invited to ${preview.group?.name ?? &quot;a group&quot;}`);
 
-    const { group } = await client.joinGroupFromWelcome({
+    const { group, replacementKeyPackage } = await client.joinGroupFromWelcome({
       welcomeRumor: invite,
     });
     await client.invites.markAsRead(invite.id);
 
-    // Rotate your leaf key for forward secrecy. connectAll() catches the group up;
-    // the commit is queued until the group settles.
+    // Post-join: rotate leaf key material for forward secrecy
     await group.selfUpdate();
 
-    // Replace the consumed key package. This also deletes its private material.
-    for (const kp of await client.keyPackages.list()) {
-      if (kp.used) await client.keyPackages.rotate(kp.keyPackageRef);
-    }
-
-    console.log(`Joined group: ${group.idStr}`);
+    // Joining replaces the consumed key package; publish one if that failed
+    if (!replacementKeyPackage)
+      await client.keyPackages.ensurePublished({ relays: outboxRelays });
   }
 }
 </code></pre>
-<p><code>joinGroupFromWelcome()</code> does not do either post-join step for you. <a href="https://github.com/marmot-protocol/marmot/blob/master/protocol-core/joining.md"><code>protocol-core/joining.md</code></a> asks joiners to self-update as soon as practical, before sending application messages. They should also rotate the consumed key package.</p>
-<p><strong>Spec deviation</strong></p>
-<p><code>foundation/key-packages.md</code> requires deleting a consumed key package's private material. <code>joinGroupFromWelcome()</code> only marks the key package as <code>used</code>. Call <code>client.keyPackages.rotate()</code> or <code>remove()</code> to delete it, as shown above.</p>
-<h2 id="next-steps">Next Steps</h2>
+<p>A real app should show the preview and let the user accept or decline rather than joining every invite automatically. See <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/invites.md">Invites</a>.</p>
+<h2 id="next-steps">Next steps</h2>
 <ul>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/index.md">Client Module</a></strong>: the full client API (groups, key packages, invites, history)</li>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/ui-frameworks.md">UI Framework Integration</a></strong>: using MarmotClient with React, Svelte, or vanilla JavaScript</li>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/client/best-practices.md">Best Practices</a></strong>: commits, persistence, and relay selection</li>
-<li><strong><a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/core/index.md">Core Module</a></strong>: the protocol layer and its building blocks</li>
-<li><strong><a href="https://github.com/marmot-protocol/marmot">Protocol Specs</a></strong>: the Marmot protocol specification (start with <code>layout.md</code>)</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/guide/concepts.md">Concepts</a>: terms, module layering and event kinds</li>
+<li><a href="/docs/typescript-storage.html">Storage</a> and <a href="/docs/typescript-network.html">Network</a>: production setup</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/key-packages.md">Key packages</a>: publishing, rotating and purging</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/groups.md">Groups</a>: membership, metadata and lifecycle</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/invites.md">Invites</a>: previewing and joining</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/messages.md">Messages</a>: sending, receiving and custom transports</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/history.md">History</a>, <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/media.md">Media</a> and <a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/group-images.md">Group images</a></li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/ui-frameworks.md">UI frameworks</a>: React, Svelte, Solid, Vue and vanilla JS</li>
+<li><a href="https://github.com/marmot-protocol/marmot-ts/blob/000879ef66cef102af6c689d3e93ad31bcb06350/docs/client/best-practices.md">Production checklist</a></li>
+<li><a href="https://marmot-protocol.github.io/marmot-ts/reference/index.html">API reference</a></li>
 </ul>
-<h2 id="architecture-overview">Architecture Overview</h2>
-<pre><code>┌─────────────────────────────────────┐
-│      Your Application               │
-└─────────────────────────────────────┘
-                 ↓
-┌─────────────────────────────────────┐
-│      Client Module                  │
-│  (MarmotClient, MarmotGroup)        │
-└─────────────────────────────────────┘
-                 ↓
-┌─────────────────────────────────────┐
-│      Engine Module                  │
-│  (convergence &amp; ingest)             │
-└─────────────────────────────────────┘
-                 ↓
-┌─────────────────────────────────────┐
-│      Core Module                    │
-│  (Protocol, Crypto, Messages)       │
-└─────────────────────────────────────┘
-                 ↓
-┌─────────────────────────────────────┐
-│      MLS (ts-mls) + Nostr           │
-└─────────────────────────────────────┘
-</code></pre>
-<p>The <strong>Client Module</strong> gives you the high-level APIs and Nostr I/O. The <strong>Engine</strong> is a transport-independent group state machine that handles convergence and ingest. The <strong>Core Module</strong> implements the Marmot protocol on top of MLS and Nostr primitives. See <a href="https://github.com/marmot-protocol/marmot-ts/blob/89eb7a12fda6219d36d7914cee68fd054eef6424/docs/guide/architecture.md">Architecture</a> for details.</p>
 </div></div></div><!--[--><!--]--></div><footer class="vp-page-meta"><!----><div class="vp-meta-item git-info"><!----><!----></div></footer><nav class="vp-page-nav" aria-label="page navigation"><a class="route-link auto-link prev" href="/docs/cli.html" aria-label><!--[--><div class="hint"><span class="arrow left"></span> Prev</div><div class="link"><span class="external-link">Terminal and scripts</span></div><!--]--></a><a class="route-link auto-link next" href="/docs/typescript-storage.html" aria-label><!--[--><div class="hint">Next <span class="arrow right"></span></div><div class="link"><span class="external-link">TypeScript storage</span></div><!--]--></a></nav><!--[--><!--]--></main><!--]--></div><div id="mm-footer-wrap"><div class="mm-container"><nav class="navfoot-items" style="--mm-footer-link-rows:5;"><!--[--><div class="navfoot-item"><a class="route-link auto-link" href="/" aria-label="Protocol"><!--[--><!--[--><!--]--><!--]-->Protocol<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/development-kit.html" aria-label="Development Kit"><!--[--><!--[--><!--]--><!--]-->Development Kit<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link route-link-active auto-link" href="/docs/" aria-label="Documentation"><!--[--><!--[--><!--]--><!--]-->Documentation<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/apps.html" aria-label="Apps"><!--[--><!--[--><!--]--><!--]-->Apps<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/awesome/" aria-label="Awesome"><!--[--><!--[--><!--]--><!--]-->Awesome<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/updates.html" aria-label="Releases"><!--[--><!--[--><!--]--><!--]-->Releases<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/community.html" aria-label="Community"><!--[--><!--[--><!--]--><!--]-->Community<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="auto-link external-link" href="https://github.com/marmot-protocol" aria-label="GitHub" rel="noopener noreferrer" target="_blank"><!--[--><!--[--><!--]--><!--]-->GitHub<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/donate.html" aria-label="Donate"><!--[--><!--[--><!--]--><!--]-->Donate<!--[--><!--[--><!--]--><!--]--></a></div><div class="navfoot-item"><a class="route-link auto-link" href="/contact.html" aria-label="Contact"><!--[--><!--[--><!--]--><!--]-->Contact<!--[--><!--[--><!--]--><!--]--></a></div><!--]--></nav><div class="bottom"><div class="copyright"><span>©2025–2026 <a href="https://ipf.dev/">Internet Privacy Foundation</a>. </span><span>All rights reserved.</span></div><a class="route-link" href="/"><img class="vp-site-logo" src="/images/logo-light.svg" alt="Marmot" width="238" height="36"></a></div></div></div></div><!--[--><!--]--><!--]--></div>
-    <script type="module" src="/assets/app-BkYRI2Nv.js" defer></script>
+    <script type="module" src="/assets/app-D_AYFAek.js" defer></script>
   </body>
 </html>

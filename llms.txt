@@ -18,7 +18,7 @@ MDK is the Rust implementation and provides MarmotKit native bindings, a C inter
 - [Native apps · MarmotKit](https://marmot.build/docs/native-apps.md): Integrate MarmotKit into iOS, macOS, or Android apps and use its native bindings for encrypted messaging, groups, and account management.
 - [Rust application runtime](https://marmot.build/docs/rust-runtime.md): Use the Rust application runtime to manage Marmot accounts, messaging, storage, and networking in a Rust application.
 - [C and native hosts](https://marmot.build/docs/c-interface.md): Integrate Marmot into a native host through its C ABI, from building the library to calling it and managing its handles.
-- [Bots and agents](https://marmot.build/docs/agents.md): Connect a bot or coding agent to White Noise over a local control socket and manage its messaging permissions.
+- [Bots and agents](https://marmot.build/docs/agents.md): Use Marmot Agents from White Noise and manage who can prompt an agent or approve its actions.
 - [Terminal and scripts](https://marmot.build/docs/cli.md): Set up the White Noise CLI and use terminal commands or scripts to manage accounts, groups, and encrypted messages.
 - [TypeScript quickstart](https://marmot.build/docs/typescript.md): Install the Marmot TypeScript SDK, connect a client to Nostr, and start sending end-to-end encrypted group messages.
 - [TypeScript storage](https://marmot.build/docs/typescript-storage.md): Choose and configure Marmot TypeScript storage for browser or server applications, including how to plug in custom storage.
