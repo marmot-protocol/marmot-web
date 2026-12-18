@@ -9,7 +9,7 @@ sidebar: false
 ---
 
 <div class="mm-container">
-[Ecosystem map](./map/)
+<RouterLink to="/awesome/map/">Ecosystem map</RouterLink>
 
 <CatalogDirectory audience="all" />
 </div>
